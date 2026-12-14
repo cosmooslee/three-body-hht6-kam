@@ -46,7 +46,7 @@ python test_verify_twist.py
 
 이 환경(4 CPU) 실측: `replay.py 6` 272초(빌드 212.1 + 검증 11.5 + 이벤트 0.6 + 정규형 0.2 +
 독립검증 47.8), `replay.py 1` 37초, `verify_twist.py` 행당 0.03초.
-`replay.py` 재실행으로 `plan*`·`jet*`·`events*`·`torsion*`이 **바이트 단위로 동일**하게 재생성됨을 확인했습니다.
+`replay.py` 재실행으로 `plan*`·`jet*`·`events*`·`torsion*`이 작성자 환경(Python 3.12.16)에서 **바이트 단위로 동일**하게 재생성됨을 확인했습니다. 다른 환경에서는 수치가 동일하고 `jet*`·`torsion*`의 기록된 Python 버전 문자열만 달라질 수 있습니다.
 
 ## 정직한 한계
 

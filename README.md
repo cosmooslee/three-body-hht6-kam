@@ -7,9 +7,6 @@ along as a regression against published values.
 
 Author: **Dongkeun Lee** · 14 December 2026 · MIT licence (code) / CC BY 4.0 (text)
 Repository: <https://github.com/cosmooslee/three-body-hht6-kam>
-DOI: [10.5281/zenodo.25178100](https://doi.org/10.5281/zenodo.25178100) (version 1.0.0; all versions: [10.5281/zenodo.25178099](https://doi.org/10.5281/zenodo.25178099))
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25178099.svg)](https://doi.org/10.5281/zenodo.25178099)
 
 ---
 
@@ -79,7 +76,9 @@ python review.py                 # cross-file rational links
 `replay.py` regenerates the disposable step caches (≈104 MiB for row 6) and every
 certificate; it prints `Four-stage run and separate existence check accepted.` on success and
 exits non-zero otherwise. The local reproduction of this package reproduced `plan*`, `jet*`,
-`events*` and `torsion*` byte for byte.
+`events*` and `torsion*` byte for byte in the author's environment
+(Python 3.12.16). In other environments the numerical content is identical;
+only the recorded `python` version string in `jet*`/`torsion*` may differ.
 
 A completely fresh adaptive step plan: `python replay.py 6 --workers 7 --new-plan`.
 

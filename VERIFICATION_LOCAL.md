@@ -70,8 +70,11 @@ det D       [-15.303079316596702152155029698657896968…, -15.303079316582102970
 ```
 
 Bit-identical reproduction: after the replays, `plan1/6.json`, `jet1/6.json`, `events1/6.json`
-and `torsion1/6.json` are byte-for-byte equal to the files inside the delivered archive.
-Only `run*.json` and `independent*.json` differ, in their timing fields.
+and `torsion1/6.json` are byte-for-byte equal to the files inside the delivered archive
+in the author's environment (Python 3.12.16). Only `run*.json` and
+`independent*.json` differ, in their timing fields. In other environments the
+numerical content is identical; only the recorded `python` version string in
+`jet*`/`torsion*` may differ.
 
 ## 3. Separate existence and period verifier
 

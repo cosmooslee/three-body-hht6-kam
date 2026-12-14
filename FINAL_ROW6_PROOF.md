@@ -126,8 +126,11 @@ python catalogue.py 1 ; python catalogue.py 6
 Measured here (4 CPUs): `replay.py 6` 272 s total (build 212.1 s, verify 11.5 s,
 events 0.6 s, normal form 0.2 s, independent 47.8 s); `replay.py 1` 37 s; `verify_twist.py`
 0.03 s per row. Both replays reproduced `plan*.json`, `jet*.json`, `events*.json` and
-`torsion*.json` **byte for byte**; only the timing fields of `run*.json` and
-`independent*.json` differ.
+`torsion*.json` **byte for byte** in the author's environment (Python 3.12.16);
+only the timing fields of `run*.json` and `independent*.json` differ.
+An independent reproduction under Python 3.12.3 (14 December 2026) gave
+identical numerical content, with only the recorded `python` version string
+in `jet1.json`/`torsion1.json` differing.
 
 ### Hashes (this package, generated after the local replays)
 
