@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use this software or its certificates, please cite it as below."
+type: software
+title: "Computer-assisted KAM certificate for HHT three-body orbit no. 6 (with figure-eight regression)"
+version: 1.0.0
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/cosmooslee/three-body-hht6-kam"
+authors:
+  - family-names: Lee
+    given-names: Dongkeun
+abstract: >-
+  Interval-arithmetic (Arb/FLINT) certificate for the periodic solution of the planar
+  equal-mass Newtonian three-body problem at zero angular momentum near Hristov-Hristova-
+  Tanikawa catalogue row 6. Four stages are enclosed: existence and uniqueness by a
+  Krawczyk test, two simple elliptic multiplier pairs, non-resonance through order four,
+  and a non-degenerate Birkhoff torsion matrix with determinant in
+  [-8657050.913, -8657050.851]. The Kapela-Simo criterion is applied as an external
+  theorem. Row 1 (figure-eight) reproduces the published torsion values. Existence and
+  period are re-checked by a separately implemented verifier, and the torsion stage by a
+  separately implemented real-symplectic verifier. Not peer reviewed; no priority claim;
+  no Lyapunov stability claim.
+keywords:
+  - three-body problem
+  - KAM theory
+  - computer-assisted proof
+  - interval arithmetic
+  - Birkhoff normal form
+  - twist condition
+  - periodic orbit
+references:
+  - type: article
+    title: "An extensive search for stable periodic orbits of the equal-mass zero angular momentum three-body problem"
+    authors:
+      - family-names: Hristov
+        given-names: Ivan
+      - family-names: Hristova
+        given-names: Ralitsa
+      - family-names: Tanikawa
+        given-names: Kiyotaka
+    journal: New Astronomy
+    volume: 125
+    start: 102528
+    year: 2026
+  - type: article
+    title: "Rigorous KAM results around arbitrary periodic orbits for Hamiltonian systems"
+    authors:
+      - family-names: Kapela
+        given-names: Tomasz
+      - family-names: Simó
+        given-names: Carles
+    journal: Nonlinearity
+    volume: 30
+    start: 965
+    end: 986
+    year: 2017
+    doi: 10.1088/1361-6544/aa4ff3
