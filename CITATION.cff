@@ -6,6 +6,10 @@ version: 1.0.0
 date-released: "2026-12-14"
 license: MIT
 repository-code: "https://github.com/cosmooslee/three-body-hht6-kam"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25178100
+    description: "Version 1.0.0 (all versions: 10.5281/zenodo.25178099)"
 authors:
   - family-names: Lee
     given-names: Dongkeun

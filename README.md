@@ -7,6 +7,9 @@ along as a regression against published values.
 
 Author: **Dongkeun Lee** · 14 December 2026 · MIT licence (code) / CC BY 4.0 (text)
 Repository: <https://github.com/cosmooslee/three-body-hht6-kam>
+DOI: [10.5281/zenodo.25178100](https://doi.org/10.5281/zenodo.25178100) (version 1.0.0; all versions: [10.5281/zenodo.25178099](https://doi.org/10.5281/zenodo.25178099))
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25178099.svg)](https://doi.org/10.5281/zenodo.25178099)
 
 ---
 
