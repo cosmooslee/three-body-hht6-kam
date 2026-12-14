@@ -18,9 +18,10 @@ DOI of the v1.0.0 package: [10.5281/zenodo.25178100](https://doi.org/10.5281/zen
   separately written verifiers. Contents of this directory down to `SHA256SUMS`.
 * **Batch pipeline (this commit):** `batch_prove.py` certifies any catalogue row in four
   stages and writes `batch_results/HHT_rowNNN.json`. Batches 1–3 hold four-stage
-  certificates for **20 catalogue rows — 19 distinct orbits** (row 6 from the earlier
-  release plus 19 rows computed here; **18 of the 19 have no published or conditional KAM
-  result** — no priority claim is made). Batch 3 (15 December) ran nine more rows and closed
+  certificates for **20 catalogue rows** (the 19 batch rows plus row 6 of the earlier
+  release). One of the 20, the figure-eight row 1, already has published proofs, so **19 are
+  beyond the literature**, and **18 of those have no published or conditional KAM result**
+  (row 2 is a cross-check against a public conditional value). No priority claim is made. Batch 3 (15 December) ran nine more rows and closed
   seven: 212, 309, 308, 546, 240, 162, 163; rows 160 and 161 close ①–③ but not ④.
 * **Independent double check of every certified orbit (15 December):** two verifiers that
   import no producer code were run over all 20 rows (`batch_results/INDEPENDENT_CHECK.json`).

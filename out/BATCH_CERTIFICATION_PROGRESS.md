@@ -8,8 +8,9 @@
 > catalogue: 8 rows in batch 1, 9 in batch 2, 9 in batch 3 (212, 309, 308, 160, 161, 546,
 > 240, 162, 163). Batch 3 closed seven of the nine (212, 309, 308, 546, 240, 162, 163); rows
 > 160 and 161 close stages ①–③ but not the twist determinant. The project now holds
-> four-stage certificates for 20 catalogue rows, 19 distinct orbits counting the earlier
-> release (row 6), of which 18 have no published or conditional KAM result. An independent
+> four-stage certificates for 20 catalogue rows (the 19 batch rows plus row 6 of the earlier
+> release); one of the 20, the figure-eight row 1, already has published proofs, so 19 are
+> beyond the literature and 18 of those have no published or conditional KAM result. An independent
 > double check then ran over every certified orbit with two verifiers that import no
 > producer code: stage ④ (the cubic twist, through the delivered `verify_twist.py`,
 > unmodified) closes 19 of 20 orbits and leaves one determinant undetermined (row 10, whose
@@ -25,8 +26,9 @@
 ## 0. 한 줄 요약
 
 3차 배치는 **9개 중 7개가 4/4 통과**(212, 309, 308, 546, 240, 162, 163), **2개(160, 161)는
-①②③ 통과·④ twist 미완**입니다. 누적은 **4단계 인증서 20개 / 서로 다른 카탈로그 궤도 19개**
-(그중 18개는 문헌에 KAM 결과가 없음)가 됩니다. 인증된 20개 궤도 전체에 **독립 검증**(프로듀서 코드를
+①②③ 통과·④ twist 미완**입니다. 누적은 **4단계 인증서 20개**(카탈로그 20행: 배치 19 + release row 6)이고,
+이 중 row 1은 이미 출판된 증명이 있는 대조군이므로 **문헌 밖 인증 궤도는 19개**, 그중 row 2(조건부 값 대조)를
+빼면 **18개가 문헌에 KAM 결과가 없는 궤도**입니다. 인증된 20개 궤도 전체에 **독립 검증**(프로듀서 코드를
 import하지 않는 두 번째 구현, `batch_results/INDEPENDENT_CHECK.json`)을 끝냈습니다:
 **④ twist 19개 통과 · row 10만 미확정**, **① Krawczyk 3개 통과 · 17개는 독립 검증기 자신의 외피 폭
 한계로 거절**(궤도별 비율 그대로 기록, 통과로 처리하지 않음). 전체 **971행 float 스크리닝**과
@@ -284,7 +286,7 @@ float만으로 Arb 판정을 재현할 수 있다는 뜻이고, 동시에 임계
 
 ---
 
-## 4. 누적 결과 (1·2·3차 26행 계산 · 인증서 20개 / 궤도 19개)
+## 4. 누적 결과 (1·2·3차 26행 계산 · 인증서 20개, 문헌 밖 인증 궤도 19개)
 
 ### 4.1 인증된 궤도
 
@@ -313,9 +315,9 @@ float만으로 Arb 판정을 재현할 수 있다는 뜻이고, 동시에 임계
 
 **19개 궤도가 4단계를 모두 통과**했습니다(인증서 20개 = 여기 19개 + 앞선 release의 row 6).
 굵은 17행은 1·2·3차 배치에서 새로 계산한 궤도이고, row 6은 앞선 release 인증, row 2는 조건부 공개값 대조,
-row 1은 회귀 대조군입니다. 서로 다른 카탈로그 궤도는 **19개**(19 + row 6 = 20개 인증서에서 row 1 대조군 중복 제외)이고,
-그중 **18개(6, 10, 11, 34, 35, 36, 37, 40, 41, 72, 105, 162, 163, 212, 240, 308, 309, 546)는 문헌에
-KAM 결과가 없는 궤도**입니다. row 1은 이미 출판된 Figure-8 증명에 대한 회귀 대조군, row 2는 2026-11에 공개된
+row 1은 회귀 대조군입니다. 인증서는 **20개 = 카탈로그 20행**(배치 19행 + release row 6)이고, row 1은 이미 출판된
+증명이 있는 대조군이라 **문헌 밖 인증 궤도는 19개**입니다. 그중 **18개(6, 10, 11, 34, 35, 36, 37, 40, 41, 72, 105,
+162, 163, 212, 240, 308, 309, 546)는 문헌에 KAM 결과가 없는 궤도**입니다. row 1은 이미 출판된 Figure-8 증명에 대한 회귀 대조군, row 2는 2026-11에 공개된
 **조건부**(동료심사 없음) 값과의 구현 검증입니다. **"세계 최초" 주장은 하지 않습니다** — 같은 방법으로
 Nguyen이 row 4·88을 먼저 닫았고, 우리 결과도 동료심사를 거치지 않았습니다.
 
