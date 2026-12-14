@@ -1,0 +1,89 @@
+"""Rebuild `batch_results/BATCH_SUMMARY.json` from the per-orbit certificates.
+
+Reads every `batch_results/HHT_rowNNN.json`, pulls the four stage verdicts and
+the numbers the report quotes, and takes region / rho / partner from
+`screening.json` (float, all 971 rows) instead of the old 55-row survey.
+"""
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "batch_results"
+BATCH1 = {1, 2, 3, 9, 10, 36, 39, 40}
+BATCH2 = {11, 33, 34, 35, 37, 38, 41}
+EXTRA2 = {72, 105}
+
+
+def main():
+    scr = json.loads((RESULTS / "screening.json").read_text())
+    rows = {r["row"]: r for r in scr["rows"]}
+    out = []
+    for p in sorted(RESULTS.glob("HHT_row*.json")):
+        c = json.loads(p.read_text())
+        n = c["row"]
+        st = c["stages"]
+        e, l, t = st["1_existence"], st["2_linear_stability"], st["4_twist"]
+        s = rows.get(n, {})
+        rec = dict(
+            row=n,
+            batch=(1 if n in BATCH1 else 2 if n in BATCH2 else "2-extra" if n in EXTRA2 else None),
+            verdict=c["verdict"],
+            stages=c["stage_verdicts"],
+            region=s.get("region"),
+            partner=s.get("partner"),
+            published_T=c.get("published", {}).get("T"),
+            rho=s.get("rho"),
+            rmin=s.get("rmin"),
+            steps=e.get("contour_steps"),
+            crossings=e.get("crossings"),
+            radius=e.get("radius"),
+            chain_width=e.get("chain_width"),
+            krawczyk_ratio=e.get("krawczyk_ratio_upper"),
+            s1=l.get("s1"),
+            s2=l.get("s2"),
+            alpha2=(l.get("alpha") or [None, None])[1],
+            min_angle_gap=(st["3_nonresonance"] or {}).get("min_angle_gap"),
+            quadratic_divisor_min=(st["3_nonresonance"] or {}).get("quadratic_divisor_min"),
+            detD=t.get("detD"),
+            symmetry_gap_ok=(t.get("symmetry_gap") is not None),
+            uniform_cubic_radius=t.get("uniform_cubic_radius"),
+            syzygy=c.get("syzygy", {}).get("word"),
+            seconds=(c.get("timings_s") or {}),
+            certificate=str(p.relative_to(ROOT)),
+            reason=c.get("reason", ""),
+        )
+        if rec["verdict"] != "CERTIFIED":
+            rec["failed_stage"] = c.get("failed_stage")
+        out.append(rec)
+    out.sort(key=lambda r: (r["batch"] if isinstance(r["batch"], int) else 3, r["row"]))
+    certified = [r for r in out if r["verdict"] == "CERTIFIED"]
+    new = [r for r in certified if r["row"] not in (1, 4, 88)]
+    doc = dict(
+        author="Dongkeun Lee",
+        updated="2026-12-14",
+        batches=[1, 2],
+        summary=dict(
+            total=len(out),
+            certified=len(certified),
+            failed=len(out) - len(certified),
+            distinct_catalogue_orbits_certified=len(new),
+            earlier_release=[6],
+            distinct_catalogue_orbits_certified_total=len(new) + 1,
+        ),
+        note=("Row 6 was certified in the release_HHT6 package earlier on 2026-12-14 "
+              "and is not repeated in this folder; the total counts it. "
+              "Each certificate is a computer-assisted Arb enclosure of four stages "
+              "(existence, linear stability, order-4 non-resonance, third-order twist). "
+              "No priority claim: rows 1, 4 and 88 already carry published KAM proofs."),
+        orbits=out,
+    )
+    (RESULTS / "BATCH_SUMMARY.json").write_text(json.dumps(doc, indent=1))
+    print(json.dumps(doc["summary"], indent=1))
+    for r in out:
+        print(f"{r['row']:>4} {str(r['batch']):>8} {r['verdict']:<9} s2={r['s2'][0]:.10f} "
+              f"detD={r['detD'][0]:.3e} st={r['steps']}")
+
+
+if __name__ == "__main__":
+    main()
