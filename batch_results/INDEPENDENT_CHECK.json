@@ -1,0 +1,410 @@
+{
+ "author": "Dongkeun Lee",
+ "updated": "2026-12-15",
+ "stage1_verifier": "batch/independent_batch.py (from astra_delivery/HHT6/independent.py, unmodified arithmetic)",
+ "stage4_verifier": "astra_delivery/HHT6/verify_twist.py, run(n, folder)",
+ "note": "Independent checks of every CERTIFIED batch orbit. Stage 1 re-proves existence, uniqueness, crossings and the reduced period; stage 4 re-derives the cubic twist from the delivered jet in a real-symplectic formulation. Neither verifier imports producer code.",
+ "rows": {
+  "1": {
+   "row": 1,
+   "work": "batch_results/work/row001",
+   "source": "batch_results/HHT_row001.json",
+   "stage1": {
+    "ok": true,
+    "crossings": 6,
+    "certificate_crossings": 6,
+    "period_inside_claim": true,
+    "norm_bound": "53261881302801706536911337157432480685631228315114250396501587/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "532618978972864658483300177/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 311,
+    "seconds": 0.8
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 37,
+    "checks": 37,
+    "detD_overlap": null,
+    "elapsed_ms": 32
+   }
+  },
+  "6": {
+   "row": 6,
+   "work": "batch_results/work/row006",
+   "source": "the v1.0.0 package (astra_delivery/HHT6 in the author tree, repository root in the published package)",
+   "stage1": {
+    "ok": true,
+    "crossings": 42,
+    "certificate_crossings": 42,
+    "period_inside_claim": true,
+    "norm_bound": "48863484956702962091169159728669388576261881304208219740755741171787/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "244317428158686250292979620030495/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 2320,
+    "seconds": 46.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368"
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 36
+   }
+  },
+  "11": {
+   "row": 11,
+   "work": "batch_results/work/row011",
+   "source": "batch_results/HHT_row011.json",
+   "stage1": {
+    "ok": true,
+    "crossings": 48,
+    "certificate_crossings": 48,
+    "period_inside_claim": true,
+    "norm_bound": "2776762857357752838788716612759697776620432965569698409621249313782565/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "14020434124430112253460548842548707/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 2737,
+    "seconds": 56.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368"
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 26
+   }
+  },
+  "35": {
+   "row": 35,
+   "work": "batch_results/work/row035",
+   "source": "batch_results/HHT_row035.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '10302.393354770606')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 23
+   }
+  },
+  "2": {
+   "row": 2,
+   "work": "batch_results/work/row002",
+   "source": "batch_results/HHT_row002.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '4.673628730874005')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 43
+   }
+  },
+  "10": {
+   "row": 10,
+   "work": "batch_results/work/row010",
+   "source": "batch_results/HHT_row010.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '1.0752867843755272')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": false,
+    "status": "FAIL",
+    "checks_pass": 31,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 26
+   }
+  },
+  "41": {
+   "row": 41,
+   "work": "batch_results/work/row041",
+   "source": "batch_results/HHT_row041.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '12242.591481679456')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 23
+   }
+  },
+  "36": {
+   "row": 36,
+   "work": "batch_results/work/row036",
+   "source": "batch_results/HHT_row036.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '980.653318387587')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 27
+   }
+  },
+  "37": {
+   "row": 37,
+   "work": "batch_results/work/row037",
+   "source": "batch_results/HHT_row037.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '764.8860536952047')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 24
+   }
+  },
+  "40": {
+   "row": 40,
+   "work": "batch_results/work/row040",
+   "source": "batch_results/HHT_row040.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '24737.365218368333')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 28
+   }
+  },
+  "34": {
+   "row": 34,
+   "work": "batch_results/work/row034",
+   "source": "batch_results/HHT_row034.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '21384.137161837163')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 116
+   }
+  },
+  "72": {
+   "row": 72,
+   "work": "batch_results/work/row072",
+   "source": "batch_results/HHT_row072.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '106.27639208370009')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 31
+   }
+  },
+  "105": {
+   "row": 105,
+   "work": "batch_results/work/row105",
+   "source": "batch_results/HHT_row105.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '657407.2889082463')",
+    "chain_tolerance": "1e-28",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 42
+   }
+  },
+  "163": {
+   "row": 163,
+   "work": "batch_results/work/row163",
+   "source": "batch_results/HHT_row163.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '1880672.4346018678')",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 29
+   }
+  },
+  "162": {
+   "row": 162,
+   "work": "batch_results/work/row162",
+   "source": "batch_results/HHT_row162.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '79683.27963284357')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 32
+   }
+  },
+  "212": {
+   "row": 212,
+   "work": "batch_results/work/row212",
+   "source": "batch_results/HHT_row212.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '5075865.572123867')",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 31
+   }
+  },
+  "240": {
+   "row": 240,
+   "work": "batch_results/work/row240",
+   "source": "batch_results/HHT_row240.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '24298.250796329907')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 32
+   }
+  },
+  "309": {
+   "row": 309,
+   "work": "batch_results/work/row309",
+   "source": "batch_results/HHT_row309.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '1225540059.3096886')",
+    "chain_tolerance": "1e-25",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 33
+   }
+  },
+  "308": {
+   "row": 308,
+   "work": "batch_results/work/row308",
+   "source": "batch_results/HHT_row308.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '428903164.08043337')",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 29
+   }
+  },
+  "546": {
+   "row": 546,
+   "work": "batch_results/work/row546",
+   "source": "batch_results/HHT_row546.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '2043287519.3981068')",
+    "chain_tolerance": "1e-24",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 30
+   }
+  }
+ },
+ "summary": {
+  "orbits": 20,
+  "stage1_pass": 3,
+  "stage4_pass": 19,
+  "both": 3
+ },
+ "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit."
+}

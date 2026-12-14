@@ -130,8 +130,7 @@ def progress(d, script):
         parts = list(d.glob("plan*.part.json"))
         return max((p.stat().st_size for p in parts), default=0)
     if script == "build.py":
-        p = d.glob("cache*.jsonl")
-        return max((x.stat().st_size for x in p), default=0)
+        return sum(x.stat().st_size for x in d.glob("cache*.jsonl"))
     return 0
 
 
@@ -204,8 +203,17 @@ def prove(n, workers=3, radius="auto", stage="all", limit=280, keep_cache=False,
             )
         elif st == "build":
             def built():
-                p = d / f"cache{n}.jsonl"
-                return p.exists() and len(p.read_text().splitlines()) > jet_steps()
+                # Sharded cache: one header line per shard, then one line per step.
+                lines = 0
+                shards = sorted(d.glob(f"cache{n}.p*.jsonl"))
+                if shards:
+                    for s in shards:
+                        lines += max(0, len(s.read_text().splitlines()) - 1)
+                else:
+                    p = d / f"cache{n}.jsonl"
+                    if p.exists():
+                        lines = len(p.read_text().splitlines()) - 1
+                return lines >= jet_steps()  # one line per step; the header is not counted
 
             ok, why = resumable(
                 "build.py", [n, workers], d, log, built, limit, label=st

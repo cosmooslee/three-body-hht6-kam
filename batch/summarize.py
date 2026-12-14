@@ -13,10 +13,15 @@ RESULTS = ROOT / "batch_results"
 BATCH1 = {1, 2, 3, 9, 10, 36, 39, 40}
 BATCH2 = {11, 33, 34, 35, 37, 38, 41}
 EXTRA2 = {72, 105}
+BATCH3 = {212, 309, 308, 160, 161, 546, 240, 162, 163}
 
 
 def main():
     scr = json.loads((RESULTS / "screening.json").read_text())
+    indep = {}
+    ip = RESULTS / "INDEPENDENT_CHECK.json"
+    if ip.exists():
+        indep = {int(k): v for k, v in json.loads(ip.read_text()).get("rows", {}).items()}
     rows = {r["row"]: r for r in scr["rows"]}
     out = []
     for p in sorted(RESULTS.glob("HHT_row*.json")):
@@ -27,7 +32,8 @@ def main():
         s = rows.get(n, {})
         rec = dict(
             row=n,
-            batch=(1 if n in BATCH1 else 2 if n in BATCH2 else "2-extra" if n in EXTRA2 else None),
+            batch=(1 if n in BATCH1 else 2 if n in BATCH2 else "2-extra" if n in EXTRA2
+                   else 3 if n in BATCH3 else None),
             verdict=c["verdict"],
             stages=c["stage_verdicts"],
             region=s.get("region"),
@@ -55,14 +61,21 @@ def main():
         )
         if rec["verdict"] != "CERTIFIED":
             rec["failed_stage"] = c.get("failed_stage")
+        if n in indep:
+            rec["independent"] = dict(
+                stage1=(indep[n].get("stage1") or {}).get("ok"),
+                stage4=(indep[n].get("stage4") or {}).get("ok"),
+                stage1_crossings=(indep[n].get("stage1") or {}).get("crossings"),
+                stage4_checks=(indep[n].get("stage4") or {}).get("checks"),
+            )
         out.append(rec)
-    out.sort(key=lambda r: (r["batch"] if isinstance(r["batch"], int) else 3, r["row"]))
+    out.sort(key=lambda r: (100 if not isinstance(r["batch"], int) else r["batch"], r["row"]))
     certified = [r for r in out if r["verdict"] == "CERTIFIED"]
     new = [r for r in certified if r["row"] not in (1, 4, 88)]
     doc = dict(
         author="Dongkeun Lee",
-        updated="2026-12-14",
-        batches=[1, 2],
+        updated="2026-12-15",
+        batches=[1, 2, 3],
         summary=dict(
             total=len(out),
             certified=len(certified),
@@ -76,6 +89,17 @@ def main():
               "Each certificate is a computer-assisted Arb enclosure of four stages "
               "(existence, linear stability, order-4 non-resonance, third-order twist). "
               "No priority claim: rows 1, 4 and 88 already carry published KAM proofs."),
+        independent=dict(
+            source="batch_results/INDEPENDENT_CHECK.json",
+            orbits_checked=len(indep),
+            stage1_pass=sum(1 for r in indep.values() if (r.get("stage1") or {}).get("ok")),
+            stage4_pass=sum(1 for r in indep.values() if (r.get("stage4") or {}).get("ok")),
+            both=sum(1 for r in indep.values()
+                     if (r.get("stage1") or {}).get("ok") and (r.get("stage4") or {}).get("ok")),
+            note=("Counts cover every CERTIFIED orbit including row 6 of the v1.0.0 package. "
+                  "A stage-1 refusal is a recorded refusal of the independent Krawczyk test, not a pass: "
+                  "see the `stage1_note` in INDEPENDENT_CHECK.json."),
+        ),
         orbits=out,
     )
     (RESULTS / "BATCH_SUMMARY.json").write_text(json.dumps(doc, indent=1))

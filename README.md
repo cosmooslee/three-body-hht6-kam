@@ -5,30 +5,43 @@ three-body problem at zero angular momentum are accumulated by invariant two-tor
 orbits of the **Hristov–Hristova–Tanikawa catalogue** (971 linearly stable orbits), with the
 figure-eight orbit (row 1) carried along as a regression against published values.
 
-Author: **Dongkeun Lee** · 14 December 2026 · MIT licence (code) / CC BY 4.0 (text)
+Author: **Dongkeun Lee** · 15 December 2026 · MIT licence (code) / CC BY 4.0 (text)
 Repository: <https://github.com/cosmooslee/three-body-hht6-kam>
 DOI of the v1.0.0 package: [10.5281/zenodo.25178100](https://doi.org/10.5281/zenodo.25178100)
 (all versions: [10.5281/zenodo.25178099](https://doi.org/10.5281/zenodo.25178099))
 
 ---
 
-## Status, 14 December 2026
+## Status, 15 December 2026
 
 * **v1.0.0–v1.0.2 (Zenodo DOI):** row 6 certificate with the figure-eight regression, two
   separately written verifiers. Contents of this directory down to `SHA256SUMS`.
 * **Batch pipeline (this commit):** `batch_prove.py` certifies any catalogue row in four
-  stages and writes `batch_results/HHT_rowNNN.json`. Batches 1–2 closed **12 distinct
-  catalogue orbits** (row 6 from the earlier release plus 11 rows computed here; 11 of the 12
-  have no published KAM result — no priority claim is made).
+  stages and writes `batch_results/HHT_rowNNN.json`. Batches 1–3 hold four-stage
+  certificates for **20 catalogue rows — 19 distinct orbits** (row 6 from the earlier
+  release plus 19 rows computed here; **18 of the 19 have no published or conditional KAM
+  result** — no priority claim is made). Batch 3 (15 December) ran nine more rows and closed
+  seven: 212, 309, 308, 546, 240, 162, 163; rows 160 and 161 close ①–③ but not ④.
+* **Independent double check of every certified orbit (15 December):** two verifiers that
+  import no producer code were run over all 20 rows (`batch_results/INDEPENDENT_CHECK.json`).
+  Stage ④ (the delivered `verify_twist.py`, unmodified) closes **19 of 20** (row 10's `det D`
+  interval straddles zero at 256 bit and stays undetermined); stage ① (a separate 235-bit
+  fixed-point existence verifier) closes **3 of 20** (rows 1, 6, 11) and **refuses the other
+  17**, recording for each the ratio of its own Krawczyk enclosure to the delivered 10⁻³⁵ box
+  (1.08 … 2.0×10⁹) and the chain tolerance it used. That ratio is a limit of this verifier's
+  own accumulated chain width, not of the certificates, whose Krawczyk ratios at the same box
+  are 10⁻¹³…10⁻⁵ — but **it is not a pass and is not counted as one**.
 * **Whole-catalogue float screening:** all 971 rows screened (`batch/screen_all.py`), twist
   indicators for the 389 rows with `ρ = r_min·|E| ≥ 0.01`, 110-row candidate pool. It
   predicts the stage-④ outcome of the nine batch-2 orbits correctly, including the two that
   fail (`batch_results/screening.json`).
 * Report with every number, table and limitation: **`out/BATCH_CERTIFICATION_PROGRESS.md`**
-  (Korean, 8 sections).
-* `SHA256SUMS` is the manifest of the v1.0.0 package: its 68 engine and data entries verify
-  unchanged; the files added after it (batch pipeline, screening, certificates, this README)
-  are not covered by it.
+  (Korean, 10 sections).
+* `SHA256SUMS` is the manifest of the v1.0.0 package. Its 67 engine and data entries verify
+  unchanged; the seven documentation/metadata files that the later commits revised (this
+  README, `CITATION.cff`, `.zenodo.json`, `FINAL_ROW6_PROOF.md`, `VERIFICATION_LOCAL.md`,
+  `docs/KO_SUMMARY.md`, `.gitignore`), and the files added after the package (batch pipeline,
+  screening, certificates, report), are outside the unchanged set.
 
 ## Result — row 6 (v1.0.0 package, unchanged)
 
@@ -59,7 +72,7 @@ The KAM conclusion then follows from the cited criterion (Kapela–Simó 2017 §
 satellite note, Theorem 5) applied as an **external theorem**: every neighbourhood of the
 fixed point contains invariant two-dimensional tori of positive total measure.
 
-## Batch pipeline — 12 orbits, four stages each
+## Batch pipeline — 19 orbits, four stages each
 
 `batch_prove.py` generalises the v1.0.0 four-stage driver to any catalogue row. It imports
 `kam/*.py` unchanged; only the row-specific tables of the delivered drivers (crossing
@@ -72,7 +85,7 @@ python3 batch_prove.py 2 --stage cert           # reassemble a certificate only
 python3 batch/summarize.py                      # rebuild batch_results/BATCH_SUMMARY.json
 ```
 
-Certified orbits (batches 1–2, 14 December 2026):
+Certified orbits (batches 1–3, 14–15 December 2026):
 
 | row | region | batch | s₁ | s₂ | det D | crossings | steps |
 |---|---|---|---|---|---|---|---|
@@ -89,15 +102,23 @@ Certified orbits (batches 1–2, 14 December 2026):
 | 41 | Figure8 #14 | 2 | 1.9256215893 | 1.9997275907 | [−704287.9, −704285.1] | 102 | 5477 |
 | 72 | Figure8 | 2 | 1.4891523447 | 1.9103351859 | [−3004150.9, −3004150.1] | 144 | 7628 |
 | 105 | Figure8 | 2 | −1.5214349763 | −0.1861939657 | [−1.496824e7, −1.496820e7] | 186 | 10453 |
+| 162 | Figure8 | 3 | −0.2148698447 | 1.3919169936 | [−8.722121e7, −8.711537e7] | 228 | 13237 |
+| 163 | Figure8 | 3 | −0.2148698447 | 1.3919169936 | [−8.461560e7, −8.457573e7] | 228 | 13188 |
+| 212 | Figure8 | 3 | −0.1531104329 | 0.1871409000 | [1.314371e6, 1.315306e6] | 258 | 14614 |
+| 240 | Figure8 | 3 | 0.9687037240 | 1.3826898658 | [9.724546e5, 9.726907e5] | 270 | 14876 |
+| 308 | Figure8 | 3 | −0.7034547031 | −0.2260487624 | [−5.540061e7, −5.530518e7] | 312 | 17234 |
+| 309 | Figure8 | 3 | −0.7034547031 | −0.2260487624 | [−4.232306e7, −4.221803e7] | 312 | 16773 |
+| 546 | Figure8 | 3 | −1.0321463592 | −0.7971701520 | [−1.633908e9, −1.633051e9] | 402 | 23683 |
 
-(Table lists the 12 counted orbits plus row 1; row 1 is the published Figure-8 value used
+(Table lists the 19 counted orbits plus row 1; row 1 is the published Figure-8 value used
 as a regression, row 2 the cross-check against a public conditional twist value
-`−1230.0886 ± 2.6×10⁻⁴`, which our interval contains.)
+`−1230.0886 ± 2.6×10⁻⁴`, which our interval contains. Row 6 comes from the v1.0.0 package
+and is not repeated in `batch_results/`.)
 
-Five orbits closed ①–③ but not ④: rows 39 (s₂ = 2 − 3×10⁻¹⁰), 3, 9 (close encounter),
-38 and 33 (s₂ margin 1.7×10⁻⁶ and 1.6×10⁻⁴ → the quadratic divisor collapses and the
-`det D` interval straddles zero). Certificates keep the per-stage verdicts, so those rows are
-"twist not closed", not "orbit unstable".
+Seven orbits closed ①–③ but not ④: rows 39 (s₂ = 2 − 3×10⁻¹⁰), 3, 9 (close encounter),
+38 and 33 (s₂ margin 1.7×10⁻⁶ and 1.6×10⁻⁴), and 160·161 from batch 3 (spectrum margin 0.83,
+but uniform cubic radius 6.94 and 0.36 → the `det D` interval straddles zero). Certificates
+keep the per-stage verdicts, so those rows are "twist not closed", not "orbit unstable".
 
 `batches` also restricts the work: `batch_results/work/rowNNN/` holds resumable plan, jet
 and certificate JSON plus logs; the ~110 MB step cache of an orbit is deleted once its
@@ -139,9 +160,15 @@ the product of the s₂ margin and the cubic jet radius, which the float screen 
   enclosed cubic return jet; the verifier checks the normal-form algebra, not the provenance
   of that jet. The weakest link named in v1.0.0 is the row 6 cubic jet with maximum
   coefficient radius `4.43×10⁻⁷`.
-* **The batch stage ① is the primary Krawczyk image only.** `independent.py` is not run per
-  batch row; the independent existence verifier is available for any row whose crossing
-  table is supplied.
+* **The batch stage ① is the primary Krawczyk image only — and the independent one refuses
+  17 of the 20 orbits.** `batch/independent_batch.py` (separate 235-bit fixed-point
+  arithmetic, own Taylor models, Gronwall and Krawczyk) now runs per batch row, but it fixes
+  the Krawczyk box at the delivered 10⁻³⁵ while its own enclosure of `K` is wider than that
+  box for any chain longer than a few thousand steps; the refusal ratios (1.08 … 2.0×10⁹)
+  and the chain tolerance used per orbit are recorded in `batch_results/INDEPENDENT_CHECK.json`.
+  Stage ④ is the part that survives independently for 19 of 20 orbits. The two Krawczyk
+  enclosures are different implementations of the same test, so the disagreement is about
+  arithmetic width and the box radius, not a re-derivation of the certificates.
 * **Row 2 is not claimed.** It is used as a cross-check only. Row 6's closest approach is
   `0.3605`; the often-quoted `0.079` belongs to Moth I.
 
@@ -184,7 +211,7 @@ tree) or at the repository root (this layout), and the catalogue at `data/ics_97
 | Path | Contents |
 |---|---|
 | `FINAL_ROW6_PROOF.md` | row-6 certificate: all numbers, both rows, reproduction, limitations |
-| `out/BATCH_CERTIFICATION_PROGRESS.md` | batch 1–2 report: pipeline, screening, results, cost, limitations |
+| `out/BATCH_CERTIFICATION_PROGRESS.md` | batch 1–3 report: pipeline, screening, results, independent check, cost, limitations |
 | `AUDIT.md` | referee report: the validated time-tail theorem and proof, audit table, wording |
 | `VERIFICATION_LOCAL.md` | record of the v1.0.0 reproduction |
 | `TWIST_README.md` | derivation and conventions of the independent twist verifier |
@@ -193,9 +220,11 @@ tree) or at the repository root (this layout), and the catalogue at `data/ics_97
 | `kam/local.py`, `kam/ring.py`, `kam/algebra.py`, `kam/series.py` | propagation core |
 | `plan.py build.py verify.py check_events.py catalogue.py finish.py` | the v1.0.0 four-stage pipeline |
 | `batch_prove.py` | batch runner: row → four stages → certificate |
-| `batch/` | `plan.py build.py verify.py check_events.py finish.py` (row-independent ports), `screen_all.py`, `merge_screening.py`, `summarize.py`, `screen.py` (legacy 55-row survey) |
-| `batch_results/HHT_rowNNN.json` | per-orbit certificates (17: 12 certified, 5 twist-not-closed) |
-| `batch_results/BATCH_SUMMARY.json` | machine-readable summary of batches 1–2 |
+| `batch/` | `plan.py build.py verify.py check_events.py finish.py` (row-independent ports), `screen_all.py`, `merge_screening.py`, `summarize.py`, `screen.py` (legacy 55-row survey), `independent_batch.py` and `verify_independent_all.py` (independent ①/④ driver) |
+| `batch_results/HHT_rowNNN.json` | per-orbit certificates (26: 19 certified, 7 twist-not-closed) |
+| `batch_results/BATCH_SUMMARY.json` | machine-readable summary of batches 1–3 + independent-check counts |
+| `batch_results/INDEPENDENT_CHECK.json` | independent ①/④ result for all 20 certified orbits, refusals and tolerances recorded |
+| `batch_results/independent/` | output evidence of the independent verifiers |
 | `batch_results/screening.json` | 971-row float table, twist indicators, 110-row candidate pool |
 | `batch_results/screen_all*.jsonl`, `rows_rho_ge_0.01.txt` | raw screening output and the stage-2 row list |
 | `batch_results/work/rowNNN/` | resumable plan/jet/certificate JSON for each batch orbit (no step caches) |
