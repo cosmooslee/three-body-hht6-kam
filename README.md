@@ -81,9 +81,12 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   (1.08 … 2.3×10⁹) and the chain tolerance it used. The two long batch-5 rows (926, 927)
   close that verifier's chain only at 1e-22 — one decade looser and its own Gronwall test
   breaks — and then refuse the Krawczyk test, so they are recorded as refusals with that
-  tolerance. The batch-7 rows 313 and 353 close its chain only at 1e-25 (at 1e-29, 1e-28 and
-  1e-27 the chain itself refuses, at links 9,619, 16,414 and 16,484) and then refuse the
-  Krawczyk test by 6.2e+8 and 2.3e+9, recorded as refusals with that tolerance. That ratio is a
+  tolerance. Batch-7 row 313 closes its chain only at 1e-25 — at 1e-29, 1e-28 and 1e-27 the
+  chain itself refuses, at links 9,619 (1.0206e-29), 16,414 (1.0046e-28) and 16,484
+  (1.0587e-27) — and then refuses the Krawczyk test by 6.2e+8; row 353 closes its chain at
+  1e-25 and then refuses Krawczyk by 2.3e+9 (its chain was not retried below 1e-25: those
+  attempts were cut by the run budget, so 1e-25 is the narrowest tolerance actually tried,
+  not the narrowest that would close). Both are recorded as refusals with that tolerance. That ratio is a
   limit of this verifier's own accumulated chain width, not of the certificates, whose Krawczyk
   ratios at the same box are 10⁻¹³…10⁻² — but **it is not a pass and is not counted as one**.
 * **Raised-precision rerun of the stage-① independent check (15 December):** the delivered
