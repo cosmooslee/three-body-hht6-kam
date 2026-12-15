@@ -7,8 +7,9 @@ figure-eight orbit (row 1) carried along as a regression against published value
 
 Author: **Dongkeun Lee** · 15 December 2026 · MIT licence (code) / CC BY 4.0 (text)
 Repository: <https://github.com/cosmooslee/three-body-hht6-kam>
-DOI of the v1.0.0 package: [10.5281/zenodo.25178100](https://doi.org/10.5281/zenodo.25178100)
-(all versions: [10.5281/zenodo.25178099](https://doi.org/10.5281/zenodo.25178099))
+DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https://doi.org/10.5281/zenodo.25242800)
+· v1.0.0 package: [10.5281/zenodo.25178100](https://doi.org/10.5281/zenodo.25178100)
+· all versions: [10.5281/zenodo.25178099](https://doi.org/10.5281/zenodo.25178099)
 
 ---
 
