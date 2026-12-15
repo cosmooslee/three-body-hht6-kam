@@ -92,6 +92,10 @@ def main():
         ),
         note=("Row 6 was certified in the release_HHT6 package earlier on 2026-12-14 "
               "and is not repeated in this folder; the total counts it. "
+              "`distinct_catalogue_orbits_certified` counts ROWS outside {1, 4, 88}; the "
+              "scaled-copy pairs listed in out/BATCH_CERTIFICATION_PROGRESS.md 4.1 reduce those "
+              "39 rows to 24 distinct orbits (five of them new in batch 8: 405/406, 350/351, "
+              "401/402, 511, 300). "
               "Each certificate is a computer-assisted Arb enclosure of four stages "
               "(existence, linear stability, order-4 non-resonance, third-order twist). "
               "No priority claim: rows 1 and 4 reproduce published KAM proofs (Kapela-Simo 2017, Nguyen 2026) and row 88 is prior work."),
