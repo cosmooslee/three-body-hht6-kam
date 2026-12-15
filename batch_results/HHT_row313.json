@@ -22,49 +22,142 @@
  },
  "stages": {
   "1_existence": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "method": "Krawczyk, DF = DPhi - I, single shooting",
-   "reason": "verify r=1e-32:exit1:Traceback (most recent call last): |   File \"/workspace/three-body-kam/batch/verify.py\", line 365, in <module> |     run(*[int(sys.argv[1])], *sys.argv[2:]) |   File \"/workspace/three-body-kam/batch/verify.py\", line 263, in run |     require(local <= width, f\"chain link {k}, deviation {local}, allowed {width}\") |   File \"/workspace/three-body-kam/astra_delivery/HHT6/kam/tm_cauchy.py\", line 17, in require |     raise Rejected(msg) | kam.tm_cauchy.Rejected: chain link 139, deviation [1.0427820448239257239210514244610435207668070423794810223363e-30 +/- 1.45e-89], allowed [1.0000000000000000000000000000000000000000000000000000000000e-30 +/- 7.63e-91]"
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1273147485209053803917778555255861350657167746041210156647589/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+   "box": [
+    [
+     "11150372599265311570767859136324180697238345/5575186299632655785383929568162090376495104",
+     "11150372599265311570767859136324180808742071/5575186299632655785383929568162090376495104"
+    ],
+    [
+     "5575186299632655785383929568162090320743241/5575186299632655785383929568162090376495104",
+     "5575186299632655785383929568162090432246967/5575186299632655785383929568162090376495104"
+    ],
+    [
+     "1494464148306681939724477151278257741110772599880398818095023/3213876088517980551083924184682325205044405987565585670602752",
+     "1494464148306681939724477151278257805388294374475200286011311/3213876088517980551083924184682325205044405987565585670602752"
+    ],
+    [
+     "-1494464148306681939724477151278257789318913930826499919032239/1606938044258990275541962092341162602522202993782792835301376",
+     "-1494464148306681939724477151278257757180153043529099185074095/1606938044258990275541962092341162602522202993782792835301376"
+    ]
+   ],
+   "energy": [
+    "-431083275978695574376604318986250023716043121362387972013243/401734511064747568885490523085290650630550748445698208825344",
+    "-431083275978695574376604318986250023716043121362387972013239/401734511064747568885490523085290650630550748445698208825344"
+   ],
+   "period": [
+    "678111609517344177411327955720280678375392176219571777807183/1569275433846670190958947355801916604025588861116008628224",
+    "678111609517344177411327955720280902239932766083629831529295/1569275433846670190958947355801916604025588861116008628224"
+   ],
+   "defect_norm_upper": 5.153479123619572e-19,
+   "krawczyk_ratio_upper": 7.469774188531737e-08,
+   "max_chain_link": 6.433251284626965e-31,
+   "time_tail_max": 7.192317534297028e-35,
+   "crossings": 312,
+   "interior_crossings": 311,
+   "contour_steps": 16580,
+   "precision_bits": 200,
+   "time_terms": 30,
+   "published_T_inside_period": true
   },
   "2_linear_stability": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "method": "symplectic monodromy spectrum (a=tr L, b=(a^2-tr L^2)/2)",
-   "reason": "verify r=1e-32:exit1:Traceback (most recent call last): |   File \"/workspace/three-body-kam/batch/verify.py\", line 365, in <module> |     run(*[int(sys.argv[1])], *sys.argv[2:]) |   File \"/workspace/three-body-kam/batch/verify.py\", line 263, in run |     require(local <= width, f\"chain link {k}, deviation {local}, allowed {width}\") |   File \"/workspace/three-body-kam/astra_delivery/HHT6/kam/tm_cauchy.py\", line 17, in require |     raise Rejected(msg) | kam.tm_cauchy.Rejected: chain link 139, deviation [1.0427820448239257239210514244610435207668070423794810223363e-30 +/- 1.45e-89], allowed [1.0000000000000000000000000000000000000000000000000000000000e-30 +/- 7.63e-91]"
+   "s1": [
+    1.4466782063438588,
+    1.4466782063438588
+   ],
+   "s2": [
+    1.8991106626031204,
+    1.8991106626031204
+   ],
+   "alpha": [
+    [
+     0.12130317889825543,
+     0.12130317889825543
+    ],
+    [
+     0.05076747254612748,
+     0.05076747254612748
+    ]
+   ],
+   "krein_signs": [
+    1,
+    1
+   ],
+   "discriminants": [
+    0.20469512747678864,
+    6.840768175564099e-18
+   ]
   },
   "3_nonresonance": {
-   "verdict": "FAIL",
-   "method": "order<=4 divisor gaps |k1 a1 + k2 a2 - m|"
+   "verdict": "PASS",
+   "method": "order<=4 divisor gaps |k1 a1 + k2 a2 - m|",
+   "min_multiplier_gap": 0.12412764949087536,
+   "multiplier_at": [
+    2,
+    -1
+   ],
+   "min_angle_gap": 0.019768233806000474,
+   "angle_at": [
+    -1,
+    2
+   ],
+   "quadratic_divisor_min": 0.12412764949087536
   },
   "4_twist": {
-   "verdict": "FAIL",
-   "method": "third-order Birkhoff normal form, det D != 0"
+   "verdict": "PASS",
+   "method": "third-order Birkhoff normal form, det D != 0",
+   "detD": [
+    -140452259.06992504,
+    -140448115.69380352
+   ],
+   "detD_width": 4143.376121520996,
+   "twist_ok": true,
+   "symmetry_gap": [
+    "-82912130582323983458317186146635437364244552274184476739/392318858461667547739736838950479151006397215279002157056",
+    "82914952589399619147683422525462565186465119165135480765/392318858461667547739736838950479151006397215279002157056"
+   ],
+   "uniform_cubic_radius": 112.40601033293655
   }
  },
  "timings_s": {
-  "plan": 0.0,
-  "build": 11.33,
-  "verify": 240.67
+  "plan": 64.28,
+  "build": 10.68,
+  "verify": 80.86,
+  "events": 3.37,
+  "finish": 0.16
  },
  "timings_note": "seconds of the invocation(s) that wrote this certificate; plan and cache stages were resumed across calls on a 4 vCPU host",
  "work_dir": "batch_results/work/row313",
+ "syzygy": {
+  "word": "213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213",
+  "length": 312,
+  "events": 311
+ },
  "cost": {
-  "steps": null,
-  "crossings": null,
-  "precision_bits": null,
-  "time_terms": null,
-  "workers": 2
+  "steps": 16580,
+  "crossings": 312,
+  "precision_bits": 200,
+  "time_terms": 30,
+  "workers": 3
  },
  "stage_verdicts": {
-  "1_existence": "FAIL",
-  "2_linear_stability": "FAIL",
-  "3_nonresonance": "FAIL",
-  "4_twist": "FAIL"
+  "1_existence": "PASS",
+  "2_linear_stability": "PASS",
+  "3_nonresonance": "PASS",
+  "4_twist": "PASS"
  },
- "verdict": "FAILED",
- "failed_stage": "1_existence",
- "reason": "verify r=1e-32:exit1:Traceback (most recent call last): |   File \"/workspace/three-body-kam/batch/verify.py\", line 365, in <module> |     run(*[int(sys.argv[1])], *sys.argv[2:]) |   File \"/workspace/three-body-kam/batch/verify.py\", line 263, in run |     require(local <= width, f\"chain link {k}, deviation {local}, allowed {width}\") |   File \"/workspace/three-body-kam/astra_delivery/HHT6/kam/tm_cauchy.py\", line 17, in require |     raise Rejected(msg) | kam.tm_cauchy.Rejected: chain link 139, deviation [1.0427820448239257239210514244610435207668070423794810223363e-30 +/- 1.45e-89], allowed [1.0000000000000000000000000000000000000000000000000000000000e-30 +/- 7.63e-91]",
+ "verdict": "CERTIFIED",
+ "reason": "",
  "note": "Computer-assisted certificate, not peer reviewed. No claim of world first: rows 1, 4 and 88 already carry KAM proofs by Kapela-Simo (2017) and Nguyen (2026). Independent existence verifier (independent.py) is not run in this batch; the existence stage here is the primary Krawczyk image only.",
  "hashes": {
-  "plan313.json": "5c591a6d57c14f5343fbe9f4c18682e3ec1f5af7bc86f65aa29e1534e1c3c4d1"
+  "plan313.json": "63f544da36287628e4b4f6d5b814ba7c4aceb41e53a06cd7b49d1fc5f6061446",
+  "jet313.json": "dda4ec0fb5c7af916c7e87941365e545d55a90155bd5609b9f2f41460a0aafb1",
+  "torsion313.json": "795a5aceb091639aa4367e3a7d0ab6ed5aaa0d6e1ea1c5f14b97168fe7360773",
+  "events313.json": "c4cfcf9f409cd41694f96eda097f5e66880e25ef7aeba2b4774e48c603e5241a"
  }
 }

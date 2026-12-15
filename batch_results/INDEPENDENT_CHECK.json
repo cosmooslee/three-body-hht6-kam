@@ -599,12 +599,50 @@
     "detD_overlap": null,
     "elapsed_ms": 44
    }
+  },
+  "313": {
+   "row": 313,
+   "work": "/workspace/three-body-kam/batch_results/work/row313",
+   "source": "batch_results/HHT_row313.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '620479818.7978576')",
+    "chain_tolerance": "1e-25",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 30
+   }
+  },
+  "353": {
+   "row": 353,
+   "work": "/workspace/three-body-kam/batch_results/work/row353",
+   "source": "batch_results/HHT_row353.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '2260711221.221261')",
+    "chain_tolerance": "1e-25",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 20
+   }
   }
  },
  "summary": {
-  "orbits": 30,
+  "orbits": 32,
   "stage1_pass": 3,
-  "stage4_pass": 29,
+  "stage4_pass": 31,
   "both": 3
  },
  "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit.",

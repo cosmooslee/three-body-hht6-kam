@@ -1,25 +1,26 @@
 cff-version: 1.2.0
 message: "If you use this software or its certificates, please cite it as below."
 type: software
-title: "Computer-assisted KAM certificate for HHT three-body orbit no. 6 (with figure-eight regression)"
-version: 1.0.2
-date-released: "2026-12-14"
+title: "Four-stage KAM certificates for 32 orbits of the HHT three-body catalogue"
+version: 1.1.0
+date-released: "2026-12-15"
 license: MIT
 repository-code: "https://github.com/cosmooslee/three-body-hht6-kam"
 authors:
   - family-names: Lee
     given-names: Dongkeun
 abstract: >-
-  Interval-arithmetic (Arb/FLINT) certificate for the periodic solution of the planar
-  equal-mass Newtonian three-body problem at zero angular momentum near Hristov-Hristova-
-  Tanikawa catalogue row 6. Four stages are enclosed: existence and uniqueness by a
-  Krawczyk test, two simple elliptic multiplier pairs, non-resonance through order four,
-  and a non-degenerate Birkhoff torsion matrix with determinant in
-  [-8657050.913, -8657050.851]. The Kapela-Simo criterion is applied as an external
-  theorem. Row 1 (figure-eight) reproduces the published torsion values. Existence and
-  period are re-checked by a separately implemented verifier, and the torsion stage by a
-  separately implemented real-symplectic verifier. Not peer reviewed; no priority claim;
-  no Lyapunov stability claim.
+  Interval-arithmetic (Arb/FLINT) four-stage certificates for periodic solutions of the
+  planar equal-mass Newtonian three-body problem at zero angular momentum, for orbits of the
+  Hristov-Hristova-Tanikawa catalogue: existence and uniqueness of the return-map fixed point
+  by a Krawczyk test, two simple elliptic multiplier pairs, non-resonance through order four,
+  and a non-degenerate third-order Birkhoff torsion matrix (twist), which with the
+  Kapela-Simo criterion yields invariant tori. Batches 1-7 hold certificates for 32 catalogue
+  rows (31 batch rows plus row 6); rows 1 and 4 reproduce published results, so 29 rows lie
+  beyond the literature. Every certified orbit is also checked by a separate 235-bit
+  existence verifier and a separate real-symplectic twist verifier that import no producer
+  code; their refusals are recorded as refusals. Not peer reviewed; no priority claim; no
+  Lyapunov stability claim.
 keywords:
   - three-body problem
   - KAM theory

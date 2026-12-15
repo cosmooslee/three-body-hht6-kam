@@ -49,25 +49,42 @@ DOI of the v1.0.0 package: [10.5281/zenodo.25178100](https://doi.org/10.5281/zen
   chain width of 1e-33 reproduces the 1e-30 plan bit for bit (3 386 of 3 386 step entries
   equal), and a Krawczyk box of 1e-42 is refused by the Krawczyk test itself, 1e-37 being the
   tightest box this engine accepts. Row 313 stopped at ① (chain link 139, deviation
-  1.043e-30 > 1e-30) and row 32 was not rebuilt; both are batch-7 work. The project now holds
-  four-stage certificates for **30 catalogue rows** (29 batch rows plus row 6).
+  1.043e-30 > 1e-30) and row 32 was not rebuilt; both were batch-7 work.
+* **Batch 7 (15 December) — the chain-width rows, the 2018 rows, and the pool.** Four rows ran
+  2-lane and two closed all four stages: **row 313** (the batch-6 ① failure, replanned at a chain
+  width of 1e-29 — 312 crossings, 16,580 steps, `det D = [−140452259.07, −140448115.69]`) and
+  **row 353** (the pool candidate with the widest spectrum margin, 0.235 — 330 crossings,
+  17,622 steps, `det D = [−806286443.47, −805966959.56]`). Rows 313, 32 and 17 all refused ① at a
+  chain width of 1e-30 with local deviations of 1.01e-30 … 1.06e-30, and in every case the
+  replanned 1e-29 chain is **the same chain** — 0 of 16,580, 0 of 10,867 and 0 of 9,244 step
+  entries differ, so only the link tolerance changed. Rows 32 (2018 II.17.B, Broucke) and 17
+  (2018 VIIa.11.A) close ①–③ and fail ④ as the encounter-orbit rule predicts: their third-order
+  jets are enclosed with relative half-widths of 2.2e+8 and 5.5e+7, and `det D` is symmetric at
+  ±2.0e+32 and ±7.8e+33. Their stage-2 angles match the 2018 printed values to 1.4e-7 / 5.3e-6
+  and 1.3e-5 / 9.3e-4, which takes the 2018 mapping to **10 of 11 rows** (row 21 remains).
+  Because `verify.py` pins each cache to the SHA-256 of the plan file, a replan invalidates the
+  cache: row 32's 10,867-step cache was rebuilt from scratch after its replan. The project now
+  holds four-stage certificates for **32 catalogue rows** (31 batch rows plus row 6), 29 of them
+  beyond the literature (19 distinct orbits).
 * **Independent double check of every certified orbit (15 December):** two verifiers that
-  import no producer code were run over all 30 rows, batch 6 included
+  import no producer code were run over all 32 rows, batches 6 and 7 included
   (`batch_results/INDEPENDENT_CHECK.json`).
-  Stage ④ (the delivered `verify_twist.py`, unmodified) closes **29 of 30** (row 10's `det D`
+  Stage ④ (the delivered `verify_twist.py`, unmodified) closes **31 of 32** (row 10's `det D`
   interval straddles zero and stays undetermined; re-running the same verifier with its
   precision constant at 512 bit returns the same interval to 2e-4, so the gap is the
   conditioning of the delivered jet boxes rather than the arithmetic, while its second
   readout — the averaged-quartic Hessian — fixes `det D` negative and overlapping the
   certificate); stage ① (a separate 235-bit
-  fixed-point existence verifier) closes **3 of 30** (rows 1, 6, 11) and **refuses the other
-  27**, recording for each the ratio of its own Krawczyk enclosure to the delivered 10⁻³⁵ box
-  (1.08 … 9.0×10¹¹) and the chain tolerance it used. The two long batch-5 rows (926, 927)
+  fixed-point existence verifier) closes **3 of 32** (rows 1, 6, 11) and **refuses the other
+  29**, recording for each the ratio of its own Krawczyk enclosure to the delivered 10⁻³⁵ box
+  (1.08 … 2.3×10⁹) and the chain tolerance it used. The two long batch-5 rows (926, 927)
   close that verifier's chain only at 1e-22 — one decade looser and its own Gronwall test
   breaks — and then refuse the Krawczyk test, so they are recorded as refusals with that
-  tolerance. That ratio is a limit of this verifier's own accumulated chain width, not of the
-  certificates, whose Krawczyk ratios at the same box are 10⁻¹³…10⁻⁵ — but **it is not a pass
-  and is not counted as one**.
+  tolerance. The batch-7 rows 313 and 353 close its chain only at 1e-25 (at 1e-29, 1e-28 and
+  1e-27 the chain itself refuses, at links 9,619, 16,414 and 16,484) and then refuse the
+  Krawczyk test by 6.2e+8 and 2.3e+9, recorded as refusals with that tolerance. That ratio is a
+  limit of this verifier's own accumulated chain width, not of the certificates, whose Krawczyk
+  ratios at the same box are 10⁻¹³…10⁻² — but **it is not a pass and is not counted as one**.
 * **Raised-precision rerun of the stage-① independent check (15 December):** the delivered
   single-orbit `independent.py` with two settings changed — working precision 235 → 400 bit
   and the trial tube in `path()` 1e−21 → 1e−27 (the tube is still verified by the same Gronwall
