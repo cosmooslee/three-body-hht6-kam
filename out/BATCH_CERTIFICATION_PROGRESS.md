@@ -947,7 +947,7 @@ three-body-kam/
     plan.py  build.py  verify.py  check_events.py  finish.py
                                      HHT6 드라이버의 일반화 복제본 (차이는 각 docstring)
   batch_results/
-    HHT_row001…927.json              궤도별 인증서 (34개: 인증 27 / 실패 7; release row 6은 별도)
+    HHT_row001…353.json              궤도별 인증서 (인증 31 / 실패 10; release row 6은 별도)
     BATCH_SUMMARY.json               1~5차 통합 요약 + 독립 검증 요약 (기계 판독용)
     INDEPENDENT_CHECK.json           독립 ①·④ 결과 (30궤도, 거절 사유·사용 허용치 + row 10의 512 bit 재확인)
     independent/                     독립 검증기 출력 증거 (independentNNN.json, twist_independentNNN.json,
