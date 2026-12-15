@@ -42,6 +42,20 @@ DOI of the v1.0.0 package: [10.5281/zenodo.25178100](https://doi.org/10.5281/zen
   (1.08 … 2.7×10⁷) and the chain tolerance it used. That ratio is a limit of this verifier's
   own accumulated chain width, not of the certificates, whose Krawczyk ratios at the same box
   are 10⁻¹³…10⁻⁵ — but **it is not a pass and is not counted as one**.
+* **Raised-precision rerun of the stage-① independent check (15 December):** the delivered
+  single-orbit `independent.py` with two settings changed — working precision 235 → 400 bit
+  and the trial tube in `path()` 1e−21 → 1e−27 (the tube is still verified by the same Gronwall
+  check; no pass criterion changed) — was run on the ten batch-1/2 rows. It closes **7 of 10**:
+  rows 10, 36, 37, 40, 41, 72, 105. Rows 2, 34 and 35 are still refused (row 2 by the Gronwall
+  check at step 128, rows 34 and 35 by Krawczyk), so they remain engine-certified only. The
+  batch-3 and batch-4 rows (107, 162, 163, 191, 192, 212, 240, 261, 308, 309, 546) have not been
+  run at the raised setting. Together with the 235-bit passes of rows 1, 6 and 11, stage ① is
+  independently closed for **10 of the 24 rows**. The certificates and their verdicts are
+  unchanged.
+* **Scaled copies.** Seven pairs of rows are the same orbit up to the Newtonian scaling
+  (identical s₁, s₂ and stage-③ gap; `T·|E|^{3/2}` agrees to 10 digits): 10/11, 34/35, 36/37,
+  40/41, 162/163, 191/192, 308/309. The 23 counted rows are therefore **16 distinct orbits**,
+  and the 22 rows without a published or conditional KAM result are **15 distinct orbits**.
 * **Whole-catalogue float screening:** all 971 rows screened (`batch/screen_all.py`), twist
   indicators for the 389 rows with `ρ = r_min·|E| ≥ 0.01`, 110-row candidate pool. It
   predicts the stage-④ outcome of the nine batch-2 orbits correctly, including the two that
@@ -139,6 +153,20 @@ width before the row can be attempted again; no certificate is claimed for it. C
 keep the per-stage verdicts, so those rows are "twist not closed" (or, for 927, "plan width
 not sufficient"), not "orbit unstable".
 
+Independent stage-① status of the certified rows (see the bullets at the top):
+
+| status | rows |
+|---|---|
+| closed by the separate verifier at 235 bit | 1, 6, 11 |
+| closed only at the raised setting (400 bit, tube 1e−27) | 10, 36, 37, 40, 41, 72, 105 |
+| refused at both settings (engine-certified only) | 2, 34, 35 |
+| raised setting not yet run (refused at 235 bit) | 107, 162, 163, 191, 192, 212, 240, 261, 308, 309, 546 |
+
+Stage ③ requires the order-≤4 divisor gaps `|k₁α₁ + k₂α₂ − m|` to be nonzero. Rows 1 (0.0084),
+34/35 (0.0046), 36/37 (0.0042), 40/41 (0.0026), 212 (0.0054) and 546 (0.0089) have a minimum
+angle gap below 0.01; they are listed so that a reader applying a 0.01 margin can see which
+rows it removes.
+
 `batches` also restricts the work: `batch_results/work/rowNNN/` holds resumable plan, jet
 and certificate JSON plus logs; the ~110 MB step cache of an orbit is deleted once its
 certificate is `CERTIFIED` (`--keep-cache` keeps it, and any stage can be rebuilt). The
@@ -180,7 +208,8 @@ the product of the s₂ margin and the cubic jet radius, which the float screen 
   of that jet. The weakest link named in v1.0.0 is the row 6 cubic jet with maximum
   coefficient radius `4.43×10⁻⁷`.
 * **The batch stage ① is the primary Krawczyk image only — and the independent one refuses
-  17 of the 20 orbits.** `batch/independent_batch.py` (separate 235-bit fixed-point
+  21 of the 24 orbits at 235 bit (14 of 24 remain refused or untested after the 400-bit
+  rerun).** `batch/independent_batch.py` (separate 235-bit fixed-point
   arithmetic, own Taylor models, Gronwall and Krawczyk) now runs per batch row, but it fixes
   the Krawczyk box at the delivered 10⁻³⁵ while its own enclosure of `K` is wider than that
   box for any chain longer than a few thousand steps; the refusal ratios (1.08 … 2.0×10⁹)
