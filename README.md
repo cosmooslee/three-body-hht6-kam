@@ -174,9 +174,9 @@ Independent stage-① status of the certified rows (see the bullets at the top):
 | raised setting not yet run (refused at 235 bit) | 107, 162, 163, 191, 192, 212, 240, 261, 308, 309, 546 |
 
 Stage ③ requires the order-≤4 divisor gaps `|k₁α₁ + k₂α₂ − m|` to be nonzero. Rows 1 (0.0084),
-34/35 (0.0046), 36/37 (0.0042), 40/41 (0.0026), 212 (0.0054) and 546 (0.0089) have a minimum
-angle gap below 0.01; they are listed so that a reader applying a 0.01 margin can see which
-rows it removes.
+34/35 (0.0046), 36/37 (0.0042), 40/41 (0.0026), 212 (0.0054), 546 (0.0089) and the batch-5 pair
+926/927 (0.0047) have a minimum angle gap below 0.01; they are listed so that a reader applying
+a 0.01 margin can see which rows it removes.
 
 `batches` also restricts the work: `batch_results/work/rowNNN/` holds resumable plan, jet
 and certificate JSON plus logs; the ~110 MB step cache of an orbit is deleted once its
