@@ -1,0 +1,70 @@
+{
+ "author": "Dongkeun Lee",
+ "pipeline": "three-body-kam/batch_prove.py",
+ "engine": "astra_delivery/HHT6 (Arb 4-stage; python-flint 0.9.0 / FLINT 3.6.0, 200 bits)",
+ "row": 313,
+ "published": {
+  "vx": "0.4650036613564110400011915145878283480307911538077513446784758651635307162823035564336682879776434465e0",
+  "vy": "0.5093327857099112812685532059715815189455838551809747405518670592629552456061074681032834858341969568e0",
+  "T": "0.4321176479868356199988906905322928101523435665873590345054089668002141883972120442130998386003141777e3",
+  "Tstar": "0.4803248471568192729438704978679310308944646820269273781620012219091781231477693742956042943296686393e3"
+ },
+ "orbit": {
+  "region": "Figure8",
+  "partner": 312,
+  "rmin": 0.4910172640274875,
+  "rho": 0.526888591617539,
+  "float_ncross": null,
+  "float_closure": null
+ },
+ "environment": {
+  "python": "3.12.16"
+ },
+ "stages": {
+  "1_existence": {
+   "verdict": "FAIL",
+   "method": "Krawczyk, DF = DPhi - I, single shooting",
+   "reason": "verify r=1e-32:exit1:Traceback (most recent call last): |   File \"/workspace/three-body-kam/batch/verify.py\", line 365, in <module> |     run(*[int(sys.argv[1])], *sys.argv[2:]) |   File \"/workspace/three-body-kam/batch/verify.py\", line 263, in run |     require(local <= width, f\"chain link {k}, deviation {local}, allowed {width}\") |   File \"/workspace/three-body-kam/astra_delivery/HHT6/kam/tm_cauchy.py\", line 17, in require |     raise Rejected(msg) | kam.tm_cauchy.Rejected: chain link 139, deviation [1.0427820448239257239210514244610435207668070423794810223363e-30 +/- 1.45e-89], allowed [1.0000000000000000000000000000000000000000000000000000000000e-30 +/- 7.63e-91]"
+  },
+  "2_linear_stability": {
+   "verdict": "FAIL",
+   "method": "symplectic monodromy spectrum (a=tr L, b=(a^2-tr L^2)/2)",
+   "reason": "verify r=1e-32:exit1:Traceback (most recent call last): |   File \"/workspace/three-body-kam/batch/verify.py\", line 365, in <module> |     run(*[int(sys.argv[1])], *sys.argv[2:]) |   File \"/workspace/three-body-kam/batch/verify.py\", line 263, in run |     require(local <= width, f\"chain link {k}, deviation {local}, allowed {width}\") |   File \"/workspace/three-body-kam/astra_delivery/HHT6/kam/tm_cauchy.py\", line 17, in require |     raise Rejected(msg) | kam.tm_cauchy.Rejected: chain link 139, deviation [1.0427820448239257239210514244610435207668070423794810223363e-30 +/- 1.45e-89], allowed [1.0000000000000000000000000000000000000000000000000000000000e-30 +/- 7.63e-91]"
+  },
+  "3_nonresonance": {
+   "verdict": "FAIL",
+   "method": "order<=4 divisor gaps |k1 a1 + k2 a2 - m|"
+  },
+  "4_twist": {
+   "verdict": "FAIL",
+   "method": "third-order Birkhoff normal form, det D != 0"
+  }
+ },
+ "timings_s": {
+  "plan": 0.0,
+  "build": 11.33,
+  "verify": 240.67
+ },
+ "timings_note": "seconds of the invocation(s) that wrote this certificate; plan and cache stages were resumed across calls on a 4 vCPU host",
+ "work_dir": "batch_results/work/row313",
+ "cost": {
+  "steps": null,
+  "crossings": null,
+  "precision_bits": null,
+  "time_terms": null,
+  "workers": 2
+ },
+ "stage_verdicts": {
+  "1_existence": "FAIL",
+  "2_linear_stability": "FAIL",
+  "3_nonresonance": "FAIL",
+  "4_twist": "FAIL"
+ },
+ "verdict": "FAILED",
+ "failed_stage": "1_existence",
+ "reason": "verify r=1e-32:exit1:Traceback (most recent call last): |   File \"/workspace/three-body-kam/batch/verify.py\", line 365, in <module> |     run(*[int(sys.argv[1])], *sys.argv[2:]) |   File \"/workspace/three-body-kam/batch/verify.py\", line 263, in run |     require(local <= width, f\"chain link {k}, deviation {local}, allowed {width}\") |   File \"/workspace/three-body-kam/astra_delivery/HHT6/kam/tm_cauchy.py\", line 17, in require |     raise Rejected(msg) | kam.tm_cauchy.Rejected: chain link 139, deviation [1.0427820448239257239210514244610435207668070423794810223363e-30 +/- 1.45e-89], allowed [1.0000000000000000000000000000000000000000000000000000000000e-30 +/- 7.63e-91]",
+ "note": "Computer-assisted certificate, not peer reviewed. No claim of world first: rows 1, 4 and 88 already carry KAM proofs by Kapela-Simo (2017) and Nguyen (2026). Independent existence verifier (independent.py) is not run in this batch; the existence stage here is the primary Krawczyk image only.",
+ "hashes": {
+  "plan313.json": "5c591a6d57c14f5343fbe9f4c18682e3ec1f5af7bc86f65aa29e1534e1c3c4d1"
+ }
+}
