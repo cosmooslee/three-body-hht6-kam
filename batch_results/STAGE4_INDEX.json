@@ -1,7 +1,7 @@
 {
  "author": "Dongkeun Lee",
  "updated": "2026-12-15",
- "note": "Stage-4 index: the two empirically sufficient conditions for the twist stage, measured on the 40 published certificates. (a) spectrum margin 2 - max|s_i| from stage 2; (b) median relative half-width of the 80 degree-3 coefficients of the enclosed return jet, i.e. median of (radius / |midpoint|). On all 40 rows: 4_twist PASS iff (a) > ~2e-4 and (b) < ~1e-4. Boundaries seen: rows 40/41 pass at margin 2.7e-4, row 33 fails at 1.6e-4; row 212 passes at jet 3.3e-5, row 160 fails at 1.5e-4. This is an observation on 40 rows, not a theorem, and (b) is only measurable after stage 1.",
+ "note": "Stage-4 index: the two empirically sufficient conditions for the twist stage, measured on the 40 published certificates. (a) spectrum margin 2 - max|s_i| from stage 2; (b) median relative half-width of the 80 degree-3 coefficients of the enclosed return jet, i.e. median of (radius / |midpoint|). On all 40 rows: 4_twist PASS iff (a) > ~2e-4 and (b) < ~1e-4. Boundaries seen: rows 40/41 pass at margin 2.7e-4, row 33 fails at 1.6e-4; row 212 passes at jet 3.3e-5, row 160 fails at 1.5e-4. This is an observation on 40 rows, not a theorem, and (b) is only measurable after stage 1. | Batch 7 (15 December): rows 313, 353, 32 and 17 were added. For those four the jet column is read directly from the delivered `jet{n}.json` third-order table (34 enclosed entries), reported as `deg3_median_rel_halfwidth` / `deg3_worst_rel_halfwidth`; it is the same quantity in spirit as the 80-coefficient column of batches 1-6 but is not numerically comparable to it, so it is not used for the empirical condition (b) on those rows.",
  "rows": {
   "1": {
    "verdict": "CERTIFIED",
@@ -436,16 +436,17 @@
    "steps": 16773
   },
   "313": {
-   "verdict": "FAILED",
-   "stage4": "FAIL",
-   "spectrum_margin": null,
-   "jet_median_rel_halfwidth": null,
-   "jet_worst_rel_halfwidth": null,
-   "uniform_cubic_radius": null,
-   "detD_mid": null,
-   "detD_width": null,
-   "detD_relative_width": null,
-   "steps": null
+   "verdict": "CERTIFIED",
+   "stage4": "PASS",
+   "spectrum_margin": 0.10088933739687955,
+   "deg3_entries": 34,
+   "deg3_median_rel_halfwidth": 1.9489045978092854e-08,
+   "deg3_worst_rel_halfwidth": 1.7297420795798781e-06,
+   "uniform_cubic_radius": 112.40601033293655,
+   "detD_mid": -140450187.38186428,
+   "detD_width": 4143.376121520996,
+   "detD_relative_width": 2.9500680623912162e-05,
+   "steps": 16580
   },
   "546": {
    "verdict": "CERTIFIED",
@@ -482,6 +483,45 @@
    "detD_width": 8834681680.0,
    "detD_relative_width": 0.08705550323632322,
    "steps": 27597
+  },
+  "353": {
+   "verdict": "CERTIFIED",
+   "stage4": "PASS",
+   "spectrum_margin": 0.234786727875669,
+   "deg3_entries": 34,
+   "deg3_median_rel_halfwidth": 2.8652149386356045e-08,
+   "deg3_worst_rel_halfwidth": 1.0648000062386979e-06,
+   "uniform_cubic_radius": 7.156969703819057,
+   "detD_mid": -806126701.5170407,
+   "detD_width": 319483.91015625,
+   "detD_relative_width": 0.000396319721893614,
+   "steps": 17622
+  },
+  "32": {
+   "verdict": "FAILED",
+   "stage4": "FAIL",
+   "spectrum_margin": 0.04438501484730839,
+   "deg3_entries": 34,
+   "deg3_median_rel_halfwidth": 216532861.09239846,
+   "deg3_worst_rel_halfwidth": 9441780403308.24,
+   "uniform_cubic_radius": 217.92103980234492,
+   "detD_mid": 0.0,
+   "detD_width": 3.9372986450298534e+32,
+   "detD_relative_width": null,
+   "steps": 10867
+  },
+  "17": {
+   "verdict": "FAILED",
+   "stage4": "FAIL",
+   "spectrum_margin": 0.003101921844487432,
+   "deg3_entries": 34,
+   "deg3_median_rel_halfwidth": 54686195.55888027,
+   "deg3_worst_rel_halfwidth": 206525234662.7406,
+   "uniform_cubic_radius": 0.0,
+   "detD_mid": 0.0,
+   "detD_width": 1.5674792231870403e+34,
+   "detD_relative_width": null,
+   "steps": 9244
   }
  }
 }

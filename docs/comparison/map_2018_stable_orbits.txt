@@ -1,0 +1,27 @@
+2018 label                 nu1        nu2        row      T*         dev(nu1,nu2) status        
+------------------------------------------------------------------------------------------------
+S-orbit                    0.131093   0.470591   -        -          -          -               (no candidate: best row 746 dev 2.6e-02)
+Moore 8  (8^1)             0.298093   0.00842275 1        6.326      3.0e-06,1.6e-06 CERTIFIED       (next best 337, dev 1.3e-01)
+NC1 = 8^7  (choreography)  0.27216    0.158544   6        35.043     3.4e-06,1.6e-06 CERTIFIED (v1.0.0 package)  (next best 7, dev 3.4e-06)
+V.17.H  (O13 = 8^17)       0.31573    0.0002988  -        -          -          -               (no candidate: best row 902 dev 1.3e-01)
+V.17.I  (O14 = 8^17)       0.0435411  0.000262681 -        -          -          -               (no candidate: best row 583 dev 3.5e-01)
+V.17.J  (O15 = 8^17)       0.0435411  0.000262681 -        -          -          -               (no candidate: best row 583 dev 3.5e-01)
+II.11.A  (bumblebee)       0.137149   0.0325135  16       63.534     1.9e-04,4.2e-06 pending         (next best 903, dev 3.1e-02)
+IVa.2.A  (moth I)          0.159013   0.491881   2        14.894     3.8e-07,6.2e-07 CERTIFIED       (next best 110, dev 9.1e-02)
+IVa.4.A  (moth II)         0.108451   0.0886311  4        28.669     7.7e-07,3.6e-06 pending         (next best 613, dev 1.1e-01)
+IVb.3.A  (butterfly III)   0.378728   0.00173642 3        13.867     4.7e-05,9.6e-07 FAILED          (next best 206, dev 1.0e-01)
+I.5.A                      0.170764   0.001476   -        -          -          -               (no candidate: best row 5 dev 9.1e-02)
+I.14.A                     0.443006   0.000121435 -        -          -          -               (no candidate: best row 484 dev 1.0e-02)
+II.17.B                    0.138698   0.0335924  32       83.683     8.6e-06,6.9e-07 pending         (next best 16, dev 3.2e-02)
+III.13.A.beta              0.175816   0.000655417 -        -          -          -               (no candidate: best row 24 dev 7.4e-02)
+IVb.9.A                    0.194186   0.000561819 -        -          -          -               (no candidate: best row 14 dev 6.6e-03)
+IVc.12.B                   0.0863933  0.00394124 21       54.861     4.4e-05,1.2e-05 pending         (next best 284, dev 2.9e-02)
+IVc.17.A                   0.0442047  0.00206416 -        -          -          -               (no candidate: best row 115 dev 1.7e-01)
+VIIa.11.A                  0.416228   0.0088735  17       66.352     9.3e-04,1.3e-05 pending         (next best 817, dev 6.2e-02)
+VIIb.7.A                   0.27753    0.0360425  8        33.868     4.7e-06,3.5e-07 pending         (next best 864, dev 8.7e-02)
+VIIb.9.A                   0.216455   0.0584561  13       53.471     1.3e-05,5.6e-07 pending         (next best 289, dev 1.7e-02)
+VIIb.13.A                  0.0621421  0.0141894  -        -          -          -               (no candidate: best row 644 dev 1.2e-01)
+
+11 of 21 tabulated stable orbits are identified in the 971 catalogue.
+Excluded by construction: the S-orbit (collisional, the catalogue is
+collisionless).  The three 8^17 satellites and five others are not found.

@@ -1,0 +1,47 @@
+==============================================================================
+1. HHT 2026, 40-digit stability angles vs the certified enclosures
+==============================================================================
+  omega1 (published)  0.2721604273201954500972231561580742285907
+  alpha1 (enclosure) [+0.272160427320195450097110625413633763254e+00,
+                       +0.272160427320195450097335686901356511424e+00]
+  -> CONTAINED   (width 2.25e-22)
+  omega2 (published)  0.1585434650926582789826597754756358966972
+  alpha2 (enclosure) [+0.158543465092658278982527010231514613706e+00,
+                       +0.158543465092658278982792540719915280369e+00]
+  -> CONTAINED   (width 2.66e-22)
+
+  eigenvalues lambda = re +- i*im, and s = lambda + 1/lambda = 2*re:
+    2Re lambda = -0.277577200528729439162888687860026744821e+00
+    s1 enclosure [-0.277577200528729439164289083847984271564e+00, -0.277577200528729439161488291866849425004e+00]
+    -> CONTAINED
+    2Re lambda = 1.087062533162455289989854436631802257979e+00
+    s2 enclosure [+1.087062533162455289988454040638573557626e+00, +1.087062533162455289991254832619708404185e+00]
+    -> CONTAINED
+
+==============================================================================
+2. Suvakov (2014), Table 1 row NC1, vs the catalogue row 6 / certificate
+==============================================================================
+  v_x  2014 print 0.2554309326049807    catalogue 0.255430935650759462586761e+00
+       difference (2014 print - catalogue) = -3.046e-09
+  v_y  2014 print 0.516385834327506     catalogue 0.516385839015114263268270e+00
+       difference (2014 print - catalogue) = -4.688e-09
+  T    2014 print 35.043                catalogue 3.504308702166738922310231e+01
+       difference (2014 print - catalogue) = -8.702e-05
+
+  Closure test of the 2014 printed point (36-digit Taylor integration,
+  src/taylor3b.py, over the catalogue period, row 6):
+     |Phi_T(x_2014) - x_2014| = 1.77e-06, transverse part 1.57e-07,
+     time shift 7.79e-07;   same integrator on the catalogue point: 2.0e-34.
+  -> the 2014 printed digits are the accuracy of that 2014 search
+
+==============================================================================
+3. Dmitrasinovic et al. (2018), Table 2 row NC1 (8^7), vs the certificate
+==============================================================================
+  nu1 = 0.27216      certificate alpha1 (midpoint of the enclosure) = 0.272160427320195450097223e+00
+       relative difference = +1.57e-06    absolute = +4.27e-07
+  nu2 = 0.158544     certificate alpha2 (midpoint of the enclosure) = 0.158543465092658278982660e+00
+       relative difference = -3.37e-06    absolute = -5.35e-07
+
+  The 2018 exponents were obtained from monodromy matrices of orbits that
+  paper tabulates to 5-6 digits; the agreement is at the level of that
+  tabulation (a few 1e-6 relative), not of the 40-digit catalogue values.
