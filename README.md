@@ -17,19 +17,26 @@ DOI of the v1.0.0 package: [10.5281/zenodo.25178100](https://doi.org/10.5281/zen
 * **v1.0.0–v1.0.2 (Zenodo DOI):** row 6 certificate with the figure-eight regression, two
   separately written verifiers. Contents of this directory down to `SHA256SUMS`.
 * **Batch pipeline (this commit):** `batch_prove.py` certifies any catalogue row in four
-  stages and writes `batch_results/HHT_rowNNN.json`. Batches 1–3 hold four-stage
-  certificates for **20 catalogue rows** (the 19 batch rows plus row 6 of the earlier
-  release). One of the 20, the figure-eight row 1, already has published proofs, so **19 are
-  beyond the literature**, and **18 of those have no published or conditional KAM result**
+  stages and writes `batch_results/HHT_rowNNN.json`. Batches 1–4 hold four-stage
+  certificates for **24 catalogue rows** (the 23 batch rows plus row 6 of the earlier
+  release). One of the 24, the figure-eight row 1, already has published proofs, so **23 are
+  beyond the literature**, and **22 of those have no published or conditional KAM result**
   (row 2 is a cross-check against a public conditional value). No priority claim is made. Batch 3 (15 December) ran nine more rows and closed
-  seven: 212, 309, 308, 546, 240, 162, 163; rows 160 and 161 close ①–③ but not ④.
+  seven: 212, 309, 308, 546, 240, 162, 163; rows 160 and 161 close ①–③ but not ④. Batch 4
+  (15 December) ran five and closed four: **107, 191, 192, 261**; row 927 stops at stage ①
+  because the local chain deviation at link 27,341 (1.051e-30) exceeds the plan's chain
+  width (1e-30), so its certificate is not claimed and it needs a plan at a wider width.
 * **Independent double check of every certified orbit (15 December):** two verifiers that
-  import no producer code were run over all 20 rows (`batch_results/INDEPENDENT_CHECK.json`).
-  Stage ④ (the delivered `verify_twist.py`, unmodified) closes **19 of 20** (row 10's `det D`
-  interval straddles zero at 256 bit and stays undetermined); stage ① (a separate 235-bit
-  fixed-point existence verifier) closes **3 of 20** (rows 1, 6, 11) and **refuses the other
-  17**, recording for each the ratio of its own Krawczyk enclosure to the delivered 10⁻³⁵ box
-  (1.08 … 2.0×10⁹) and the chain tolerance it used. That ratio is a limit of this verifier's
+  import no producer code were run over all 24 rows (`batch_results/INDEPENDENT_CHECK.json`).
+  Stage ④ (the delivered `verify_twist.py`, unmodified) closes **23 of 24** (row 10's `det D`
+  interval straddles zero and stays undetermined; re-running the same verifier with its
+  precision constant at 512 bit returns the same interval to 2e-4, so the gap is the
+  conditioning of the delivered jet boxes rather than the arithmetic, while its second
+  readout — the averaged-quartic Hessian — fixes `det D` negative and overlapping the
+  certificate); stage ① (a separate 235-bit
+  fixed-point existence verifier) closes **3 of 24** (rows 1, 6, 11) and **refuses the other
+  21**, recording for each the ratio of its own Krawczyk enclosure to the delivered 10⁻³⁵ box
+  (1.08 … 2.7×10⁷) and the chain tolerance it used. That ratio is a limit of this verifier's
   own accumulated chain width, not of the certificates, whose Krawczyk ratios at the same box
   are 10⁻¹³…10⁻⁵ — but **it is not a pass and is not counted as one**.
 * **Whole-catalogue float screening:** all 971 rows screened (`batch/screen_all.py`), twist
@@ -86,7 +93,7 @@ python3 batch_prove.py 2 --stage cert           # reassemble a certificate only
 python3 batch/summarize.py                      # rebuild batch_results/BATCH_SUMMARY.json
 ```
 
-Certified orbits (batches 1–3, 14–15 December 2026):
+Certified orbits (batches 1–4, 14–15 December 2026):
 
 | row | region | batch | s₁ | s₂ | det D | crossings | steps |
 |---|---|---|---|---|---|---|---|
@@ -110,6 +117,10 @@ Certified orbits (batches 1–3, 14–15 December 2026):
 | 308 | Figure8 | 3 | −0.7034547031 | −0.2260487624 | [−5.540061e7, −5.530518e7] | 312 | 17234 |
 | 309 | Figure8 | 3 | −0.7034547031 | −0.2260487624 | [−4.232306e7, −4.221803e7] | 312 | 16773 |
 | 546 | Figure8 | 3 | −1.0321463592 | −0.7971701520 | [−1.633908e9, −1.633051e9] | 402 | 23683 |
+| 107 | Figure8 | 4 | −1.2881270252 | 1.9789091064 | [−3680971.55, −3680906.66] | 186 | 10091 |
+| 191 | Figure8 | 4 | 1.0428778849 | 1.8164344996 | [−3.846072507e11, −3.846064958e11] | 246 | 13868 |
+| 192 | Figure8 | 4 | 1.0428778849 | 1.8164344996 | [−2.472424765e11, −2.472325997e11] | 246 | 13319 |
+| 261 | Figure8 | 4 | −1.5032218667 | 1.7602060512 | [−1.328505443e9, −1.328439281e9] | 288 | 15538 |
 
 (Table lists the 19 counted orbits plus row 1; row 1 is the published Figure-8 value used
 as a regression, row 2 the cross-check against a public conditional twist value
@@ -118,8 +129,12 @@ and is not repeated in `batch_results/`.)
 
 Seven orbits closed ①–③ but not ④: rows 39 (s₂ = 2 − 3×10⁻¹⁰), 3, 9 (close encounter),
 38 and 33 (s₂ margin 1.7×10⁻⁶ and 1.6×10⁻⁴), and 160·161 from batch 3 (spectrum margin 0.83,
-but uniform cubic radius 6.94 and 0.36 → the `det D` interval straddles zero). Certificates
-keep the per-stage verdicts, so those rows are "twist not closed", not "orbit unstable".
+but uniform cubic radius 6.94 and 0.36 → the `det D` interval straddles zero). Row 927 of
+batch 4 is different: it fails **stage ①**, not ④ — the chain link at step 27,341 deviates
+1.051×10⁻³⁰ against the plan's 10⁻³⁰ chain width, so the plan has to be rebuilt at a wider
+width before the row can be attempted again; no certificate is claimed for it. Certificates
+keep the per-stage verdicts, so those rows are "twist not closed" (or, for 927, "plan width
+not sufficient"), not "orbit unstable".
 
 `batches` also restricts the work: `batch_results/work/rowNNN/` holds resumable plan, jet
 and certificate JSON plus logs; the ~110 MB step cache of an orbit is deleted once its

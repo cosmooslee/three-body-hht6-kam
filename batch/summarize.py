@@ -14,6 +14,7 @@ BATCH1 = {1, 2, 3, 9, 10, 36, 39, 40}
 BATCH2 = {11, 33, 34, 35, 37, 38, 41}
 EXTRA2 = {72, 105}
 BATCH3 = {212, 309, 308, 160, 161, 546, 240, 162, 163}
+BATCH4 = {927, 261, 191, 107, 192}
 
 
 def main():
@@ -33,7 +34,7 @@ def main():
         rec = dict(
             row=n,
             batch=(1 if n in BATCH1 else 2 if n in BATCH2 else "2-extra" if n in EXTRA2
-                   else 3 if n in BATCH3 else None),
+                   else 3 if n in BATCH3 else 4 if n in BATCH4 else None),
             verdict=c["verdict"],
             stages=c["stage_verdicts"],
             region=s.get("region"),
@@ -75,7 +76,7 @@ def main():
     doc = dict(
         author="Dongkeun Lee",
         updated="2026-12-15",
-        batches=[1, 2, 3],
+        batches=[1, 2, 3, 4],
         summary=dict(
             total=len(out),
             certified=len(certified),
@@ -105,8 +106,9 @@ def main():
     (RESULTS / "BATCH_SUMMARY.json").write_text(json.dumps(doc, indent=1))
     print(json.dumps(doc["summary"], indent=1))
     for r in out:
-        print(f"{r['row']:>4} {str(r['batch']):>8} {r['verdict']:<9} s2={r['s2'][0]:.10f} "
-              f"detD={r['detD'][0]:.3e} st={r['steps']}")
+        s2 = "-" if not r["s2"] else f"{r['s2'][0]:.10f}"
+        dd = "-" if not r["detD"] else f"{r['detD'][0]:.3e}"
+        print(f"{r['row']:>4} {str(r['batch']):>8} {r['verdict']:<9} s2={s2} detD={dd} st={r['steps']}")
 
 
 if __name__ == "__main__":

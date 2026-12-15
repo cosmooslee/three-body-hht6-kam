@@ -4,24 +4,25 @@
  "batches": [
   1,
   2,
-  3
+  3,
+  4
  ],
  "summary": {
-  "total": 26,
-  "certified": 19,
-  "failed": 7,
-  "distinct_catalogue_orbits_certified": 18,
+  "total": 31,
+  "certified": 23,
+  "failed": 8,
+  "distinct_catalogue_orbits_certified": 22,
   "earlier_release": [
    6
   ],
-  "distinct_catalogue_orbits_certified_total": 19
+  "distinct_catalogue_orbits_certified_total": 23
  },
  "note": "Row 6 was certified in the release_HHT6 package earlier on 2026-12-14 and is not repeated in this folder; the total counts it. Each certificate is a computer-assisted Arb enclosure of four stages (existence, linear stability, order-4 non-resonance, third-order twist). No priority claim: rows 1, 4 and 88 already carry published KAM proofs.",
  "independent": {
   "source": "batch_results/INDEPENDENT_CHECK.json",
-  "orbits_checked": 20,
+  "orbits_checked": 24,
   "stage1_pass": 3,
-  "stage4_pass": 19,
+  "stage4_pass": 23,
   "both": 3,
   "note": "Counts cover every CERTIFIED orbit including row 6 of the v1.0.0 package. A stage-1 refusal is a recorded refusal of the independent Krawczyk test, not a pass: see the `stage1_note` in INDEPENDENT_CHECK.json."
  },
@@ -1363,6 +1364,269 @@
     "stage1_crossings": null,
     "stage4_checks": 32
    }
+  },
+  {
+   "row": 107,
+   "batch": 4,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": null,
+   "published_T": "0.1657759077203727577314538758328890086617998883185935562406850793218279007391409289425032039399579202e3",
+   "rho": 0.5582952444336122,
+   "rmin": 0.3878009703621085,
+   "steps": 10091,
+   "crossings": 186,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1018517988167243043134222844204689080525734196832968125318071/1018517988167243043134222844204689080525734196832968125318070224677190649881668353091698688",
+   "krawczyk_ratio": 7.028293291603498e-08,
+   "s1": [
+    -1.288127025156186,
+    -1.288127025156186
+   ],
+   "s2": [
+    1.978909106371758,
+    1.978909106371758
+   ],
+   "alpha2": [
+    0.023133961834658278,
+    0.023133961834658278
+   ],
+   "min_angle_gap": 0.023133961834658278,
+   "quadratic_divisor_min": 0.14522704165630446,
+   "detD": [
+    -3680971.546922242,
+    -3680906.662629997
+   ],
+   "symmetry_gap_ok": true,
+   "uniform_cubic_radius": 0.03470829048249897,
+   "syzygy": "213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213",
+   "seconds": {
+    "plan": 208.13,
+    "build": 164.26,
+    "events": 2.07,
+    "finish": 0.16
+   },
+   "certificate": "batch_results/HHT_row107.json",
+   "reason": "",
+   "independent": {
+    "stage1": false,
+    "stage4": true,
+    "stage1_crossings": null,
+    "stage4_checks": 32
+   }
+  },
+  {
+   "row": 191,
+   "batch": 4,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": 192,
+   "published_T": "0.1951012395706466327357163869390991438223344399826596303718080010688386699105074116753697493117532882e3",
+   "rho": 0.5136296196106284,
+   "rmin": 0.33007712302954983,
+   "steps": 13868,
+   "crossings": 246,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1018517988167243043134222844204689080525734196832968125318071/1018517988167243043134222844204689080525734196832968125318070224677190649881668353091698688",
+   "krawczyk_ratio": 1.0141228099638596e-08,
+   "s1": [
+    1.0428778849000693,
+    1.0428778849000693
+   ],
+   "s2": [
+    1.816434499634783,
+    1.816434499634783
+   ],
+   "alpha2": [
+    0.06872183434982301,
+    0.06872183434982301
+   ],
+   "min_angle_gap": 0.02525404659021815,
+   "quadratic_divisor_min": 0.15850944249369153,
+   "detD": [
+    -384607250669.8701,
+    -384606495792.6074
+   ],
+   "symmetry_gap_ok": true,
+   "uniform_cubic_radius": 82.89658647845202,
+   "syzygy": "213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213",
+   "seconds": {
+    "plan": 193.12,
+    "build": 91.67,
+    "verify": 70.16,
+    "events": 3.27,
+    "finish": 0.62
+   },
+   "certificate": "batch_results/HHT_row191.json",
+   "reason": "",
+   "independent": {
+    "stage1": false,
+    "stage4": true,
+    "stage1_crossings": null,
+    "stage4_checks": 32
+   }
+  },
+  {
+   "row": 192,
+   "batch": 4,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": 191,
+   "published_T": "0.3785419150930389766176472554527260480758614474089865572397117786724558236991974029541060643746304959e3",
+   "rho": 0.5136333517909711,
+   "rmin": 0.5134772561946753,
+   "steps": 13319,
+   "crossings": 246,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1018517988167243043134222844204689080525734196832968125318071/1018517988167243043134222844204689080525734196832968125318070224677190649881668353091698688",
+   "krawczyk_ratio": 4.441836701709333e-07,
+   "s1": [
+    1.0428778849000693,
+    1.0428778849000693
+   ],
+   "s2": [
+    1.816434499634783,
+    1.816434499634783
+   ],
+   "alpha2": [
+    0.06872183434982301,
+    0.06872183434982301
+   ],
+   "min_angle_gap": 0.02525404659021815,
+   "quadratic_divisor_min": 0.15850944249369153,
+   "detD": [
+    -247242476472.49756,
+    -247232599662.70068
+   ],
+   "symmetry_gap_ok": true,
+   "uniform_cubic_radius": 17.544578426798438,
+   "syzygy": "213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213",
+   "seconds": {
+    "plan": 52.98,
+    "build": 161.31,
+    "events": 2.77,
+    "finish": 0.16
+   },
+   "certificate": "batch_results/HHT_row192.json",
+   "reason": "",
+   "independent": {
+    "stage1": false,
+    "stage4": true,
+    "stage1_crossings": null,
+    "stage4_checks": 32
+   }
+  },
+  {
+   "row": 261,
+   "batch": 4,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": 262,
+   "published_T": "0.4326509718081188389859505582602578957418473508767563949321650980079124760913556089586447636444041092e3",
+   "rho": 0.5255074357823948,
+   "rmin": 0.5170045866927748,
+   "steps": 15538,
+   "crossings": 288,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1018517988167243043134222844204689080525734196832968125318071/1018517988167243043134222844204689080525734196832968125318070224677190649881668353091698688",
+   "krawczyk_ratio": 1.9788825760618576e-07,
+   "s1": [
+    -1.5032218666585977,
+    -1.5032218666585977
+   ],
+   "s2": [
+    1.7602060511725885,
+    1.7602060511725885
+   ],
+   "alpha2": [
+    0.07873668379366654,
+    0.07873668379366654
+   ],
+   "min_angle_gap": 0.07180376993057207,
+   "quadratic_divisor_min": 0.48968760330174926,
+   "detD": [
+    -1328505443.3271189,
+    -1328439280.7670603
+   ],
+   "symmetry_gap_ok": true,
+   "uniform_cubic_radius": 23.454697401558974,
+   "syzygy": "213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213213",
+   "seconds": {
+    "plan": 45.3,
+    "verify": 98.23,
+    "events": 3.37,
+    "finish": 0.16
+   },
+   "certificate": "batch_results/HHT_row261.json",
+   "reason": "",
+   "independent": {
+    "stage1": false,
+    "stage4": true,
+    "stage1_crossings": null,
+    "stage4_checks": 32
+   }
+  },
+  {
+   "row": 927,
+   "batch": 4,
+   "verdict": "FAILED",
+   "stages": {
+    "1_existence": "FAIL",
+    "2_linear_stability": "FAIL",
+    "3_nonresonance": "FAIL",
+    "4_twist": "FAIL"
+   },
+   "region": "Figure8",
+   "partner": 926,
+   "published_T": "0.680385805655352627197004727950570483916295726019295104309044903930285596818247826247829425682295375e3",
+   "rho": 0.48062765544807795,
+   "rmin": 0.4368964785995016,
+   "steps": null,
+   "crossings": null,
+   "radius": null,
+   "chain_width": null,
+   "krawczyk_ratio": null,
+   "s1": null,
+   "s2": null,
+   "alpha2": null,
+   "min_angle_gap": null,
+   "quadratic_divisor_min": null,
+   "detD": null,
+   "symmetry_gap_ok": false,
+   "uniform_cubic_radius": null,
+   "syzygy": null,
+   "seconds": {
+    "plan": 62.44,
+    "build": 151.62,
+    "verify": 137.09
+   },
+   "certificate": "batch_results/HHT_row927.json",
+   "reason": "verify r=1e-35:exit1:Traceback (most recent call last): |   File \"/workspace/three-body-kam/batch/verify.py\", line 365, in <module> |     run(*[int(sys.argv[1])], *sys.argv[2:]) |   File \"/workspace/three-body-kam/batch/verify.py\", line 263, in run |     require(local <= width, f\"chain link {k}, deviation {local}, allowed {width}\") |   File \"/workspace/three-body-kam/astra_delivery/HHT6/kam/tm_cauchy.py\", line 17, in require |     raise Rejected(msg) | kam.tm_cauchy.Rejected: chain link 27341, deviation [1.0512150391514057593961437608695390135398917482880501662367e-30 +/- 4.60e-89], allowed [1.0000000000000000000000000000000000000000000000000000000000e-30 +/- 7.63e-91]",
+   "failed_stage": "1_existence"
   },
   {
    "row": 72,

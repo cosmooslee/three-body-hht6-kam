@@ -1,24 +1,30 @@
-# 3체 주기 궤도 KAM 안정성 — 1·2·3차 배치 인증(19궤도)과 전체 독립 검증
+# 3체 주기 궤도 KAM 안정성 — 1~4차 배치 인증(23궤도)과 전체 독립 검증
 
 **저자: Dongkeun Lee** · 2026-12-15 · 엔진: `astra_delivery/HHT6` Arb 4단계(200 bit, 시간차수 30)
 · 카탈로그: Hristov·Hristova·Tanikawa (2026) 971개 선형안정 궤도
 
 > English abstract. The batch pipeline (existence by Krawczyk, linear stability, order-4
-> non-resonance, third-order twist determinant) now covers three batches over the 971-row
+> non-resonance, third-order twist determinant) now covers four batches over the 971-row
 > catalogue: 8 rows in batch 1, 9 in batch 2, 9 in batch 3 (212, 309, 308, 160, 161, 546,
-> 240, 162, 163). Batch 3 closed seven of the nine (212, 309, 308, 546, 240, 162, 163); rows
-> 160 and 161 close stages ①–③ but not the twist determinant. The project now holds
-> four-stage certificates for 20 catalogue rows (the 19 batch rows plus row 6 of the earlier
-> release); one of the 20, the figure-eight row 1, already has published proofs, so 19 are
-> beyond the literature and 18 of those have no published or conditional KAM result. An independent
-> double check then ran over every certified orbit with two verifiers that import no
-> producer code: stage ④ (the cubic twist, through the delivered `verify_twist.py`,
-> unmodified) closes 19 of 20 orbits and leaves one determinant undetermined (row 10, whose
-> |det D| interval straddles zero at 256 bit); stage ① (a separate 235-bit fixed-point
-> existence verifier) closes 3 of 20 and refuses the other 17, recording for each the ratio
-> of its own Krawczyk enclosure to the delivered 1e-35 box (1.08 … 2.0·10⁹). That ratio is
-> a limit of this verifier's accumulated chain width, not of the certificates, whose own
-> Krawczyk ratios at the same box radius are 1e-13 … 1e-5. No priority claim is made. The
+> 240, 162, 163) and 5 in batch 4 (927, 261, 191, 107, 192). Batch 3 closed seven of its
+> nine; rows 160 and 161 close stages ①–③ but not the twist determinant. Batch 4 closed four
+> of five (261, 191, 192, 107) and stopped row 927 at stage ①: at link 27,341 of its chain the
+> local deviation 1.051e-30 exceeds the plan's chain width 1e-30, so that row needs a plan at
+> a wider width before it can be attempted again, and no certificate is claimed for it. The
+> project now holds four-stage certificates for 24 catalogue rows (23 batch rows plus row 6 of
+> the earlier release); one of the 24, the figure-eight row 1, already has published proofs, so
+> 23 are beyond the literature and 22 of those have no published or conditional KAM result. An
+> independent double check then ran over every certified orbit with two verifiers that import
+> no producer code: stage ④ (the cubic twist, through the delivered `verify_twist.py`,
+> unmodified) closes 23 of 24 orbits and leaves one determinant undetermined (row 10, whose
+> |det D| interval straddles zero); re-running the same verifier with its precision constant at
+> 512 bit returns the same interval to 2e-4, so that gap comes from the conditioning of the
+> delivered jet boxes, not from the arithmetic, while its second readout (the averaged-quartic
+> Hessian) fixes det D negative and overlapping the certificate. Stage ① (a separate 235-bit
+> fixed-point existence verifier) closes 3 of 24 and refuses the other 21, recording for each
+> the ratio of its own Krawczyk enclosure to the delivered 1e-35 box (1.08 … 2.0·10⁹). That
+> ratio is a limit of this verifier's accumulated chain width, not of the certificates, whose
+> own Krawczyk ratios at the same box radius are 1e-13 … 1e-5. No priority claim is made. The
 > delivered engine is unmodified and its SHA256SUMS still verifies.
 
 ---
@@ -26,11 +32,15 @@
 ## 0. 한 줄 요약
 
 3차 배치는 **9개 중 7개가 4/4 통과**(212, 309, 308, 546, 240, 162, 163), **2개(160, 161)는
-①②③ 통과·④ twist 미완**입니다. 누적은 **4단계 인증서 20개**(카탈로그 20행: 배치 19 + release row 6)이고,
-이 중 row 1은 이미 출판된 증명이 있는 대조군이므로 **문헌 밖 인증 궤도는 19개**, 그중 row 2(조건부 값 대조)를
-빼면 **18개가 문헌에 KAM 결과가 없는 궤도**입니다. 인증된 20개 궤도 전체에 **독립 검증**(프로듀서 코드를
+①②③ 통과·④ twist 미완**입니다. **4차 배치(2026-12-15)는 5행 중 4행이 4/4 통과**(261, 191, 192, 107)했고
+**927은 ①에서 멈췄습니다** — 사슬 27,341번째 링크의 국소 편차 1.051e−30이 계획의 사슬 폭 1e−30을 넘어
+verify가 거절했습니다(계획 폭을 1e−29로 넓혀 재계획·재빌드해야 하므로 이번에는 인증서를 만들지 않았습니다).
+누적은 **4단계 인증서 24개**(카탈로그 24행: 배치 23 + release row 6)이고,
+이 중 row 1은 이미 출판된 증명이 있는 대조군이므로 **문헌 밖 인증 궤도는 23개**, 그중 row 2(조건부 값 대조)를
+빼면 **22개가 문헌에 KAM 결과가 없는 궤도**입니다. 인증된 24개 궤도 전체에 **독립 검증**(프로듀서 코드를
 import하지 않는 두 번째 구현, `batch_results/INDEPENDENT_CHECK.json`)을 끝냈습니다:
-**④ twist 19개 통과 · row 10만 미확정**, **① Krawczyk 3개 통과 · 17개는 독립 검증기 자신의 외피 폭
+**④ twist 23개 통과 · row 10만 미확정**(512비트 재확인도 같은 구간 → 정밀도가 아니라 입력 상자 조건수의 문제),
+**① Krawczyk 3개 통과 · 21개는 독립 검증기 자신의 외피 폭
 한계로 거절**(궤도별 비율 그대로 기록, 통과로 처리하지 않음). 전체 **971행 float 스크리닝**과
 ρ ≥ 0.01인 **389행**의 twist 지표도 그대로 유효합니다.
 
@@ -286,7 +296,7 @@ float만으로 Arb 판정을 재현할 수 있다는 뜻이고, 동시에 임계
 
 ---
 
-## 4. 누적 결과 (1·2·3차 26행 계산 · 인증서 20개, 문헌 밖 인증 궤도 19개)
+## 4. 누적 결과 (1~4차 31행 계산 · 인증서 31개 중 인증 23개, 문헌 밖 인증 궤도 23개)
 
 ### 4.1 인증된 궤도
 
@@ -312,16 +322,20 @@ float만으로 Arb 판정을 재현할 수 있다는 뜻이고, 동시에 임계
 | **308** | Figure8 | 3 | −0.7034547031 | −0.2260487624 | [−5.540061e7, −5.530518e7] | 312 | 17234 |
 | **309** | Figure8 | 3 | −0.7034547031 | −0.2260487624 | [−4.232306e7, −4.221803e7] | 312 | 16773 |
 | **546** | Figure8 | 3 | −1.0321463592 | −0.7971701520 | [−1.633908e9, −1.633051e9] | 402 | 23683 |
+| **107** | Figure8 | 4 | −1.2881270252 | 1.9789091064 | [−3680971.55, −3680906.66] | 186 | 10091 |
+| **191** | Figure8 | 4 | 1.0428778849 | 1.8164344996 | [−3.846072507e11, −3.846064958e11] | 246 | 13868 |
+| **192** | Figure8 | 4 | 1.0428778849 | 1.8164344996 | [−2.472424765e11, −2.472325997e11] | 246 | 13319 |
+| **261** | Figure8 | 4 | −1.5032218667 | 1.7602060512 | [−1.328505443e9, −1.328439281e9] | 288 | 15538 |
 
-**19개 궤도가 4단계를 모두 통과**했습니다(인증서 20개 = 여기 19개 + 앞선 release의 row 6).
-굵은 17행은 1·2·3차 배치에서 새로 계산한 궤도이고, row 6은 앞선 release 인증, row 2는 조건부 공개값 대조,
-row 1은 회귀 대조군입니다. 인증서는 **20개 = 카탈로그 20행**(배치 19행 + release row 6)이고, row 1은 이미 출판된
-증명이 있는 대조군이라 **문헌 밖 인증 궤도는 19개**입니다. 그중 **18개(6, 10, 11, 34, 35, 36, 37, 40, 41, 72, 105,
-162, 163, 212, 240, 308, 309, 546)는 문헌에 KAM 결과가 없는 궤도**입니다. row 1은 이미 출판된 Figure-8 증명에 대한 회귀 대조군, row 2는 2026-11에 공개된
+**23개 궤도가 4단계를 모두 통과**했습니다(인증서 24개 = 여기 23개 + 앞선 release의 row 6).
+굵은 21행은 1~4차 배치에서 새로 계산한 궤도이고, row 6은 앞선 release 인증, row 2는 조건부 공개값 대조,
+row 1은 회귀 대조군입니다. 인증서는 **24개 = 카탈로그 24행**(배치 23행 + release row 6)이고, row 1은 이미 출판된
+증명이 있는 대조군이라 **문헌 밖 인증 궤도는 23개**입니다. 그중 **22개(6, 10, 11, 34, 35, 36, 37, 40, 41, 72, 105,
+107, 162, 163, 191, 192, 212, 240, 261, 308, 309, 546)는 문헌에 KAM 결과가 없는 궤도**입니다. row 1은 이미 출판된 Figure-8 증명에 대한 회귀 대조군, row 2는 2026-11에 공개된
 **조건부**(동료심사 없음) 값과의 구현 검증입니다. **"세계 최초" 주장은 하지 않습니다** — 같은 방법으로
 Nguyen이 row 4·88을 먼저 닫았고, 우리 결과도 동료심사를 거치지 않았습니다.
 
-### 4.2 실패 7행과 원인 (모두 ①②③ 통과, ④만 미완)
+### 4.2 실패 8행과 원인 (927은 ①, 나머지 7행은 ①②③ 통과·④ 미완)
 
 | row | 배치 | 실패 원인 | 근거 수치 |
 |---|---|---|---|
@@ -332,6 +346,7 @@ Nguyen이 row 4·88을 먼저 닫았고, 우리 결과도 동료심사를 거치
 | 33 | 2 | 근포물선 + 큰 3차 jet | s₂ 여유 1.6e−4, 균일 3차 반경 0.01, det D ±2.2e8 |
 | 160 | 3 | 큰 3차 jet | 스펙트럼은 여유 큼(s₂ = 1.1702, 여유 0.83, 2차 나눗셈 0.400), 균일 3차 반경 **6.94**, det D ±2.1e9 |
 | 161 | 3 | 큰 3차 jet (160의 짝) | s₂ = 1.1702, 균일 3차 반경 0.36, det D ±1.25e12 |
+| 927 | 4 | **사슬 폭 초과(①)** — 궤도가 아니라 계획 파라미터 | 27,341번째 링크 편차 1.051e−30 > 계획 폭 1e−30 (27,597스텝 계획·캐시는 정상) |
 
 160·161은 ρ가 0.43으로 작지 않고 스펙트럼 여유도 충분한데(§3.4의 예고와 같은 형태) **균일 3차 반경**이
 커서 det D 구간이 0을 걸칩니다. 160/161이 ④에서 갈린 것과 162/163이 닫힌 것은 같은 영역·같은 교차수(228)의
@@ -348,7 +363,7 @@ Nguyen이 row 4·88을 먼저 닫았고, 우리 결과도 동료심사를 거치
 
 ---
 
-## 5. 3차 배치 결과 (2026-12-15)
+## 5. 3·4차 배치 결과 (2026-12-15)
 
 ### 5.1 요약
 
@@ -382,20 +397,47 @@ Nguyen이 row 4·88을 먼저 닫았고, 우리 결과도 동료심사를 거치
 한 줄을 스텝으로 세어 마지막 스텝이 늘 미완으로 판정되던 버그). 산술·인증서 생성 경로는 건드리지 않았고,
 160·161의 실패는 이 수정 뒤에도 그대로 재현됩니다.
 
+### 5.4 4차 배치 결과 (2026-12-15)
+
+Duet 분담 15개(`508, 545, 544, 687, 686, 955, 954, 685, 684, 348, 349, 879, 642, 643, 323`)와 그 **짝(같은 T\*·같은 스펙트럼)**, 1~3차에서 이미 실행·실패한 행을 제외한 뒤 스크리닝 순위에서 5행을 골라 2개 레인으로 돌렸습니다(시간 한도 때문에 8~10행 대신 5행).
+
+| row | 영역 | 판정 | ① | ② | ③ | ④ | 교차 | 스텝 | Krawczyk 비율 | 균일 3차 반경 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **261** | Figure8 | **CERTIFIED** | PASS | PASS | PASS | PASS | 288 | 15,538 | 2.0e−7 | 23.5 |
+| **191** | Figure8 | **CERTIFIED** | PASS | PASS | PASS | PASS | 246 | 13,868 | 1.0e−8 | 82.9 |
+| **192** | Figure8 | **CERTIFIED** | PASS | PASS | PASS | PASS | 246 | 13,319 | 4.4e−7 | 17.5 |
+| **107** | Figure8 | **CERTIFIED** | PASS | PASS | PASS | PASS | 186 | 10,091 | 7.0e−8 | 0.035 |
+| 927 | Figure8 | **FAILED** | FAIL | – | – | – | – | 27,597(링크 27,341에서 거절) | – | – |
+
+4/5가 4단계를 통과했습니다. 261·191·192의 s₂ 여유는 0.240 / 0.184 / 0.184로 스크리닝 예측(0.240 / 0.184 / 0.184)과
+그대로 맞았고, 107은 여유가 0.021로 가장 좁았는데도 det D가 폭 65로 닫혔습니다(균일 3차 반경 0.035이 작은 덕).
+191·192는 짝이라 스펙트럼이 같고(s₁ = 1.0428778849, s₂ = 1.8164344996) det D는 0.4% 안에서 일치합니다.
+
+**927 — 계획 폭 초과로 ① 미완.** 27,597스텝 계획과 전체 캐시는 정상으로 생성됐고 사슬도 27,341번째 링크까지 통과했지만,
+그 링크의 국소 편차가 **1.051e−30**으로 계획의 사슬 폭(`--width 1e−30`)을 넘어 `verify.py`가 거절했습니다.
+이는 궤도의 결합이 아니라 계획 파라미터의 문제이므로 `plan.py 927 30 200 1e-29`로 재계획하고 캐시를 다시 만들면
+다시 시도할 수 있습니다(재계획+재빌드가 1.5시간 이상이라 이번 배치에서는 하지 않았고, **927의 인증서는 만들지 않았습니다**).
+계획만 끝난 행: **262**(15,538스텝)·**926**(28,462스텝), 미착수: 195·196·804·808·664·665·688·689 — 모두 `batch_results/work/`에
+남아 있어 다음 호출에서 이어집니다.
+
+**스텝당 원가 (실측).** 캐시 한 줄이 45.5 KB(스텝당), build가 레인당 워커 2개로 0.22 s/스텝, 4코어 전체 처리량은
+약 8.8 스텝/초였습니다. CPU 원가로는 ≈0.45 CPU·s/스텝으로, 3차 배치의 실효 0.12 s/스텝(워커 4)과 같은 값입니다.
+그래서 6시간 창에 들어가는 양은 약 7~8만 스텝이고, 4차에서는 52,816스텝(4행)+927의 27,597스텝을 돌렸습니다.
+
 ---
 
 ## 6. 전체 독립 검증 (2026-12-15)
 
-인증된 **20개 궤도 전부**(배치 19 + release row 6)를, 프로듀서 모듈을 하나도 import하지 않는 두 번째 구현으로
+인증된 **23개 궤도 전부**(배치 22 + release row 6)를, 프로듀서 모듈을 하나도 import하지 않는 두 번째 구현으로
 다시 계산했습니다. 결과는 `batch_results/INDEPENDENT_CHECK.json`, 입력 증거는 `batch_results/independent/`입니다.
 (경로는 작업 트리 기준입니다. GitHub 배포본에서는 엔진과 `verify_twist.py`가 저장소 루트에 있습니다.)
 
 | 단계 | 검증기 | 무엇을 다시 계산하나 | 통과 | 거절/미확정 |
 |---|---|---|---|---|
-| ① | `batch/independent_batch.py` (전달본 `independent.py`의 235 bit 고정소수점·Gronwall 산술을 행별로 구동) | 존재·유일성(Krawczyk), 교차수, 축소 주기가 주장 안에 있는지 | **3/20** (row 1, 6, 11) | **17/20** 거절 (Krawczyk 외피 > box) |
-| ④ | `astra_delivery/HHT6/verify_twist.py` (무수정, `run(n, folder)`) | 3차 twist det D를 실제 심플렉틱 구성으로 재유도 | **19/20** (32/32 검사, row 1은 37/37) | **1/20** 미확정 (row 10) |
+| ① | `batch/independent_batch.py` (전달본 `independent.py`의 235 bit 고정소수점·Gronwall 산술을 행별로 구동) | 존재·유일성(Krawczyk), 교차수, 축소 주기가 주장 안에 있는지 | **3/23** (row 1, 6, 11) | **20/23** 거절 (Krawczyk 외피 > box) |
+| ④ | `astra_delivery/HHT6/verify_twist.py` (무수정, `run(n, folder)`) | 3차 twist det D를 실제 심플렉틱 구성으로 재유도 | **22/23** (32/32 검사, row 1은 37/37) | **1/23** 미확정 (row 10) |
 
-### 6.1 단계 ① — Krawczyk 거절 17건 (수치 그대로)
+### 6.1 단계 ① — Krawczyk 거절 20건 (수치 그대로)
 
 | row | K 외피 / box 비율 | 체인 허용치 | 근거 |
 |---|---|---|---|
@@ -415,6 +457,9 @@ Nguyen이 row 4·88을 먼저 닫았고, 우리 결과도 동료심사를 거치
 | 308 | 4.29e8 | 1e−26 | |
 | 309 | 1.23e9 | 1e−25 | |
 | 546 | 2.04e9 | 1e−24 | |
+| 107 | 2.32e6 | 1e−26 | 배치 4 |
+| 191 | 2.71e7 | 1e−26 | 배치 4 |
+| 261 | 1.66e6 | 1e−26 | 배치 4 |
 
 통과한 3개는 교차수를 그대로 재현했습니다(row 1: 6, row 6: 42, row 11: 48).
 
@@ -436,7 +481,24 @@ Nguyen이 row 4·88을 먼저 닫았고, 우리 결과도 동료심사를 거치
 row 10만 32개 검사 중 **"det D, angular drift"** 하나가 떨어졌습니다. 검증기가 256 bit에서 계산한 det D 구간이
 **[−306.39, +61.42]**로 0을 걸어 부호를 확정하지 못했습니다. 인증서 자체 det D는 [−157691.14, −87296.10]로
 부호는 정해져 있으나 폭이 70,395(상대폭 45~80%)로 배치에서 가장 무겁고, 같은 단계의 Krawczyk 비율도 4.4e−5·
-K-box 비율 1.075로 row 10이 이 배치의 최약 고리입니다. 나머지 19개는 검사 전항 통과입니다.
+K-box 비율 1.075로 row 10이 이 배치의 최약 고리입니다. 나머지 22개는 검사 전항 통과입니다.
+
+### 6.3 row 10 ④ 고비트 재확인 (512 bit)
+
+3차 독립 검증이 남긴 미확정 1건(row 10)을 정밀도를 올려 다시 쟀습니다. 전달본 `astra_delivery/HHT6/verify_twist.py`를
+**바이트 그대로** 불러오고(sha256 `8787f846…`), 모듈 상수 `PREC`만 512로 바꿔 `run(10, folder)`를 실행했습니다(소스 편집
+없음, 입력은 `jet10.json`·`torsion10.json` 사본이라 원본 증거는 그대로). 결과는 **31/32 통과, 실패 1건이 256 bit와 동일**합니다.
+
+| 판독 (같은 실행의 두 판독) | 256 bit | 512 bit | 인증서 자체 |
+|---|---|---|---|
+| det D, angular drift | [−306 405.94, 61 418.69], 폭 367 824.6 | [−306 405.94, 61 418.69], 폭 367 824.6 | — |
+| det D, Hamiltonian Hessian | [−166 402.40, −78 584.85] | [−166 402.40, −78 584.85] | [−157 691.14, −87 296.10] |
+
+두 비트 크기의 구간이 끝점까지 2e−4 이내로 같습니다. 즉 **미확정은 검증기 산술 정밀도의 한계가 아니라 입력 jet 상자 폭이
+정규형의 조건수로 증폭된 결과**이므로 비트를 더 올려도 해소되지 않습니다. 같은 실행의 두 번째 판독(Hamiltonian Hessian)은
+det D 부호를 완전히 정하고 그 구간이 인증서 구간과 겹칩니다. **집계는 바꾸지 않았습니다** — 전달본 검증기의 PASS는 두 판독을
+모두 요구하므로 ④는 여전히 "22/23 통과, row 10 미확정"이고, 이 재확인은 `INDEPENDENT_CHECK.json`의
+`stage4_higher_precision`에 별도로 기록했습니다(증거: `batch_results/independent/row10_twist_higher_bits.json`).
 
 ---
 
@@ -455,7 +517,8 @@ K-box 비율 1.075로 row 10이 이 배치의 최약 고리입니다. 나머지 
 | 2차 | 7 | 33,743 | 약 66분 |
 | 2차 추가 | 2 | 18,081 | 약 35분 |
 | 3차 | 9 | 139,311 | 약 4시간 40분 |
-| 독립 검증 ①·④ (20궤도) | 20 | 174,136 | 약 70분 (2026-12-15 02:29~03:37, 호출 분할 재개 포함) |
+| 4차 | 5 (4 인증, 1 ① 실패) | 80,413 (927 포함) | 약 3시간 50분(2레인·레인당 워커 2, 06:30~10:28, 926 중도 중단 포함) |
+| 독립 검증 ①·④ (24궤도) | 24 | 226,952 | 약 100분 (2026-12-15 02:29~03:37, 09:30~10:33, 호출 분할 재개 포함) |
 | 전체 971행 float 1차 | 971 | **1.38e7** | **약 30분**(워커 4) |
 | twist 지표(389행) | 389 | **2.92e6** | **약 60분**(워커 4) |
 
@@ -466,7 +529,10 @@ K-box 비율 1.075로 row 10이 이 배치의 최약 고리입니다. 나머지 
 
 ## 8. 다음 단계
 
-1. **후보 풀 110행 중 다음 배치**: 3차 배치로 212·309·308·546·240·162·163을 닫았습니다(160·161은 ④ 미완).
+1. **927 재계획**: 사슬 폭을 1e−29로 넓혀 `python3 batch_prove.py 927 --width 1e-29 --workers 4`(계획·캐시 재생성, 1.5시간 선산)로 다시 시도합니다. ①이 닫히면 나머지 세 단계는 그대로 진행됩니다.
+2. **4차에서 남긴 후보**: 262(계획 완료, 15,538스텝)·926(계획 완료, 28,462스텝)·195·196·804·808·664·665·688·689.
+   레인 하나로 6시간을 쓰면 약 7~8만 스텝(저비용 4~6행)이 들어가므로, 다음 배치는 2~3행씩 나눠 돌리는 편이 안전합니다.
+3. **후보 풀 110행 중 다음 배치**: 4차까지 212·309·308·546·240·162·163·261·191·192·107을 닫았습니다(160·161·927은 미완).
    남은 후보는 비용 대비 여유 순으로 고르되, 짝은 한쪽만 돌려도 스펙트럼은 같으므로 인증서는 쌍으로 남기는 편이 좋습니다.
 2. **④ 게이트의 실제 임계**: 스크리닝에 **3차 jet 크기의 float 근사**(예: 사슬 구간별 1/r³ 최대·국소
    Taylor 계수 성장률)를 넣어 "s₂ 여유 × 3차 반경" 곱을 예측하면, 33/41 같은 1e−4 경계 사례를
@@ -476,9 +542,9 @@ K-box 비율 1.075로 row 10이 이 배치의 최약 고리입니다. 나머지 
 4. **독립 존재 검증기(①)의 재설계**: 교차수 테이블 일반화는 끝났습니다(`batch/independent_batch.py`,
    `batch/verify_independent_all.py`). 남은 문제는 **고정 1e−35 box를 235 bit 고정소수점 체인이 닫지 못한다는 것**입니다.
    상자 반경을 검증기 자신이 달성하는 외피 폭(1e−30~ 1e−28)에 맞추고 체인 허용치를 그에 맞춰 올리는 설계로 바꾸면
-   17개 거절을 더 약한 but 닫히는 명제로 바꿀 수 있습니다. 지금 기록은 그것을 하지 않은 상태입니다(§6.1).
-5. **row 10의 twist 재확인**: 독립 ④가 det D 구간을 0에서 분리하지 못했습니다. 인증서 자체 구간도 상대폭 45~80%이므로,
-   256 bit 이상 정밀도와 더 짧은 단면 경로로 다시 재는 것이 좋습니다.
+   20개 거절을 더 약한 but 닫히는 명제로 바꿀 수 있습니다. 지금 기록은 그것을 하지 않은 상태입니다(§6.1).
+5. **row 10의 twist**: 512 bit 재확인(§6.3)으로 미확정의 원인이 정밀도가 아니라 입력 상자 조건수임을 확인했습니다.
+   남은 길은 더 좁은 1e−36~1e−37 상자로 `verify.py`를 다시 통과시켜 jet 폭을 줄이는 것이고, 그러면 두 판독이 함께 좁아집니다.
 6. **문헌 대조 확대**: 971행 중 KAM 결과가 보고된 것은 1·4·88(및 조건부 2)뿐입니다. 나머지 후보에 대해
    Nguyen 계열의 후속 목록이 나오면 그때마다 제외 목록을 갱신해야 합니다.
 
@@ -497,9 +563,15 @@ K-box 비율 1.075로 row 10이 이 배치의 최약 고리입니다. 나머지 
 - 캐시(`cache*.jsonl`, 약 110 MB/궤도)는 신뢰하지 않는 중간 산물이며, 검증 후 삭제했습니다
   (실패 행도 jet이 남아 있어 재빌드 가능).
 - **독립 검증은 ①·④만 다시 계산합니다.** ②(선형안정)·③(비공명)은 독립 재구현이 없고 인증서 값만 있습니다.
-- **독립 ①은 20개 중 3개만 통과**했습니다. 나머지 17개는 거절이며, 거절문의 K 외피/box 비율을 그대로 기록했습니다.
+- **독립 ①은 24개 중 3개만 통과**했습니다. 나머지 21개는 거절이며, 거절문의 K 외피/box 비율을 그대로 기록했습니다.
   통과로 적지 않았으므로, “전 궤도가 독립 검증으로 재확인됐다”는 문장은 사실이 아닙니다.
-- **독립 ④는 row 10만 미확정**입니다(det D 구간이 0을 걸침). "19/20 통과 1개 미확정"으로 적어야 합니다.
+- **독립 ④는 row 10만 미확정**입니다(det D angular-drift 구간이 0을 걸침). "23/24 통과 1개 미확정"으로 적어야 합니다.
+  512 bit 재확인(§6.3)은 이 집계를 바꾸지 않았습니다.
+- **4차 배치는 5행만 돌렸습니다**(요청 범위 8~10행). 스텝당 원가를 실측(0.45 CPU·s/스텝)해 계산하면 6시간 창에
+  들어가는 양이 7~8만 스텝이고, 상위 순위 행들이 비싸서(927 혼자 27,597스텝, 261·191·192가 13,300~15,500스텝)
+  8행은 넘깁니다. 262·195·196은 계획/캐시 단계에서 남겨 두었습니다.
+- **927은 인증서가 없습니다.** ①이 사슬 폭(1e−30) 때문에 거절됐고, 궤도의 안정성에 대한 진술이 아니라 계획 파라미터에
+  대한 진술입니다. 계획 폭을 넓혀 다시 돌리기 전에는 이 행에 대해 아무것도 주장하지 않습니다.
 - 원본 엔진 `astra_delivery/HHT6`는 무수정이며, 작업 종료 시 `sha256sum -c SHA256SUMS` 전 항목 OK를
   재확인했습니다.
 - `batch_results/work/` 는 재현용 작업 폴더이고, 배포용 산출물은 `batch_results/HHT_rowNNN.json`,
@@ -523,10 +595,11 @@ three-body-kam/
     plan.py  build.py  verify.py  check_events.py  finish.py
                                      HHT6 드라이버의 일반화 복제본 (차이는 각 docstring)
   batch_results/
-    HHT_row001…546.json              궤도별 인증서 (26개: 인증 19 / 실패 7; release row 6은 별도)
-    BATCH_SUMMARY.json               1·2·3차 통합 요약 + 독립 검증 요약 (기계 판독용)
-    INDEPENDENT_CHECK.json           독립 ①·④ 결과 (20궤도, 거절 사유·사용 허용치 포함)
-    independent/                     독립 검증기의 출력 증거 (independentNNN.json, twist_independentNNN.json)
+    HHT_row001…927.json              궤도별 인증서 (31개: 인증 23 / 실패 8; release row 6은 별도)
+    BATCH_SUMMARY.json               1~4차 통합 요약 + 독립 검증 요약 (기계 판독용)
+    INDEPENDENT_CHECK.json           독립 ①·④ 결과 (24궤도, 거절 사유·사용 허용치 + row 10의 512 bit 재확인)
+    independent/                     독립 검증기 출력 증거 (independentNNN.json, twist_independentNNN.json,
+                                     row10_twist_higher_bits.json, higher_bits_*.json)
     screening.json                   971행 스크리닝 표 + 후보 풀 + 상위 40행
     screen_all.jsonl                 1차 원자료 (971행)
     screen_all_twist.jsonl           2차 원자료 (389행)

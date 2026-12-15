@@ -200,13 +200,34 @@ def event_jet(q, D):
     return [out[i] for i in ids]
 
 
+def cache_stream(row, header):
+    """Step lines of the jet cache, in order, across the shards `cache{row}.p{k}.jsonl`.
+
+    Every shard repeats the header line, which is checked against the plan hash;
+    a single `cache{row}.jsonl` (the pre-shard layout) is still accepted.
+    """
+    k = 0
+    while Path(f"cache{row}.p{k}.jsonl").exists():
+        with open(f"cache{row}.p{k}.jsonl") as f:
+            require(json.loads(next(f)) == header, "cache provenance")
+            for line in f:
+                yield line
+        k += 1
+    if k == 0:
+        legacy = Path(f"cache{row}.jsonl")
+        require(legacy.exists(), "cache missing")
+        with legacy.open() as f:
+            require(json.loads(next(f)) == header, "cache provenance")
+            for line in f:
+                yield line
+
+
 def run(row, radius="1e-35", expected_crossings=None):
     raw = Path(f"plan{row}.json").read_bytes()
     plan = json.loads(raw)
     require(plan["row"] == row, "plan row")
     ctx.prec = plan["precision"]
-    stream = open(f"cache{row}.jsonl")
-    require(json.loads(next(stream)) == [hashlib.sha256(raw).hexdigest(), 3], "cache provenance")
+    stream = cache_stream(row, [hashlib.sha256(raw).hexdigest(), 3])
     width = thin(plan["width"])
     steps = plan["steps"]
     require(width > 0 and len(steps) > 0, "empty plan")

@@ -32,7 +32,10 @@ def make(n, N=30, bits=200, resume=True, width="1e-30"):
             c = json.loads(part.read_text())
         except Exception:
             c = None
-        if c and c.get("row") == n and c.get("N") == N and c.get("precision") == bits and c.get("width") == str(width):
+        # The checkpoint stores `width` as the string of the arb enclosure (see the
+        # write below), so accept both that and the raw argument.
+        stored_width = {str(width), str(arb(width).upper())}
+        if c and c.get("row") == n and c.get("N") == N and c.get("precision") == bits and c.get("width") in stored_width:
             steps = c["steps"]
             p = [arb(fmpq(s)) for s in c["p"]]
             t = arb(fmpq(c["t"]))

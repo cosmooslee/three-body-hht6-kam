@@ -131,6 +131,17 @@
     "checks": 32,
     "detD_overlap": null,
     "elapsed_ms": 26
+   },
+   "stage4_higher_precision": {
+    "bits": 512,
+    "status": "FAIL",
+    "failed_checks": [
+     "det D, angular drift"
+    ],
+    "detD_hessian": [
+     -166402.39713239952,
+     -78584.84525251671
+    ]
    }
   },
   "41": {
@@ -398,13 +409,124 @@
     "detD_overlap": null,
     "elapsed_ms": 30
    }
+  },
+  "107": {
+   "row": 107,
+   "work": "/workspace/three-body-kam/batch_results/work/row107",
+   "source": "batch_results/HHT_row107.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '2321213.3251151913')",
+    "chain_tolerance": null,
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 228
+   }
+  },
+  "191": {
+   "row": 191,
+   "work": "/workspace/three-body-kam/batch_results/work/row191",
+   "source": "batch_results/HHT_row191.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '27149390.00361154')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 36
+   }
+  },
+  "261": {
+   "row": 261,
+   "work": "/workspace/three-body-kam/batch_results/work/row261",
+   "source": "batch_results/HHT_row261.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '1664385.5616411893')",
+    "chain_tolerance": "1e-28",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 32
+   }
+  },
+  "192": {
+   "row": 192,
+   "work": "/workspace/three-body-kam/batch_results/work/row192",
+   "source": "batch_results/HHT_row192.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '5553358.7562008025')",
+    "chain_tolerance": "1e-28",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 35
+   }
   }
  },
  "summary": {
-  "orbits": 20,
+  "orbits": 24,
   "stage1_pass": 3,
-  "stage4_pass": 19,
+  "stage4_pass": 23,
   "both": 3
  },
- "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit."
+ "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit.",
+ "stage4_higher_precision": {
+  "10": {
+   "row": 10,
+   "question": "stage 4 (cubic twist) of row 10 was left undetermined at 256 bit: the angular-drift readout of det D straddles zero",
+   "method": "astra_delivery/HHT6/verify_twist.py loaded byte for byte (sha256 8787f8463014c4eed9f00501105caacf8fb5cea7b552b791f7603c9be2fe573d); the only change is its module constant PREC, which run() copies into flint.ctx.prec. Inputs jet10.json/torsion10.json copied to a scratch folder; the delivered evidence in work/row010 was not overwritten.",
+   "bits_tested": [
+    512
+   ],
+   "status": "FAIL",
+   "checks_pass": 31,
+   "checks": 32,
+   "failed_checks": [
+    "det D, angular drift"
+   ],
+   "detD_angular_at_512": [
+    -306405.9375895871,
+    61418.6942463504
+   ],
+   "detD_angular_width_at_512": 367824.6318359375,
+   "detD_angular_at_256": {
+    "value": [
+     -306405.93783372774,
+     61418.69449049103
+    ],
+    "width": 367824.63232421875
+   },
+   "detD_hessian_at_512": [
+    -166402.39713239952,
+    -78584.84525251671
+   ],
+   "delivered_detD": null,
+   "conclusion": "Raising the precision does not resolve the undetermined check: the 512-bit interval reproduces the 256-bit one (endpoints agree to 2e-4), so the width is set by the delivered jet box widths amplified by the normal-form conditioning, not by the verifier's arithmetic. The second readout of the same run (Hamiltonian Hessian of the averaged quartic) determines det D fully negative, [-166402, -78585], which overlaps the certificate's own [-157691, -87296]. The primary record stays ok=false / undetermined: the delivered verifier's PASS requires both readouts.",
+   "evidence": "batch_results/independent/row10_twist_higher_bits.json, batch_results/independent/higher_bits_twist_independent10.json"
+  }
+ }
 }

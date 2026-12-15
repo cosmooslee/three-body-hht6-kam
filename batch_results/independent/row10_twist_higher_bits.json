@@ -1,0 +1,26 @@
+{
+ "512": {
+  "bits": 512,
+  "verifier": "astra_delivery/HHT6/verify_twist.py",
+  "verifier_sha256": "8787f8463014c4eed9f00501105caacf8fb5cea7b552b791f7603c9be2fe573d",
+  "change": "module constant PREC set to this bit size at load time; no source edit",
+  "status": "FAIL",
+  "pass_": false,
+  "checks_pass": 31,
+  "checks": 32,
+  "failed_checks": [
+   "det D, angular drift"
+  ],
+  "detD_angular": [
+   -306405.9375895871,
+   61418.6942463504
+  ],
+  "detD_hessian": [
+   -166402.39713239952,
+   -78584.84525251671
+  ],
+  "detD_angular_width": 367824.6318359375,
+  "detD_hessian_width": 87817.55187988281,
+  "elapsed_ms": 32
+ }
+}
