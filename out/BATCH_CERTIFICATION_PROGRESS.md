@@ -517,7 +517,7 @@ build 0.09 s/step).
 | **13** | Intermediate_Moth (VIIb.9.A) | FAILED | PASS | PASS | PASS | **FAIL** | 58 | 5,837 | 7.2e−6 | 0 | 9.6e+4 |
 | **16** | Broucke (II.11.A bumblebee) | FAILED | PASS | PASS | PASS | **FAIL** | 66 | 4,857 | 1.6e−2 | 0.67 | 1.5e+4 |
 | **196** | Figure8 (195의 축척 사본) | **CERTIFIED** | PASS | PASS | PASS | PASS | 246 | 13,235 | 2.6e−6 | 6.52 | 1.6e−6 |
-| **313** | Figure8 (312의 짝) | FAILED | **FAIL** (사슬 링크 139, 편차 1.043e−30 > 1e−30) | — | — | — | — | 16,580 (계획·캐시 완료) | — | — | — |
+| **313** | Figure8 (312의 짝) | FAILED | **FAIL** (사슬 링크 139, 편차 1.043e−30 > 1e−30) | — | — | — | — | 16,580 (계획 완료; 캐시는 정리함) | — | — | — |
 | 3 | Schubart_S (IVb.3.A butterfly III) | FAILED (재도전) | PASS | PASS | PASS | **FAIL** | 24 | 3,386 | 2.2e−4 | 0 | 1.2e+2 |
 
 **row 4 — Moth II는 출판된 증명과의 대조군이 되었습니다.** 28교차·최소 분리 r_min = 0.0497로, Nguyen의 Moth II
