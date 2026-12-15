@@ -1,0 +1,36 @@
+== 1. local-jet cache ==
+cache: 154878 balls over 311 steps
+  identical midpoints      : 60720/154878 (39.2%)
+  worst midpoint deviation : 3.395e-35 (relative)
+  worst radius deviation   : 1.225e-08 (relative, mag ulp)
+  max |midpoint difference| / radius : 3.418e-10
+  original ball inside fast: 145534/154878
+  fast ball inside original: 8958/154878
+== 2. downstream results ==
+  jet1.json:period                       same
+  jet1.json:H                            same
+  jet1.json:C                            same
+  jet1.json:F                            same
+  jet1.json:CF                           same
+  jet1.json:K                            same
+  jet1.json:defect                       same
+  jet1.json:norm_upper                   same
+  jet1.json:K_ratio_upper                same
+  jet1.json:max_link                     same
+  jet1.json:min_distance_fixed_chain     same
+  jet1.json:time_tail_max                same
+  jet1.json:jet_radii                    same
+  jet1.json:crossings                    same
+  torsion1.json:s                            same
+  torsion1.json:alpha                        same
+  torsion1.json:sigma                        same
+  torsion1.json:D                            same
+  torsion1.json:detD                         same
+  torsion1.json:scaled_2pi                   same
+  twist_independent1.json:status                       same
+  twist_independent1.json:detD                         same
+  twist_independent1.json:D                            same
+== 3. cross verification ==
+  original verify.py on the fast cache: rc = 0
+
+downstream agreement: True | original verifier accepts fast cache: True

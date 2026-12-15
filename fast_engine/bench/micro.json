@@ -1,0 +1,32 @@
+{
+ "local step (piece)": {
+  "original_s": 0.32802428799914196,
+  "fast_s": 0.17152771600012784,
+  "speedup": 1.912369007460564
+ },
+ "fixed (spatial jet)": {
+  "original_s": 0.29694429200026207,
+  "fast_s": 0.1513220460001321,
+  "speedup": 1.9623333139442407
+ },
+ "Series.build (N=44)": {
+  "original_s": 0.007949192000523908,
+  "fast_s": 0.002652413999385317,
+  "speedup": 2.9969650297299335
+ },
+ "tail bound _scalar+_time (unchanged)": {
+  "original_s": 0.008817612999337143,
+  "fast_s": 0.008817612999337143,
+  "speedup": 1.0
+ },
+ "cache write (311 steps)": {
+  "original_s": 0.1315127260004374,
+  "fast_s": 0.05589650399997481,
+  "speedup": 2.352789827437091
+ },
+ "cache read  (311 steps)": {
+  "original_s": 0.37455380800020066,
+  "fast_s": 0.08884493199911958,
+  "speedup": 4.21581512385999
+ }
+}
