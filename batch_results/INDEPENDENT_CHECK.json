@@ -485,12 +485,88 @@
     "detD_overlap": null,
     "elapsed_ms": 35
    }
+  },
+  "195": {
+   "row": 195,
+   "work": "/workspace/three-body-kam/batch_results/work/row195",
+   "source": "batch_results/HHT_row195.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '63517847.5062027')",
+    "chain_tolerance": "1e-28",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 31
+   }
+  },
+  "262": {
+   "row": 262,
+   "work": "/workspace/three-body-kam/batch_results/work/row262",
+   "source": "batch_results/HHT_row262.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '2039218.4627943465')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 29
+   }
+  },
+  "927": {
+   "row": 927,
+   "work": "/workspace/three-body-kam/batch_results/work/row927",
+   "source": "batch_results/HHT_row927.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '95651330046.3199')",
+    "chain_tolerance": "1e-22",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 32
+   }
+  },
+  "926": {
+   "row": 926,
+   "work": "/workspace/three-body-kam/batch_results/work/row926",
+   "source": "batch_results/HHT_row926.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '896835028248.3059')",
+    "chain_tolerance": "1e-22",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 19
+   }
   }
  },
  "summary": {
-  "orbits": 24,
+  "orbits": 28,
   "stage1_pass": 3,
-  "stage4_pass": 23,
+  "stage4_pass": 27,
   "both": 3
  },
  "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit.",
