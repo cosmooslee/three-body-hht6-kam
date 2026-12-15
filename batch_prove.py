@@ -43,9 +43,24 @@ BATCH = ROOT / "batch"
 HHT6 = ROOT / "astra_delivery" / "HHT6"
 if not (HHT6 / "kam").is_dir():  # published layout: the same engine sits at the root
     HHT6 = ROOT
+FAST = ROOT / "fast_engine"
+# Which `kam` package the batch stage drivers import.  "orig" is the delivered
+# astra_delivery/HHT6 engine (never modified); "fast" is fast_engine/kam, the
+# C-core port whose equivalence is documented in fast_engine/BENCHMARK.md.
+# The stage drivers in `batch/` are unchanged either way: only the arithmetic
+# package on PYTHONPATH moves.
+ENGINE = "orig"
 RESULTS = ROOT / "batch_results"
 WORK = RESULTS / "work"
 AUTHOR = "Dongkeun Lee"
+ENGINE_TEXT = {
+    "orig": "astra_delivery/HHT6 (Arb 4-stage; python-flint 0.9.0 / FLINT 3.6.0, 200 bits)",
+    "fast": (
+        "fast_engine/kam C core (same FLINT 3.6.0 arb/acb arithmetic, 200 bits; "
+        "C port of the spatial jet recursion and time recursion) driving the unchanged "
+        "batch/ stage drivers; astra_delivery/HHT6 untouched"
+    ),
+}
 
 
 # ---------------------------------------------------------------- catalogue
@@ -92,9 +107,13 @@ def workdir(n):
 
 # ---------------------------------------------------------------- subprocess
 
+def engine_path():
+    return FAST if ENGINE == "fast" else HHT6
+
+
 def env():
     e = dict(os.environ)
-    parts = [str(BATCH), str(HHT6)]
+    parts = [str(BATCH), str(engine_path())]
     if e.get("PYTHONPATH"):
         parts.append(e["PYTHONPATH"])
     e["PYTHONPATH"] = os.pathsep.join(parts)
@@ -306,7 +325,8 @@ def build_cert(n, d, cat, srv, times, failures, workers, radius):
     cert = dict(
         author=AUTHOR,
         pipeline="three-body-kam/batch_prove.py",
-        engine="astra_delivery/HHT6 (Arb 4-stage; python-flint 0.9.0 / FLINT 3.6.0, 200 bits)",
+        engine=ENGINE_TEXT.get(ENGINE, ENGINE_TEXT["orig"]),
+        producer_engine=ENGINE,
         row=n,
         published=dict(vx=vx, vy=vy, T=T, Tstar=Ts),
         orbit=dict(
@@ -478,8 +498,12 @@ def main():
     ap.add_argument("--limit", type=int, default=280)
     ap.add_argument("--keep-cache", action="store_true")
     ap.add_argument("--width", default="1e-30")
+    ap.add_argument("--engine", default="orig", choices=sorted(ENGINE_TEXT),
+                    help="kam package for the stages: orig = astra_delivery/HHT6, fast = fast_engine")
     ap.add_argument("--screen", action="store_true")
     a = ap.parse_args()
+    global ENGINE
+    ENGINE = a.engine
     if a.screen:
         subprocess.run([sys.executable, str(BATCH / "screen.py")], check=False)
         return

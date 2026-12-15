@@ -1,0 +1,3 @@
+#define FLINT_BITS 64
+#define FLINT_REENTRANT 1
+#define FLINT_USES_PTHREAD 1

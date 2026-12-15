@@ -4,3 +4,7 @@ cache*.jsonl
 *.swp
 .DS_Store
 batch_results/work/
+cache*.bin
+fast_engine/kam/*.so
+fast_engine/logs/
+fast_engine/**/__pycache__/

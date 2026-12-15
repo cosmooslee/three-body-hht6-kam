@@ -637,12 +637,202 @@
     "detD_overlap": null,
     "elapsed_ms": 20
    }
+  },
+  "71": {
+   "row": 71,
+   "work": "/workspace/three-body-kam/batch_results/work/row071",
+   "source": "batch_results/HHT_row071.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '172.1350304245006')",
+    "chain_tolerance": null,
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 439
+   }
+  },
+  "300": {
+   "row": 300,
+   "work": "/workspace/three-body-kam/batch_results/work/row300",
+   "source": "batch_results/HHT_row300.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '1463913057.3617594')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 548
+   }
+  },
+  "351": {
+   "row": 351,
+   "work": "/workspace/three-body-kam/batch_results/work/row351",
+   "source": "batch_results/HHT_row351.json",
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 16539, 1.0003350822479232e-26)",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 71
+   }
+  },
+  "352": {
+   "row": 352,
+   "work": "batch_results/work/row352",
+   "source": "batch_results/HHT_row352.json",
+   "stage1": {
+    "ok": false,
+    "error": "chain refused at 1e-29 (link 16,349, 1.048e-29), 1e-28 (link 16,478, 1.025e-28) and 1e-27 (link 16,681, 1.061e-27); at 1e-26 the chain closes and the Krawczyk test refuses: K radius / box radius = 1.722e+09",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": 1
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 69
+   }
+  },
+  "350": {
+   "row": 350,
+   "work": "/workspace/three-body-kam/batch_results/work/row350",
+   "source": "batch_results/HHT_row350.json",
+   "stage1": {
+    "ok": false,
+    "error": "chain refused at 1e-29 (link 16,451, 1.0200e-29), 1e-28 (link 16,534, 1.0502e-28) and 1e-27 (link 17,189, 1.0117e-27); at 1e-26 the chain closes and the Krawczyk test refuses: K radius / box radius = 5.343e+08",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": 1
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 34
+   }
+  },
+  "406": {
+   "row": 406,
+   "work": "/workspace/three-body-kam/batch_results/work/row406",
+   "source": "batch_results/HHT_row406.json",
+   "stage1": {
+    "ok": false,
+    "error": "chain refused at 1e-29 (link 12,508, 1.0486e-29), 1e-28 (link 14,786, 1.0033e-28), 1e-27 (link 16,547, 1.0005e-27) and 1e-26 (link 17,189, 1.0113e-26); at 1e-25 the chain closes and the Krawczyk test refuses: K radius / box radius = 1.825e+09",
+    "chain_tolerance": "1e-25",
+    "box_radius_multiplier": 1
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 22
+   }
+  },
+  "402": {
+   "row": 402,
+   "work": "batch_results/work/row402",
+   "source": "batch_results/HHT_row402.json",
+   "stage1": {
+    "ok": false,
+    "error": "chain refused at 1e-29 (link 8,504, 1.0143e-29) and 1e-25 (link 18,568, 1.0213e-25); at 1e-24 the chain closes and the Krawczyk test refuses: K radius / box radius = 3.677e+09",
+    "chain_tolerance": "1e-24",
+    "box_radius_multiplier": 1
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 21
+   }
+  },
+  "405": {
+   "row": 405,
+   "work": "batch_results/work/row405",
+   "source": "batch_results/HHT_row405.json",
+   "stage1": {
+    "ok": false,
+    "error": "chain refused at 1e-29 (link 9,457, 1.0161e-29) and 1e-25 (link 17,227, 1.0138e-25); at 1e-24 the chain closes and the Krawczyk test refuses: K radius / box radius = 3.263e+10",
+    "chain_tolerance": "1e-24",
+    "box_radius_multiplier": 1
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 21
+   }
+  },
+  "401": {
+   "row": 401,
+   "work": "batch_results/work/row401",
+   "source": "batch_results/HHT_row401.json",
+   "stage1": {
+    "ok": false,
+    "error": "chain refused at 1e-29 (link 8,322, 1.0055e-29), 1e-25 (link 16,556, 1.0123e-25) and 1e-24 (link 18,124, 1.0010e-24); at 1e-23 the chain closes and the Krawczyk test refuses: K radius / box radius = 2.293e+11",
+    "chain_tolerance": "1e-23",
+    "box_radius_multiplier": 1
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 21
+   }
+  },
+  "511": {
+   "row": 511,
+   "work": "batch_results/work/row511",
+   "source": "batch_results/HHT_row511.json",
+   "stage1": {
+    "ok": false,
+    "error": "chain refused at 1e-29 (link 10,666, 1.0033e-29); at 1e-25 the chain closes and the Krawczyk test refuses: K radius / box radius = 2.186e+09",
+    "chain_tolerance": "1e-25",
+    "box_radius_multiplier": 1
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 18
+   }
   }
  },
  "summary": {
-  "orbits": 32,
+  "orbits": 42,
   "stage1_pass": 3,
-  "stage4_pass": 31,
+  "stage4_pass": 41,
   "both": 3
  },
  "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit.",
