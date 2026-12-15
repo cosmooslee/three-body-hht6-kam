@@ -15,7 +15,8 @@ BATCH2 = {11, 33, 34, 35, 37, 38, 41}
 EXTRA2 = {72, 105}
 BATCH3 = {212, 309, 308, 160, 161, 546, 240, 162, 163}
 BATCH4 = {927, 261, 191, 107, 192}
-BATCH5 = {927, 262, 926, 195, 196}
+BATCH5 = {927, 262, 926, 195}
+BATCH6 = {4, 8, 13, 16, 196, 313}
 
 
 def main():
@@ -35,7 +36,8 @@ def main():
         rec = dict(
             row=n,
             batch=(1 if n in BATCH1 else 2 if n in BATCH2 else "2-extra" if n in EXTRA2
-                   else 3 if n in BATCH3 else 5 if n in BATCH5 else 4 if n in BATCH4 else None),
+                   else 3 if n in BATCH3 else 5 if n in BATCH5 else 4 if n in BATCH4
+                   else 6 if n in BATCH6 else None),
             verdict=c["verdict"],
             stages=c["stage_verdicts"],
             region=s.get("region"),
@@ -77,7 +79,7 @@ def main():
     doc = dict(
         author="Dongkeun Lee",
         updated="2026-12-15",
-        batches=[1, 2, 3, 4, 5],
+        batches=[1, 2, 3, 4, 5, 6],
         summary=dict(
             total=len(out),
             certified=len(certified),
@@ -90,7 +92,7 @@ def main():
               "and is not repeated in this folder; the total counts it. "
               "Each certificate is a computer-assisted Arb enclosure of four stages "
               "(existence, linear stability, order-4 non-resonance, third-order twist). "
-              "No priority claim: rows 1, 4 and 88 already carry published KAM proofs."),
+              "No priority claim: rows 1 and 4 reproduce published KAM proofs (Kapela-Simo 2017, Nguyen 2026) and row 88 is prior work."),
         independent=dict(
             source="batch_results/INDEPENDENT_CHECK.json",
             orbits_checked=len(indep),

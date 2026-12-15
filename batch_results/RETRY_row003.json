@@ -1,0 +1,53 @@
+{
+ "author": "Dongkeun Lee",
+ "updated": "2026-12-15",
+ "row": 3,
+ "orbit": "2018 IVb.3.A butterfly III; Schubart_S; T* = 13.867123435830292",
+ "purpose": "Batch-6 retry of the one row that passed stages 1-3 and failed stage 4 in batch 1. Only the two knobs the delivered engine exposes were changed (plan chain width, Krawczyk box radius); no engine or batch code was modified.",
+ "attempts": [
+  {
+   "knob": "plan chain width (batch/plan.py --width)",
+   "values": [
+    "1e-30 (batch 1)",
+    "1e-33 (retry)"
+   ],
+   "plan_steps": [
+    3386,
+    3386
+   ],
+   "identical_step_entries": "3386 of 3386 (positions and step-size strings identical)",
+   "h0": "0.026315711617817147 (both)",
+   "result": "the width is inert for this orbit: it enters only one term of the step-size rule and another term binds here, so tightening it does not change the arithmetic (same behaviour as row 927 in batch 5)"
+  },
+  {
+   "knob": "Krawczyk box radius (batch/verify.py radius)",
+   "tried": {
+    "1e-35": "rejected (row 3's ladder step; certificate used 1e-37)",
+    "1e-37": "accepted - the box used by the published certificate",
+    "1e-42": "Rejected: Krawczyk (the Krawczyk inclusion itself fails, not the chain)"
+   },
+   "result": "1e-37 is the tightest box this engine accepts for row 3; a tighter box breaks stage 1"
+  }
+ ],
+ "diagnosis": {
+  "s1": [
+   -1.4469518787767846,
+   -1.4469518787767846
+  ],
+  "s2": 1.999880978844299,
+  "spectrum_margin_2_minus_max_abs_s": 0.00011899378688973172,
+  "alpha2": 0.001736338387667457,
+  "quadratic_divisor_min": 0.0109096817415,
+  "degree3_jet_median_relative_halfwidth": 116.0,
+  "degree3_jet_worst_relative_halfwidth": 14400.0,
+  "detD": [
+   -3.04296881029119e+16,
+   3.04296881029121e+16
+  ],
+  "detD_width": 6.0859376205824e+16,
+  "uniform_cubic_radius": 0.0,
+  "reading": "Two independent walls. (a) near-parabolic: the second multiplier pair sits at s2 = 1.9998809788 (margin 1.2e-4), so the quadratic divisor is small and the cubic normal form is huge. (b) encounter: the enclosed degree-3 jet carries a median relative half-width of 1e+2 (worst 1.4e+4), so det D comes out as a symmetric interval +/-3.04e16 and its sign cannot be decided. Signing det D would need about 15 more decimal digits of relative jet accuracy, which neither knob supplies (0 digits each)."
+ },
+ "verdict": "stage 4 still not closed; the published batch-1 FAILED certificate for row 3 is unchanged",
+ "next": "Needs a structural change, not a parameter: multiple shooting / sub-piece telescoping over the encounter passage to cut the absolute width of the cubic jet, as Nguyen does with 978 pieces for Moth II. Caches are regenerable with `batch_prove.py 3 --stage build`."
+}
