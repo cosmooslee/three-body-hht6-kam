@@ -25,7 +25,10 @@ DOI of the v1.0.0 package: [10.5281/zenodo.25178100](https://doi.org/10.5281/zen
   seven: 212, 309, 308, 546, 240, 162, 163; rows 160 and 161 close ①–③ but not ④. Batch 4
   (15 December) ran five and closed four: **107, 191, 192, 261**; row 927 stops at stage ①
   because the local chain deviation at link 27,341 (1.051e-30) exceeds the plan's chain
-  width (1e-30), so its certificate is not claimed and it needs a plan at a wider width.
+  width (1e-30), so its certificate is published as `FAILED` at stage ① with no four-stage
+  pass, and the row needs a plan at a wider width before it can be attempted again. Rows
+  191 and 192 are a pair (equal spectrum) whose `det D` differs by 35 % — same return map,
+  different section.
 * **Independent double check of every certified orbit (15 December):** two verifiers that
   import no producer code were run over all 24 rows (`batch_results/INDEPENDENT_CHECK.json`).
   Stage ④ (the delivered `verify_twist.py`, unmodified) closes **23 of 24** (row 10's `det D`
