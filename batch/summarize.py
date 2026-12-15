@@ -16,7 +16,8 @@ EXTRA2 = {72, 105}
 BATCH3 = {212, 309, 308, 160, 161, 546, 240, 162, 163}
 BATCH4 = {927, 261, 191, 107, 192}
 BATCH5 = {927, 262, 926, 195}
-BATCH6 = {4, 8, 13, 16, 196, 313}
+BATCH6 = {4, 8, 13, 16, 196}
+BATCH7 = {313, 353, 32, 17}
 
 
 def main():
@@ -37,7 +38,7 @@ def main():
             row=n,
             batch=(1 if n in BATCH1 else 2 if n in BATCH2 else "2-extra" if n in EXTRA2
                    else 3 if n in BATCH3 else 5 if n in BATCH5 else 4 if n in BATCH4
-                   else 6 if n in BATCH6 else None),
+                   else 6 if n in BATCH6 else 7 if n in BATCH7 else None),
             verdict=c["verdict"],
             stages=c["stage_verdicts"],
             region=s.get("region"),
@@ -79,7 +80,7 @@ def main():
     doc = dict(
         author="Dongkeun Lee",
         updated="2026-12-15",
-        batches=[1, 2, 3, 4, 5, 6],
+        batches=[1, 2, 3, 4, 5, 6, 7],
         summary=dict(
             total=len(out),
             certified=len(certified),
