@@ -113,6 +113,10 @@ def run_stage1(rec):
     # Optional seed for the chain tolerance when resuming a long orbit whose
     # measured accumulation is already known (recorded per orbit as before).
     tol = os.environ.get("TOL_START") or None
+    # A row whose chain the 235-bit arithmetic cannot close at any tolerance that its
+    # own Gronwall test still accepts is recorded after one measured refusal instead of
+    # being drilled decade by decade (MAX_RETRY=0 seeds the tolerance and records it).
+    max_retry = int(os.environ.get("MAX_RETRY", "3"))
     for attempt in range(5):
         budget = int(max(30, left() - 60))
         cmd = [sys.executable, "-u", str(ROOT / "batch" / "independent_batch.py"),
@@ -141,7 +145,7 @@ def run_stage1(rec):
             err = "generation incomplete"
             break
         err = tail_error(w / "independent.log")
-        if err and err.startswith("('chain'") and retries < 3:
+        if err and err.startswith("('chain'") and retries < max_retry:
             # The refusal reports the accumulated deviation it measured; retry one
             # decade above it.  The value used is recorded per orbit.
             try:
