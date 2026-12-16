@@ -87,8 +87,8 @@
 >
 > Batch 10 (16 December) ran the first ten rows of the list that batch 9 recommended (re-ranked by
 > spectrum margin, cheapest first) at a chain width of 1e-29 on `fast_engine`, four lanes, one worker
-> each: rows **312, 358, 403, 404, 411, 412, 413 and 414** close all four stages (**177,505 contour
-> steps**, 3,282 crossings), and rows **151 and 359** close ①②③ and fail ④. Two of the ten failures are
+> each: rows **312, 358, 403, 404, 411, 412, 413 and 414** close all four stages (147,244 of the batch's
+> 177,505 contour steps, 2,730 of its 3,282 crossings), and rows **151 and 359** close ①②③ and fail ④. Two of the ten failures are
 > measured rather than guessed, and they are the first rows of this project where stage ④ fails although
 > the same orbit's partner row passes it: 359 is the scaled copy of 358 (identical s₁, s₂ and order-4
 > gaps) but its degree-3 jet is enclosed with a median relative half-width of **3.5e-7** against 7.8e-11
@@ -967,7 +967,7 @@ row 21은 "미실행"이 아니라 **"고정 스텝 사슬로는 이 배치에�
 | 414 | Figure8 (413의 짝) | 18,317 | 348 | 1.37e−07 | 5.5e−31 | 1.9884821024 | 1.9968306390 | 0.00317 | 8.33e−04 | [−2.7329e9, −2.7302e9] | 1.6e−09 | **CERTIFIED** |
 | 151 | Figure8 | 12,804 | 222 | 1.02e−02 | 1.0e−30 | 0.1825663512 | 1.9913182064 | 0.00868 | 1.48e−02 | ±5.80e15 | **1.60e−04** | ④ FAIL |
 
-합계 **8행 인증 · 177,505스텝 · 교차 3,282회**, Krawczyk 비율 2.1e−08~2.6e−07(인증 8행), 사슬 링크 편차는
+합계 **10행 177,505스텝 · 교차 3,282회, 그중 8행 인증(147,244스텝·교차 2,730회)**, Krawczyk 비율 2.1e−08~2.6e−07(인증 8행), 사슬 링크 편차는
 모두 1e−29보다 두 자릿수 이상 작습니다. **312는 313의 축척 사본**(`T·|E|^{3/2}` 일치)이므로 새 궤도가 아니고,
 새 궤도 계열은 **358/359 · 403/404 · 411/412 · 413/414 네 개**입니다. ④가 닫힌 8행의 det D는 모두 음수이고
 (양수 twist는 이번 배치에 없습니다), 403/404와 413/414는 ③의 최소 각 간격이 2.25e−04·8.33e−04로 9차의
