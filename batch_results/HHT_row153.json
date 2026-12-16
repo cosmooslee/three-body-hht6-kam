@@ -1,0 +1,71 @@
+{
+ "author": "Dongkeun Lee",
+ "pipeline": "three-body-kam/batch_prove.py",
+ "engine": "fast_engine/kam C core (same FLINT 3.6.0 arb/acb arithmetic, 200 bits; C port of the spatial jet recursion and time recursion) driving the unchanged batch/ stage drivers; astra_delivery/HHT6 untouched",
+ "producer_engine": "fast",
+ "row": 153,
+ "published": {
+  "vx": "0.4016929620110249655945784839135033751713042886691592570533862456486880710040795148378925292849957119e0",
+  "vy": "0.5315625377263500288095313137390127447273617385446383414908982040566033619517062009872582281379291849e0",
+  "T": "0.2706819009639754049520785585384515780148980537260658323444448802928134051768478569471457368967021498e3",
+  "Tstar": "0.3417937149001630425823011874497360650784092044110345814568074290848530486327792407854171789015094617e3"
+ },
+ "orbit": {
+  "region": "Figure8",
+  "partner": null,
+  "rmin": 0.6107540734313648,
+  "rho": 0.7135147278132613,
+  "float_ncross": null,
+  "float_closure": null
+ },
+ "environment": {
+  "python": "3.12.16"
+ },
+ "stages": {
+  "1_existence": {
+   "verdict": "FAIL",
+   "method": "Krawczyk, DF = DPhi - I, single shooting",
+   "reason": "verify r=1e-34:exit1:Traceback (most recent call last): |   File \"/workspace/three-body-kam/batch/verify.py\", line 365, in <module> |     run(*[int(sys.argv[1])], *sys.argv[2:]) |   File \"/workspace/three-body-kam/batch/verify.py\", line 319, in run |     require( |   File \"/workspace/three-body-kam/fast_engine/kam/tm_cauchy.py\", line 17, in require |     raise Rejected(msg) | kam.tm_cauchy.Rejected: Krawczyk"
+  },
+  "2_linear_stability": {
+   "verdict": "FAIL",
+   "method": "symplectic monodromy spectrum (a=tr L, b=(a^2-tr L^2)/2)",
+   "reason": "verify r=1e-34:exit1:Traceback (most recent call last): |   File \"/workspace/three-body-kam/batch/verify.py\", line 365, in <module> |     run(*[int(sys.argv[1])], *sys.argv[2:]) |   File \"/workspace/three-body-kam/batch/verify.py\", line 319, in run |     require( |   File \"/workspace/three-body-kam/fast_engine/kam/tm_cauchy.py\", line 17, in require |     raise Rejected(msg) | kam.tm_cauchy.Rejected: Krawczyk"
+  },
+  "3_nonresonance": {
+   "verdict": "FAIL",
+   "method": "order<=4 divisor gaps |k1 a1 + k2 a2 - m|"
+  },
+  "4_twist": {
+   "verdict": "FAIL",
+   "method": "third-order Birkhoff normal form, det D != 0"
+  }
+ },
+ "timings_s": {
+  "plan": 133.17,
+  "build": 97.05,
+  "verify": 94.63
+ },
+ "timings_note": "seconds of the invocation(s) that wrote this certificate; plan and cache stages were resumed across calls on a 4 vCPU host",
+ "work_dir": "batch_results/work/row153",
+ "cost": {
+  "steps": null,
+  "crossings": null,
+  "precision_bits": null,
+  "time_terms": null,
+  "workers": 3
+ },
+ "stage_verdicts": {
+  "1_existence": "FAIL",
+  "2_linear_stability": "FAIL",
+  "3_nonresonance": "FAIL",
+  "4_twist": "FAIL"
+ },
+ "verdict": "FAILED",
+ "failed_stage": "1_existence",
+ "reason": "verify r=1e-34:exit1:Traceback (most recent call last): |   File \"/workspace/three-body-kam/batch/verify.py\", line 365, in <module> |     run(*[int(sys.argv[1])], *sys.argv[2:]) |   File \"/workspace/three-body-kam/batch/verify.py\", line 319, in run |     require( |   File \"/workspace/three-body-kam/fast_engine/kam/tm_cauchy.py\", line 17, in require |     raise Rejected(msg) | kam.tm_cauchy.Rejected: Krawczyk",
+ "note": "Computer-assisted certificate, not peer reviewed. No claim of world first: rows 1, 4 and 88 already carry KAM proofs by Kapela-Simo (2017) and Nguyen (2026). Independent existence verifier (independent.py) is not run in this batch; the existence stage here is the primary Krawczyk image only.",
+ "hashes": {
+  "plan153.json": "eb9a9571573e6f62a53fe6529d9d6cff4daab82bc009f7e02851ed6575160c0b"
+ }
+}
