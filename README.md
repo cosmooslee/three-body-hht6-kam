@@ -115,8 +115,9 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
 * **Batch 10 (16 December) — the recommended list, eight more rows, and a measured rule for ④.**
   Batch 9 recommended re-ranking by spectrum margin and taking the cheapest rows first; batch 10 ran the
   first ten of that list at a chain width of 1e-29 on `fast_engine` (four lanes, one worker each).
-  **312, 358, 403, 404, 411, 412, 413 and 414 close all four stages** — 177,505 contour steps,
-  3,282 crossings, Krawczyk ratios 2.1e-08 … 2.6e-07, chain links ≤ 7.8e-31. All eight have negative
+  **312, 358, 403, 404, 411, 412, 413 and 414 close all four stages** — 147,244 of the batch's
+  177,505 contour steps and 2,730 of its 3,282 crossings, Krawczyk ratios 2.1e-08 … 2.6e-07,
+  chain links ≤ 7.8e-31. All eight have negative
   `det D`: [−1.9016e8, −1.9014e8] (312), [−5.5665e8, −5.5481e8] (358), [−5.3389e9, −5.3383e9] (403),
   [−3.4958e9, −3.4956e9] (404), [−1.0173e7, −1.0133e7] (411), [−7.7390e6, −7.7371e6] (412),
   [−3.3452e9, −3.3396e9] (413), [−2.7329e9, −2.7302e9] (414). Row 312 is the scaled copy of 313, so the
