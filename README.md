@@ -151,14 +151,16 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   (§ below) and **row 412 fails two containment checks** — the verifier's own s and α balls, of width
   1.5e-18, narrowly miss the delivered values although both centres agree to 1e-16, and its scaled-copy
   partner 411 passes 32/32 with the same delivered data, while every D-component, `det D` and Krein sign
-  check passes for 412 as well. For row 10 (row 10's `det D`
+  check passes for 412 as well. For row 10 the `det D`
   interval straddles zero and stays undetermined; re-running the same verifier with its
   precision constant at 512 bit returns the same interval to 2e-4, so the gap is the
   conditioning of the delivered jet boxes rather than the arithmetic, while its second
   readout — the averaged-quartic Hessian — fixes `det D` negative and overlapping the
-  certificate); stage ① (a separate 235-bit
-  fixed-point existence verifier) closes **3 of 32** (rows 1, 6, 11) and **refuses the other
-  29**, recording for each the ratio of its own Krawczyk enclosure to the delivered 10⁻³⁵ box
+  certificate). Stage ① (a separate 235-bit
+  fixed-point existence verifier) closes **3 of 60** (rows 1, 6, 11), **refuses 52** and leaves
+  5 of the batch-10 rows **not run** (their 235-bit generation did not finish inside the session
+  budget; checkpoints kept, not counted as passes), recording for each refusal the ratio of its
+  own Krawczyk enclosure to the delivered 10⁻³⁵ box
   (1.08 … 2.3×10⁹) and the chain tolerance it used. The two long batch-5 rows (926, 927)
   close that verifier's chain only at 1e-22 — one decade looser and its own Gronwall test
   breaks — and then refuse the Krawczyk test, so they are recorded as refusals with that
@@ -172,6 +174,12 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   chains close at 1e-27 (123 and 124 at the auto-raised 1e-28) and the Krawczyk test then refuses
   with enclosure-to-box ratios of 5.36e+02 (67), 7.51e+02 (68), 1.05e+05 (194), 1.89e+05 (126),
   1.70e+06 (200), 4.94e+06 (125), 9.33e+06 (193), 2.71e+07 (199), 7.31e+07 (124) and 1.53e+08 (123).
+  **Batch 10: seven of the eight new rows pass ④ (32/32 checks each; row 412 fails the two
+  containment checks described above) and three of the eight are refused by ①** — seeded at the
+  1e-27 chain tolerance the batch-9 rows closed at, rows 312 (2.17e+08), 358 (2.79e+10) and 414
+  (9.71e+08) close their chains and then refuse the Krawczyk test, while 403, 404, 411, 412 and 413
+  are **not run** (the 235-bit generation of 17 000–19 500 steps needs about 180 s per row before
+  the Krawczyk stage).
   **Batch 8: all ten new rows pass ④ (32/32 checks each) and all ten are refused by ①.** The
   refusals are the batch-7 phenomenon one decade further out: on a 16,500–21,200-step chain this
   verifier's own accumulated rounding exceeds 1e-29, so the chain is retried at the decade above
