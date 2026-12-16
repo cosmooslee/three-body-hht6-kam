@@ -22,6 +22,7 @@ BATCH8 = {511, 71, 300, 405, 406, 352, 350, 351, 402, 401}
 BATCH9 = {68, 67, 125, 126, 124, 123, 200, 199, 194, 193}
 BATCH9_RUN = {154, 155, 153, 335, 334}
 BATCH10 = {151, 312, 359, 358, 412, 411, 414, 413, 404, 403}
+BATCH11 = {7, 54, 91, 349, 348, 324, 323, 426, 321, 510, 508, 507}
 
 
 def main():
@@ -44,7 +45,7 @@ def main():
                    else 3 if n in BATCH3 else 5 if n in BATCH5 else 4 if n in BATCH4
                    else 6 if n in BATCH6 else 7 if n in BATCH7 else 8 if n in BATCH8
                    else 9 if n in BATCH9 else "9-run" if n in BATCH9_RUN
-                   else 10 if n in BATCH10 else None),
+                   else 10 if n in BATCH10 else 11 if n in BATCH11 else None),
             verdict=c["verdict"],
             stages=c["stage_verdicts"],
             region=s.get("region"),
@@ -86,7 +87,7 @@ def main():
     doc = dict(
         author="Dongkeun Lee",
         updated="2026-12-16",
-        batches=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        batches=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
         summary=dict(
             total=len(out),
             certified=len(certified),
@@ -99,8 +100,8 @@ def main():
               "and is not repeated in this folder; the total counts it. "
               "`distinct_catalogue_orbits_certified` counts ROWS outside {1, 4, 88}; the "
               "scaled-copy pairs listed in out/BATCH_CERTIFICATION_PROGRESS.md 4.1 reduce those "
-              "57 rows to 33 distinct orbits (four of them new in batch 10: 358/359, 403/404, "
-              "411/412, 413/414). "
+              "65 rows to 38 distinct orbits (four new in batch 10: 358/359, 403/404, 411/412, "
+              "413/414; five new in batch 11: 348/349, 324, 426, 507, 508). "
               "Batch 9 ran the ten rho-re-ranked rows to four-stage certificates and also ran five "
               "rows of the earlier rho-ranked list (154, 155, 335, 334, 153): four of those close "
               "stages 1-3 and fail the twist, 153 is refused at Krawczyk; they are counted as failures. "
@@ -108,6 +109,17 @@ def main():
               "1e-29: 312, 358, 403, 404, 411, 412, 413 and 414 are certified; 151 and 359 close "
               "stages 1-3 and fail the twist (measured degree-3 jet half-widths 1.6e-4 and 3.55e-7, "
               "and 359 is the scaled copy of certified 358). "
+              "Batch 11 (2026-12-16) ran the twelve cheapest rows whose spectral margin is at least "
+              "1e-2 (the batch-10 recommendation) at a chain width of 1e-29: 7, 349, 348, 324, 426, 510, 508 and 507 "
+              "are certified; 54, 91, 323 and 321 close stages 1-3 and fail the twist because "
+              "their det D enclosure (relative width 18.8 for 323, 2.5e7 for 321, and a zero-centred "
+              "interval for 54 and 91). The eight certified rows are at 4.4e-9 to 0.103, so the "
+              "two groups are separated by two orders of magnitude or more. The margin that ranked the queue does not "
+              "predict stage 4: 426 has the smallest margin (0.0246) and passes, while 323 and its "
+              "scaled copy 324 share a margin of 0.563 and split (324 certified, 323 failed). "
+              "Rows 7 and 510 are scaled copies of the already certified 6 and 511, so batch 11 "
+              "adds five distinct orbits (348/349, 324, 426, 507, 508) and the 65 rows outside "
+              "{1, 4, 88} reduce to 38 distinct orbits. "
               "Each certificate is a computer-assisted Arb enclosure of four stages "
               "(existence, linear stability, order-4 non-resonance, third-order twist). "
               "No priority claim: rows 1 and 4 reproduce published KAM proofs (Kapela-Simo 2017, Nguyen 2026) and row 88 is prior work."),
