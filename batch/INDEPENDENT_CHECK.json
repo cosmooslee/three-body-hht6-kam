@@ -1067,7 +1067,8 @@
     "checks": 32,
     "detD_overlap": null,
     "elapsed_ms": 17
-   }
+   },
+   "stage1_unrun": "batch 10: generation of the 17 000-18 000-step chain exceeded the session budget; not counted as a refusal and not as a pass"
   },
   "404": {
    "row": 404,
@@ -1080,7 +1081,8 @@
     "checks": 32,
     "detD_overlap": null,
     "elapsed_ms": 20
-   }
+   },
+   "stage1_unrun": "batch 10: generation of the 17 000-18 000-step chain exceeded the session budget; not counted as a refusal and not as a pass"
   },
   "411": {
    "row": 411,
@@ -1093,7 +1095,8 @@
     "checks": 32,
     "detD_overlap": null,
     "elapsed_ms": 20
-   }
+   },
+   "stage1_unrun": "batch 10: generation of the 17 000-18 000-step chain exceeded the session budget; not counted as a refusal and not as a pass"
   },
   "412": {
    "row": 412,
@@ -1106,7 +1109,8 @@
     "checks": 32,
     "detD_overlap": null,
     "elapsed_ms": 20
-   }
+   },
+   "stage1_unrun": "batch 10: generation of the 17 000-18 000-step chain exceeded the session budget; not counted as a refusal and not as a pass"
   },
   "413": {
    "row": 413,
@@ -1119,7 +1123,8 @@
     "checks": 32,
     "detD_overlap": null,
     "elapsed_ms": 20
-   }
+   },
+   "stage1_unrun": "batch 10: generation of the 17 000-18 000-step chain exceeded the session budget; not counted as a refusal and not as a pass"
   },
   "414": {
    "row": 414,
@@ -1139,13 +1144,161 @@
     "chain_tolerance": "1e-26",
     "box_radius_multiplier": null
    }
+  },
+  "7": {
+   "row": 7,
+   "work": "batch_results/work/row007",
+   "source": "batch_results/HHT_row007.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 19
+   },
+   "stage1": {
+    "ok": true,
+    "crossings": 42,
+    "certificate_crossings": 42,
+    "period_inside_claim": true,
+    "norm_bound": "1553831140640533539724579862056310410686236296624810877109862665360663/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "1942318240479956033968696584464425/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "steps": 2247,
+    "seconds": 157.0,
+    "contraction": 0.028141992304655854,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1
+   }
+  },
+  "349": {
+   "row": 349,
+   "work": "batch_results/work/row349",
+   "source": "batch_results/HHT_row349.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 17
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '673520552.1659126')",
+    "chain_tolerance": "1e-23",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: deviation 1.013e-29 exceeded at step 12534",
+     "chain 1e-23: chain closes; Krawczyk K radius / box radius = 6.735e8"
+    ],
+    "note": "Chain closed only after the tolerance was raised to 1e-23 (one decade above the measured accumulated deviation); at that width the verifier's own Krawczyk enclosure is far wider than the fixed 1e-35 box, so the refusal is a property of this 235-bit verifier, not of the orbit. See INDEPENDENT_CHECK.json stage1_note."
+   }
+  },
+  "348": {
+   "row": 348,
+   "work": "batch_results/work/row348",
+   "source": "batch_results/HHT_row348.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 17
+   },
+   "stage1_unrun": "generation of the 18 000-21 900-step chain exceeded the batch-11 session budget; not counted as a refusal and not as a pass"
+  },
+  "324": {
+   "row": 324,
+   "work": "batch_results/work/row324",
+   "source": "batch_results/HHT_row324.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 18
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '27272411575.54558')",
+    "chain_tolerance": "1e-23",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: deviation 1.025e-29 exceeded at step 8374",
+     "chain 1e-28 / 1e-27: still refused (ladder run with MAX_RETRY=3)",
+     "chain 1e-26: deviation 1.003e-26 exceeded at step 16448",
+     "chain 1e-23: chain closes; Krawczyk K radius / box radius = 2.727e10"
+    ],
+    "note": "Chain closed only after the tolerance was raised to 1e-23 (one decade above the measured accumulated deviation); at that width the verifier's own Krawczyk enclosure is far wider than the fixed 1e-35 box, so the refusal is a property of this 235-bit verifier, not of the orbit. See INDEPENDENT_CHECK.json stage1_note."
+   }
+  },
+  "426": {
+   "row": 426,
+   "work": "batch_results/work/row426",
+   "source": "batch_results/HHT_row426.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 21
+   },
+   "stage1_unrun": "generation of the 18 000-21 900-step chain exceeded the batch-11 session budget; not counted as a refusal and not as a pass"
+  },
+  "510": {
+   "row": 510,
+   "work": "batch_results/work/row510",
+   "source": "batch_results/HHT_row510.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 26
+   },
+   "stage1_unrun": "generation of the 18 000-21 900-step chain exceeded the batch-11 session budget; not counted as a refusal and not as a pass"
+  },
+  "508": {
+   "row": 508,
+   "work": "batch_results/work/row508",
+   "source": "batch_results/HHT_row508.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 17
+   },
+   "stage1_unrun": "generation of the 18 000-21 900-step chain exceeded the batch-11 session budget; not counted as a refusal and not as a pass"
+  },
+  "507": {
+   "row": 507,
+   "work": "batch_results/work/row507",
+   "source": "batch_results/HHT_row507.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 17
+   },
+   "stage1_unrun": "generation of the 18 000-21 900-step chain exceeded the batch-11 session budget; not counted as a refusal and not as a pass"
   }
  },
  "summary": {
-  "orbits": 60,
-  "stage1_pass": 3,
-  "stage4_pass": 58,
-  "both": 3
+  "orbits": 68,
+  "stage1_pass": 4,
+  "stage4_pass": 66,
+  "both": 4,
+  "stage1_refused": 54,
+  "stage1_unrun": 10
  },
  "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit.",
  "stage4_higher_precision": {
