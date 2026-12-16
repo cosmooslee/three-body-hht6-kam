@@ -18,12 +18,13 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
 * **v1.0.0–v1.0.2 (Zenodo DOI):** row 6 certificate with the figure-eight regression, two
   separately written verifiers. Contents of this directory down to `SHA256SUMS`.
 * **Batch pipeline (this commit):** `batch_prove.py` certifies any catalogue row in four
-  stages and writes `batch_results/HHT_rowNNN.json`. Batches 1–6 hold four-stage
-  certificates for **30 catalogue rows** (the 29 batch rows plus row 6 of the earlier
-  release). Two of the 30 already have published proofs — the figure-eight row 1 and, from
-  batch 6, the Moth II row 4 — so **27 are beyond the literature** (17 distinct orbits), and
-  **26 of those have no published or conditional KAM result** (row 2 is a cross-check against
-  a public conditional value). No priority claim is made. Batch 3 (15 December) ran nine more rows and closed
+  stages and writes `batch_results/HHT_rowNNN.json`. Batches 1–10 hold four-stage
+  certificates for **60 catalogue rows** (the 59 batch rows plus row 6 of the earlier
+  release). Two of the 60 already have published proofs — the figure-eight row 1 and, from
+  batch 6, the Moth II row 4 — so **57 are beyond the literature** (33 distinct orbits), and
+  **56 of those have no published or conditional KAM result** (row 2 is a cross-check against
+  a public conditional value). No priority claim is made. The batch-10 bullet below carries the newest
+  numbers; the per-batch bullets keep the totals they had when they ran. Batch 3 (15 December) ran nine more rows and closed
   seven: 212, 309, 308, 546, 240, 162, 163; rows 160 and 161 close ①–③ but not ④. Batch 4
   (15 December) ran five and closed four: **107, 191, 192, 261**; row 927 stopped at stage ①
   because the local chain deviation at link 27,341 (1.051e-30) exceeded the plan's 1e-30
@@ -108,9 +109,30 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   194, 193** — 112,963 contour steps, 2,088 crossings, Krawczyk ratios 1.6e-08 … 4.3e-06, chain links
   ≤ 5.3e-31, `det D` relative widths 2.7e-5 or tighter. Five new orbit families: 67/68 (the only pair
   with **positive** `det D`, T·|E|^{3/2} = 221.693526479372), 123/124 (314.064360499524), 125/126
-  (314.065390007599), 193/194 (378.716577087928) and 199/200 (378.731995992494). The project now holds
-  four-stage certificates for **52 catalogue rows** (51 batch rows plus row 6), 49 of them beyond the
-  literature — **29 distinct orbits** after merging the scaled-copy pairs.
+  (314.065390007599), 193/194 (378.716577087928) and 199/200 (378.731995992494); at the end of batch 9
+  the project held four-stage certificates for **52 catalogue rows** (51 batch rows plus row 6), 49 of
+  them beyond the literature — **29 distinct orbits** after merging the scaled-copy pairs.
+* **Batch 10 (16 December) — the recommended list, eight more rows, and a measured rule for ④.**
+  Batch 9 recommended re-ranking by spectrum margin and taking the cheapest rows first; batch 10 ran the
+  first ten of that list at a chain width of 1e-29 on `fast_engine` (four lanes, one worker each).
+  **312, 358, 403, 404, 411, 412, 413 and 414 close all four stages** — 177,505 contour steps,
+  3,282 crossings, Krawczyk ratios 2.1e-08 … 2.6e-07, chain links ≤ 7.8e-31. All eight have negative
+  `det D`: [−1.9016e8, −1.9014e8] (312), [−5.5665e8, −5.5481e8] (358), [−5.3389e9, −5.3383e9] (403),
+  [−3.4958e9, −3.4956e9] (404), [−1.0173e7, −1.0133e7] (411), [−7.7390e6, −7.7371e6] (412),
+  [−3.3452e9, −3.3396e9] (413), [−2.7329e9, −2.7302e9] (414). Row 312 is the scaled copy of 313, so the
+  batch adds **four new orbits**: 358/359, 403/404, 411/412 and 413/414.
+  **Rows 151 and 359 close ①–③ and fail ④**, and they are the first case in this project where the
+  outcome of ④ separates two scaled copies of one orbit. 359 and 358 have the same s₁, s₂ and order-4
+  gaps to ten digits and the same `T·|E|^{3/2}`, but 358's degree-3 jet is enclosed with a median
+  relative half-width of 7.8e-11 against **3.55e-7** for 359, so 358's `det D` interval is
+  [−5.5665e8, −5.5481e8] while 359's is [−7.3811e9, +6.4777e9]. Row 151 has the widest margin of the two
+  failures (8.7e-3) but a jet half-width of 1.6e-4 and `uniform_cubic_radius 0`. Across the ten rows the
+  ratio (spectrum margin)/(median degree-3 half-width) is 2.0e6 … 3.0e8 for the eight that close and
+  1.0e4 (359) and 54 (151) for the two that do not, so the empirical boundary lies between 1e4 and 2e5 —
+  measured after the build, not available before it. The project now holds four-stage certificates for
+  **60 catalogue rows** (59 batch rows plus row 6), **57 of them beyond the literature — 33 distinct
+  orbits** after merging the 24 scaled-copy pairs.
+
 * **`fast_engine/` — the same arithmetic, 1.8–2× faster.** `fast_engine/` is a copy of the delivered
   pipeline with the spatial jet recursion (`fixed`) and the time recursion (`Series`) rewritten
   against the same FLINT 3.6.0 `arb`/`acb` C API that python-flint itself uses, plus a binary local-jet
@@ -122,10 +144,14 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   delivered verifiers accept the caches. Measured in this batch: planning 0.0115 s/step (row 511,
   21,173 steps, 242.6 s) against 0.0199 s/step for the delivered engine on row 1 in `BENCHMARK.md`,
   and 0.09–0.11 s/step per lane for the jet cache with 2 workers.
-* **Independent double check of every certified orbit (15 December):** two verifiers that
-  import no producer code were run over all **52** rows, batches 6, 7, 8 and 9 included
+* **Independent double check of every certified orbit (15–16 December):** two verifiers that
+  import no producer code were run over all **60** rows, batches 6–10 included
   (`batch_results/INDEPENDENT_CHECK.json`).
-  Stage ④ (the delivered `verify_twist.py`, unmodified) closes **41 of 42** (row 10's `det D`
+  Stage ④ (the delivered `verify_twist.py`, unmodified) closes **58 of 60**; row 10 stays undetermined
+  (§ below) and **row 412 fails two containment checks** — the verifier's own s and α balls, of width
+  1.5e-18, narrowly miss the delivered values although both centres agree to 1e-16, and its scaled-copy
+  partner 411 passes 32/32 with the same delivered data, while every D-component, `det D` and Krein sign
+  check passes for 412 as well. For row 10 (row 10's `det D`
   interval straddles zero and stays undetermined; re-running the same verifier with its
   precision constant at 512 bit returns the same interval to 2e-4, so the gap is the
   conditioning of the delivered jet boxes rather than the arithmetic, while its second
@@ -169,7 +195,7 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   309, 546, 926, 927) have not been run at the raised setting. Together with the 235-bit passes
   of rows 1, 6 and 11, stage ① is independently closed for **10 of the 28 rows**. The
   certificates and their verdicts are unchanged.
-* **Scaled copies.** Fifteen pairs of rows are the same orbit up to the Newtonian scaling
+* **Scaled copies.** Twenty-four pairs of rows are the same orbit up to the Newtonian scaling
   (identical s₁, s₂ and stage-③ gap; `T·|E|^{3/2}` agrees to 10 digits): 10/11, 34/35, 36/37,
   40/41, 162/163, 191/192, 308/309 from batches 1–3, 261/262 and 926/927 from batches 4–5
   (`T·|E|^{3/2}` = 443.36804395015747 and 785.0558662573644, equal to 1e−16), 195/196 from
@@ -177,10 +203,11 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   350/351 (508.042168085507) and 401/402 (535.747105214393) from batch 8, and 71/72 across
   batches 2 and 8 (221.693822709041), 67/68 (221.693526479372), 123/124 (314.064360499524),
   125/126 (314.065390007599), 193/194 (378.716577087928) and 199/200 (378.731995992494) from
-  batch 9 — each pair agrees to 4e−16. The 49 counted rows are therefore **29 distinct orbits**
-  (19 before batch 8, the five batch-8 families 405/406, 350/351, 401/402, 511 and 300, and the
-  five batch-9 families 67/68, 123/124, 125/126, 193/194, 199/200; rows 352 and 71 add rows, not
-  orbits).
+  batch 9, and 312/313, 358/359, 403/404, 411/412 and 413/414 from batch 10 — each pair agrees to
+  4e−16. The 57 counted rows are therefore **33 distinct orbits** (19 before batch 8, the five
+  batch-8 families 405/406, 350/351, 401/402, 511 and 300, the five batch-9 families 67/68,
+  123/124, 125/126, 193/194, 199/200, and the four batch-10 families 358/359, 403/404, 411/412 and
+  413/414; rows 352, 71 and 312 add rows, not orbits).
 * **Whole-catalogue float screening:** all 971 rows screened (`batch/screen_all.py`), twist
   indicators for the 389 rows with `ρ = r_min·|E| ≥ 0.01`, 110-row candidate pool. It
   predicts the stage-④ outcome of the nine batch-2 orbits correctly, including the two that
@@ -222,7 +249,7 @@ The KAM conclusion then follows from the cited criterion (Kapela–Simó 2017 §
 satellite note, Theorem 5) applied as an **external theorem**: every neighbourhood of the
 fixed point contains invariant two-dimensional tori of positive total measure.
 
-## Batch pipeline — 39 orbits, four stages each
+## Batch pipeline — 58 orbits, four stages each
 
 `batch_prove.py` generalises the v1.0.0 four-stage driver to any catalogue row. It imports
 `kam/*.py` unchanged; only the row-specific tables of the delivered drivers (crossing
@@ -235,7 +262,7 @@ python3 batch_prove.py 2 --stage cert           # reassemble a certificate only
 python3 batch/summarize.py                      # rebuild batch_results/BATCH_SUMMARY.json
 ```
 
-Certified orbits (batches 1–8, 14–16 December 2026):
+Certified orbits (batches 1–10, 14–16 December 2026):
 
 | row | region | batch | s₁ | s₂ | det D | crossings | steps |
 |---|---|---|---|---|---|---|---|
@@ -281,29 +308,55 @@ Certified orbits (batches 1–8, 14–16 December 2026):
 | 351 | Figure8 | 8 | 1.6884715795 | 1.9292467181 | [4.116365e7, 4.132410e7] | 330 | 17626 |
 | 402 | Figure8 | 8 | −0.1810035779 | 1.9073752058 | [−8.572249e11, −8.569239e11] | 348 | 18818 |
 | 401 | Figure8 | 8 | −0.1810035779 | 1.9073752058 | [−1.341766e12, −1.341466e12] | 348 | 19572 |
+| 67 | Figure8 (68's partner) | 9 | 1.9468497468 | 1.9889900763 | **[+6.6375e5, +6.6376e5]** | 144 | 7857 |
+| 68 | Figure8 (67's partner) | 9 | 1.9468497468 | 1.9889900763 | **[+4.8725e5, +4.8726e5]** | 144 | 7625 |
+| 123 | Figure8 (124's partner) | 9 | 1.9581707629 | 1.9965294371 | [−3.9704e11, −3.9553e11] | 204 | 11068 |
+| 124 | Figure8 (123's partner) | 9 | 1.9581707629 | 1.9965294371 | [−3.9414e11, −3.9381e11] | 204 | 11064 |
+| 125 | Figure8 (126's partner) | 9 | 1.9083422478 | 1.9988341533 | [−3.6748e7, −3.6745e7] | 204 | 10988 |
+| 126 | Figure8 (125's partner) | 9 | 1.9083422478 | 1.9988341533 | [−3.6624e7, −3.6624e7] | 204 | 10986 |
+| 193 | Figure8 (194's partner) | 9 | 1.0956339618 | 1.9683696707 | [−1.5023e8, −1.5023e8] | 246 | 13770 |
+| 194 | Figure8 (193's partner) | 9 | 1.0956339618 | 1.9683696707 | [−9.8921e7, −9.8916e7] | 246 | 13262 |
+| 199 | Figure8 (200's partner) | 9 | 1.9832635912 | 1.9938333393 | [−6.2829e8, −6.2814e8] | 246 | 13326 |
+| 200 | Figure8 (199's partner) | 9 | 1.9832635912 | 1.9938333393 | [−4.9604e8, −4.9603e8] | 246 | 13017 |
+| 312 | Figure8 (313's partner) | 10 | 1.4466782063 | 1.8991106626 | [−1.9016e8, −1.9014e8] | 312 | 17058 |
+| 358 | Figure8 (359's partner) | 10 | −0.7556826022 | 1.9963259328 | [−5.5665e8, −5.5481e8] | 330 | 17810 |
+| 403 | Figure8 (404's partner) | 10 | 1.8543176627 | 1.9629715802 | [−5.3389e9, −5.3383e9] | 348 | 19494 |
+| 404 | Figure8 (403's partner) | 10 | 1.8543176627 | 1.9629715802 | [−3.4958e9, −3.4956e9] | 348 | 18770 |
+| 411 | Figure8 (412's partner) | 10 | 0.8699720400 | 1.9630886224 | [−1.0173e7, −1.0133e7] | 348 | 18796 |
+| 412 | Figure8 (411's partner) | 10 | 0.8699720400 | 1.9630886224 | [−7.7390e6, −7.7371e6] | 348 | 18329 |
+| 413 | Figure8 (414's partner) | 10 | 1.9884821024 | 1.9968306390 | [−3.3452e9, −3.3396e9] | 348 | 18670 |
+| 414 | Figure8 (413's partner) | 10 | 1.9884821024 | 1.9968306390 | [−2.7329e9, −2.7302e9] | 348 | 18317 |
 
-(Table lists the 39 counted orbits plus row 1; row 1 is the published Figure-8 value used
+(Table lists the 58 certified orbits plus row 1; row 1 is the published Figure-8 value used
 as a regression, row 4 the reproduction of Nguyen's published Moth II proof, row 2 the
 cross-check against a public conditional twist value `−1230.0886 ± 2.6×10⁻⁴`, which our
 interval contains. Row 6 comes from the v1.0.0 package and is not repeated in `batch_results/`.)
 
-Ten orbits closed ①–③ but not ④: rows 39 (s₂ = 2 − 3×10⁻¹⁰), 3, 9 (close encounter),
-38 and 33 (s₂ margin 1.7×10⁻⁶ and 1.6×10⁻⁴), 160·161 from batch 3 (spectrum margin 0.83,
-but uniform cubic radius 6.94 and 0.36 → the `det D` interval straddles zero), and 8, 13, 16
-from batch 6. The batch-6 three fail for a different, measured reason: their degree-3 jet is
-enclosed with a median relative half-width of 2.4e+5, 9.6e+4 and 1.5e+4 (rows 8, 13, 16),
-so `det D` comes out as a symmetric interval of ±10¹⁹ … 10²⁷. Across all 53 certificates the
-stage-④ outcome is reproduced by two conditions — spectrum margin 2 − max|sᵢ| above about
-2e-4 (rows 40/41 pass at 2.7e-4; 33, 3, 38, 39 fail at 1.6e-4 and below) **and** degree-3 jet
-median relative half-width below about 1e-4 (row 212 passes at 3.3e-5; 160 fails at 1.5e-4 and
-the batch-6 rows 16, 13, 8 at 1.5e+4, 9.6e+4, 2.4e+5).
-The rule is empirical, measured after stage ①, not a theorem and not available before the
-build. Row 313, which stopped at stage ① in batch 6, was replanned at 1e-29 and certified in
-batch 7; rows 32 and 17 stopped at ④ in batch 7. No row of batch 8 failed any stage. Row 927 left
-this list in batch 5: it had failed **stage ①**, not ④ — the chain link at step 27,341
-deviated 1.051×10⁻³⁰ against the plan's 10⁻³⁰ chain width — and a plan at 1e-29 closed all
-four stages without changing a single step position. Certificates keep the per-stage
-verdicts, so the seven are "twist not closed", not "orbit unstable".
+Nineteen orbits closed ①–③ but not ④, in four measured modes:
+
+* **near-parabolic second pair** (the twist divisor 2 − 2cos α₂ vanishes): rows 39 (s₂ = 2 −
+  3×10⁻¹⁰), 38 (1.7×10⁻⁶), 154 (1.0×10⁻⁸), 155 (−6.0×10⁻¹⁰), 335 (3.8×10⁻⁷), 334 (−3.7×10⁻⁷).
+  The four batch-9 rows have jets as good as any certified row (1.4e-10 … 2.2e-9) and still fail.
+* **encounter jets and large cubic radii**: rows 3, 9, 8, 13, 16, 32 and 17 (degree-3 jet median
+  relative half-widths 3e5, 5.5e6, 2.4e+5, 9.6e+4, 1.5e+4, 2.2e+8, 5.5e+7 → `det D` symmetric at
+  ±10¹⁹ … 10³⁴) and 160·161 from batch 3 (spectrum margin 0.83 but uniform cubic radius 6.94 and 0.36).
+* **the same mode without an encounter** (batch 10): row 151 (margin 8.7e-3, jet 1.6e-4,
+  `uniform_cubic_radius 0`) and row 359 (margin 3.7e-3, jet 3.55e-7) — 359's scaled copy 358 has
+  jet 7.8e-11 and closes, so ④ separates two copies of one orbit.
+* **stage ①, not ④**: row 153 (defect 3.91e-3, K/r 9.85e6 … 9.85e9 at every box radius tried).
+
+Across all 78 certificates the stage-④ outcome is reproduced by **one** combination rather than the
+two separate thresholds this file used to quote: the ratio (spectrum margin 2 − max|sᵢ|)/(median degree-3
+relative half-width). Batch 10's ten rows span 2.0e6 … 3.0e8 on the eight that close and 1.0e4 (359),
+54 (151) on the two that do not; the earlier failures sit at 1e4 and below (39: margin 3e-10; 8/13/16:
+jet 1e4 … 1e5 with margins 5e-2 … 1.3e-1; 40/41, the tightest passes, at 2.7e-4/3.3e-5 = 8). The rule is
+empirical, measured after stage ① — and the denominator is only known after the build, which is why it
+cannot yet be used to pick candidates. Row 313, which stopped at stage ① in batch 6, was replanned at
+1e-29 and certified in batch 7; rows 32 and 17 stopped at ④ in batch 7. No row of batch 8 failed any
+stage. Row 927 left this list in batch 5: it had failed **stage ①**, not ④ — the chain link at step
+27,341 deviated 1.051×10⁻³⁰ against the plan's 10⁻³⁰ chain width — and a plan at 1e-29 closed all four
+stages without changing a single step position. Certificates keep the per-stage verdicts, so these are
+"twist not closed", not "orbit unstable".
 
 Independent stage-① status of the certified rows (see the bullets at the top):
 
@@ -314,6 +367,11 @@ Independent stage-① status of the certified rows (see the bullets at the top):
 | refused at both settings (engine-certified only) | 2, 34, 35 |
 | raised setting not yet run (refused at 235 bit) | 107, 162, 163, 191, 192, 212, 240, 261, 308, 309, 546 |
 | refused at 235 bit in batch 6 | 4 (K/box 2.76e8), 196 (K/box 2.86e7, chain tolerance 1e-28) |
+| refused at 235 bit in batch 7 | 313 (6.20e8), 353 (2.26e9) — chains closed at 1e-25 |
+| refused at 235 bit in batch 8 | 511 (2.19e9), 71 (1.72e2), 300 (1.46e9), 405 (3.26e10), 406 (1.83e9), 352 (1.72e9), 350 (5.34e8), 402 (3.68e9), 401 (2.29e11) — 351's chain still refused at 1e-26 |
+| refused at 235 bit in batch 9 | 67 (5.36e2), 68 (7.51e2), 194 (1.05e5), 126 (1.89e5), 125 (4.94e6), 193 (9.33e6), 199 (2.71e7), 200 (1.70e6), 124 (7.31e7), 123 (1.53e8) |
+| refused at 235 bit in batch 10 | 312 (2.17e8), 358 (2.79e10), 414 (9.71e8) — all at a seeded chain tolerance of 1e-27 |
+| **not run** in batch 10 (generation over the session budget) | 403, 404, 411, 412, 413 — checkpoints kept, recorded as not run |
 
 Stage ③ requires the order-≤4 divisor gaps `|k₁α₁ + k₂α₂ − m|` to be nonzero. Rows 1 (0.0084),
 34/35 (0.0046), 36/37 (0.0042), 40/41 (0.0026), 212 (0.0054), 546 (0.0089) and the batch-5 pair

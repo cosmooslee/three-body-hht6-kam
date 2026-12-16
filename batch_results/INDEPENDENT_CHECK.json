@@ -1,9 +1,9 @@
 {
  "author": "Dongkeun Lee",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "stage1_verifier": "batch/independent_batch.py (from astra_delivery/HHT6/independent.py, unmodified arithmetic)",
  "stage4_verifier": "astra_delivery/HHT6/verify_twist.py, run(n, folder)",
- "note": "Independent checks of every CERTIFIED batch orbit. Stage 1 re-proves existence, uniqueness, crossings and the reduced period; stage 4 re-derives the cubic twist from the delivered jet in a real-symplectic formulation. Neither verifier imports producer code.",
+ "note": "Independent checks of every CERTIFIED batch orbit (60 orbits: 59 batch rows plus row 6 of the v1.0.0 package). Stage 1 re-proves existence, uniqueness, crossings and the reduced period; stage 4 re-derives the cubic twist from the delivered jet in a real-symplectic formulation. Neither verifier imports producer code. Batch-10 rows: stage 4 passes 7 of 8 (row 412 fails the two containment checks on s and alpha, centres agreeing to 1e-16; its scaled copy 411 passes 32/32), stage 1 records three refusals (312, 358, 414) and leaves five rows not run (403, 404, 411, 412, 413) with their generation checkpoints kept.",
  "rows": {
   "1": {
    "row": 1,
@@ -1017,12 +1017,134 @@
     "detD_overlap": null,
     "elapsed_ms": 51
    }
+  },
+  "312": {
+   "row": 312,
+   "work": "/workspace/three-body-kam/batch_results/work/row312",
+   "source": "batch_results/HHT_row312.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 26
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '216545412.35832912')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   }
+  },
+  "358": {
+   "row": 358,
+   "work": "/workspace/three-body-kam/batch_results/work/row358",
+   "source": "batch_results/HHT_row358.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 23
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '27932025281.808575')",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": null
+   }
+  },
+  "403": {
+   "row": 403,
+   "work": "/workspace/three-body-kam/batch_results/work/row403",
+   "source": "batch_results/HHT_row403.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 17
+   }
+  },
+  "404": {
+   "row": 404,
+   "work": "/workspace/three-body-kam/batch_results/work/row404",
+   "source": "batch_results/HHT_row404.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 20
+   }
+  },
+  "411": {
+   "row": 411,
+   "work": "/workspace/three-body-kam/batch_results/work/row411",
+   "source": "batch_results/HHT_row411.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 20
+   }
+  },
+  "412": {
+   "row": 412,
+   "work": "/workspace/three-body-kam/batch_results/work/row412",
+   "source": "batch_results/HHT_row412.json",
+   "stage4": {
+    "ok": false,
+    "status": "FAIL",
+    "checks_pass": 30,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 20
+   }
+  },
+  "413": {
+   "row": 413,
+   "work": "/workspace/three-body-kam/batch_results/work/row413",
+   "source": "batch_results/HHT_row413.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 20
+   }
+  },
+  "414": {
+   "row": 414,
+   "work": "/workspace/three-body-kam/batch_results/work/row414",
+   "source": "batch_results/HHT_row414.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 21
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '970576111.5757339')",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": null
+   }
   }
  },
  "summary": {
-  "orbits": 52,
+  "orbits": 60,
   "stage1_pass": 3,
-  "stage4_pass": 51,
+  "stage4_pass": 58,
   "both": 3
  },
  "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit.",
