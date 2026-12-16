@@ -163,7 +163,8 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   on `fast_engine` (four single-worker lanes, the tail rows on two workers): **176,321 contour steps in
   3 h 50 min, 767 steps/min, the same per-step cost as batch 11**. 486 and 487 were not started — see
   the last sentence. **642, 643, 444, 590 and 591 close all four stages** (113,319 steps, 2,052
-  crossings, Krawczyk ratios 2.6e-08 … 4.5e-06, chain links ≤ 8.3e-31, all five with positive `det D`:
+  crossings, Krawczyk ratios 2.6e-08 … 4.5e-06, chain links ≤ 8.3e-31; four of the five have positive
+  `det D` and 444 negative:
   [8.5147e9, 8.6039e9] (642), [5.6007e9, 5.6040e9] (643), [−2.967583e11, −2.963881e11] (444),
   [4.4204e7, 4.4673e7] (590), [3.2298e7, 3.3781e7] (591)). Rows 642/643 and 590/591 are scaled copies,
   and 444's partner 443 stops at ④, so batch 12 adds **three new orbits**: 642/643, 590/591 and 444.
