@@ -827,12 +827,202 @@
     "detD_overlap": null,
     "elapsed_ms": 18
    }
+  },
+  "68": {
+   "row": 68,
+   "work": "/workspace/three-body-kam/batch_results/work/row068",
+   "source": "batch_results/HHT_row068.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '750.7257153350718')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 36
+   }
+  },
+  "67": {
+   "row": 67,
+   "work": "/workspace/three-body-kam/batch_results/work/row067",
+   "source": "batch_results/HHT_row067.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '536.4222692296972')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 21
+   }
+  },
+  "126": {
+   "row": 126,
+   "work": "/workspace/three-body-kam/batch_results/work/row126",
+   "source": "batch_results/HHT_row126.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '189202.98290029907')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 21
+   }
+  },
+  "125": {
+   "row": 125,
+   "work": "/workspace/three-body-kam/batch_results/work/row125",
+   "source": "batch_results/HHT_row125.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '4936138.583840995')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 20
+   }
+  },
+  "124": {
+   "row": 124,
+   "work": "/workspace/three-body-kam/batch_results/work/row124",
+   "source": "batch_results/HHT_row124.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '73101945.38005665')",
+    "chain_tolerance": "1e-28",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 18
+   }
+  },
+  "123": {
+   "row": 123,
+   "work": "/workspace/three-body-kam/batch_results/work/row123",
+   "source": "batch_results/HHT_row123.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '152896770.99427596')",
+    "chain_tolerance": "1e-28",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 36
+   }
+  },
+  "200": {
+   "row": 200,
+   "work": "/workspace/three-body-kam/batch_results/work/row200",
+   "source": "batch_results/HHT_row200.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '1702797.784733453')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 20
+   }
+  },
+  "194": {
+   "row": 194,
+   "work": "/workspace/three-body-kam/batch_results/work/row194",
+   "source": "batch_results/HHT_row194.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '105182.8442163788')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 20
+   }
+  },
+  "199": {
+   "row": 199,
+   "work": "/workspace/three-body-kam/batch_results/work/row199",
+   "source": "batch_results/HHT_row199.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '27074116.61877256')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 18
+   }
+  },
+  "193": {
+   "row": 193,
+   "work": "/workspace/three-body-kam/batch_results/work/row193",
+   "source": "batch_results/HHT_row193.json",
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius =', '9333756.542459931')",
+    "chain_tolerance": "1e-27",
+    "box_radius_multiplier": null
+   },
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 51
+   }
   }
  },
  "summary": {
-  "orbits": 42,
+  "orbits": 52,
   "stage1_pass": 3,
-  "stage4_pass": 41,
+  "stage4_pass": 51,
   "both": 3
  },
  "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit.",

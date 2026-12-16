@@ -80,8 +80,8 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   Five new orbit families: 405/406, 350/351 and 401/402 are partner pairs with the same spectrum
   and `T·|E|^{3/2}` equal to 1e-16 (scaled copies), while 352 and 71 reproduce orbits whose partners
   (353 from batch 7, 72 from batch 2) were already certified — so the ten rows add five distinct
-  orbits, and the project now holds four-stage certificates for **42 catalogue rows** (41 batch rows
-  plus row 6).
+  orbits, and at the end of batch 8 the project held four-stage certificates for **42 catalogue
+  rows** (41 batch rows plus row 6).
   **Row 21 (2018 IVc.12.B), the last unmapped 2018 row, did not finish and is not counted.** It was
   planned at 1e-29 from scratch and reached 13,400 steps, but the step collapses to h ≈ 1e-10 at
   t = 1.6402 (3 % of its published period T = 54.86): the state is 3.3e-7 from a complex-time
@@ -91,6 +91,26 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   this one encounter alone would need ~2e4 more steps (extrapolated from the measured h decay). The
   partial plan is kept in the work folder (not in git) and row 21 needs a regularised or adaptive
   chain, not a fixed-step one.
+* **Batch 9 (16 December) — re-ranking the candidates, ten more rows.** The batch started on the
+  rho-ranked list carried over from batch 8 and first ran row 154: it closes ①–③ and fails ④ with
+  `det D` spanning [−4.2219688e13, +4.2219684e13]. The cause is not the jet — 154's median
+  degree-3 relative half-width is 3.8e-10, as good as any certified row — but the second pair of
+  multipliers sitting 1.0e-8 from the parabolic boundary, where the twist divisor (2 − 2cos α₂)
+  vanishes. Rows 155, 335 and 334 behave the same way (s₂ − 2 = −6.0e-10, 3.8e-7, −3.7e-7; all
+  ①–③ PASS, ④ FAIL), and row 153 closes its chain only after a 1e-28 replan — bit-identical to the
+  1e-29 plan, 0 of 11,556 step entries differ — and then refuses the Krawczyk test (defect 3.91e-3;
+  ratios 9.85e+06 at r=1e-35, 9.85e+08 at 1e-37, 9.85e+09 at 1e-34, 9.85e+05 at 1e-33).
+  Six further rows of that list (691, 690, 841, 842, 910, 911) were **not run**: the float screen puts
+  their second pair already hyperbolic (s₂ − 2 = −2.0e-4 … −5.2e-5), so stage 2 cannot close; they are
+  recorded as not judged, not as failures. The remaining time went to the 59-row pool re-ranked by
+  spectrum margin (s₂ − 2 ≥ 1e-3, 2 − |s₁| ≥ 1e-2, order-4 gap ≥ 1e-4, Duet/88 minus), cheapest
+  first, and **all ten rows that ran closed all four stages**: **68, 67, 125, 126, 124, 123, 200, 199,
+  194, 193** — 112,963 contour steps, 2,088 crossings, Krawczyk ratios 1.6e-08 … 4.3e-06, chain links
+  ≤ 5.3e-31, `det D` relative widths 2.7e-5 or tighter. Five new orbit families: 67/68 (the only pair
+  with **positive** `det D`, T·|E|^{3/2} = 221.693526479372), 123/124 (314.064360499524), 125/126
+  (314.065390007599), 193/194 (378.716577087928) and 199/200 (378.731995992494). The project now holds
+  four-stage certificates for **52 catalogue rows** (51 batch rows plus row 6), 49 of them beyond the
+  literature — **29 distinct orbits** after merging the scaled-copy pairs.
 * **`fast_engine/` — the same arithmetic, 1.8–2× faster.** `fast_engine/` is a copy of the delivered
   pipeline with the spatial jet recursion (`fixed`) and the time recursion (`Series`) rewritten
   against the same FLINT 3.6.0 `arb`/`acb` C API that python-flint itself uses, plus a binary local-jet
@@ -103,7 +123,7 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   21,173 steps, 242.6 s) against 0.0199 s/step for the delivered engine on row 1 in `BENCHMARK.md`,
   and 0.09–0.11 s/step per lane for the jet cache with 2 workers.
 * **Independent double check of every certified orbit (15 December):** two verifiers that
-  import no producer code were run over all **42** rows, batches 6, 7 and 8 included
+  import no producer code were run over all **52** rows, batches 6, 7, 8 and 9 included
   (`batch_results/INDEPENDENT_CHECK.json`).
   Stage ④ (the delivered `verify_twist.py`, unmodified) closes **41 of 42** (row 10's `det D`
   interval straddles zero and stays undetermined; re-running the same verifier with its
@@ -122,6 +142,10 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   1e-25 and then refuses Krawczyk by 2.3e+9 (its chain was not retried below 1e-25: those
   attempts were cut by the run budget, so 1e-25 is the narrowest tolerance actually tried,
   not the narrowest that would close). Both are recorded as refusals with that tolerance.
+  **Batch 9: all ten new rows pass ④ (32/32 checks each) and all ten are refused by ①** — the
+  chains close at 1e-27 (123 and 124 at the auto-raised 1e-28) and the Krawczyk test then refuses
+  with enclosure-to-box ratios of 5.36e+02 (67), 7.51e+02 (68), 1.05e+05 (194), 1.89e+05 (126),
+  1.70e+06 (200), 4.94e+06 (125), 9.33e+06 (193), 2.71e+07 (199), 7.31e+07 (124) and 1.53e+08 (123).
   **Batch 8: all ten new rows pass ④ (32/32 checks each) and all ten are refused by ①.** The
   refusals are the batch-7 phenomenon one decade further out: on a 16,500–21,200-step chain this
   verifier's own accumulated rounding exceeds 1e-29, so the chain is retried at the decade above
@@ -151,9 +175,12 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   (`T·|E|^{3/2}` = 443.36804395015747 and 785.0558662573644, equal to 1e−16), 195/196 from
   batch 6, 352/353 from batches 7–8 (508.042353817904), and 405/406 (535.749682477594),
   350/351 (508.042168085507) and 401/402 (535.747105214393) from batch 8, and 71/72 across
-  batches 2 and 8 (221.693822709041) — each pair agrees to 4e−16. The 39 counted rows are
-  therefore **24 distinct orbits** (19 before batch 8 plus the five new families 405/406,
-  350/351, 401/402, 511 and 300; rows 352 and 71 add rows, not orbits).
+  batches 2 and 8 (221.693822709041), 67/68 (221.693526479372), 123/124 (314.064360499524),
+  125/126 (314.065390007599), 193/194 (378.716577087928) and 199/200 (378.731995992494) from
+  batch 9 — each pair agrees to 4e−16. The 49 counted rows are therefore **29 distinct orbits**
+  (19 before batch 8, the five batch-8 families 405/406, 350/351, 401/402, 511 and 300, and the
+  five batch-9 families 67/68, 123/124, 125/126, 193/194, 199/200; rows 352 and 71 add rows, not
+  orbits).
 * **Whole-catalogue float screening:** all 971 rows screened (`batch/screen_all.py`), twist
   indicators for the 389 rows with `ρ = r_min·|E| ≥ 0.01`, 110-row candidate pool. It
   predicts the stage-④ outcome of the nine batch-2 orbits correctly, including the two that
