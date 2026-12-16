@@ -1,9 +1,9 @@
 {
  "author": "Dongkeun Lee",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "stage1_verifier": "batch/independent_batch.py (from astra_delivery/HHT6/independent.py, unmodified arithmetic)",
  "stage4_verifier": "astra_delivery/HHT6/verify_twist.py, run(n, folder)",
- "note": "Independent checks of every CERTIFIED batch orbit (60 orbits: 59 batch rows plus row 6 of the v1.0.0 package). Stage 1 re-proves existence, uniqueness, crossings and the reduced period; stage 4 re-derives the cubic twist from the delivered jet in a real-symplectic formulation. Neither verifier imports producer code. Batch-10 rows: stage 4 passes 7 of 8 (row 412 fails the two containment checks on s and alpha, centres agreeing to 1e-16; its scaled copy 411 passes 32/32), stage 1 records three refusals (312, 358, 414) and leaves five rows not run (403, 404, 411, 412, 413) with their generation checkpoints kept.",
+ "note": "Independent checks of every CERTIFIED batch orbit (72 batch rows plus row 6 of the v1.0.0 package). Stage 1 re-proves existence, uniqueness, crossings and the reduced period; stage 4 re-derives the cubic twist from the delivered jet in a real-symplectic formulation. Neither verifier imports producer code. Batch 11 rows 348/426/510/508/507, left `stage1_unrun` there, were generated in the batch-12 session: all five break the 1e-29 chain at steps 8 415-16 425 with deviations 1.005e-29 to 1.085e-29. Where the ladder was continued the chain closes at 1e-26 (426, 508) or 1e-23 (348) and the Krawczyk enclosure is then 1.8e8-5.4e8 times its box, so they are recorded as refusals, not as passes. Batch-12 keys: see `stage1` and `stage1_unrun` in the rows.",
  "rows": {
   "1": {
    "row": 1,
@@ -412,7 +412,7 @@
   },
   "107": {
    "row": 107,
-   "work": "/workspace/three-body-kam/batch_results/work/row107",
+   "work": "batch_results/work/row107",
    "source": "batch_results/HHT_row107.json",
    "stage1": {
     "ok": false,
@@ -431,7 +431,7 @@
   },
   "191": {
    "row": 191,
-   "work": "/workspace/three-body-kam/batch_results/work/row191",
+   "work": "batch_results/work/row191",
    "source": "batch_results/HHT_row191.json",
    "stage1": {
     "ok": false,
@@ -450,7 +450,7 @@
   },
   "261": {
    "row": 261,
-   "work": "/workspace/three-body-kam/batch_results/work/row261",
+   "work": "batch_results/work/row261",
    "source": "batch_results/HHT_row261.json",
    "stage1": {
     "ok": false,
@@ -469,7 +469,7 @@
   },
   "192": {
    "row": 192,
-   "work": "/workspace/three-body-kam/batch_results/work/row192",
+   "work": "batch_results/work/row192",
    "source": "batch_results/HHT_row192.json",
    "stage1": {
     "ok": false,
@@ -488,7 +488,7 @@
   },
   "195": {
    "row": 195,
-   "work": "/workspace/three-body-kam/batch_results/work/row195",
+   "work": "batch_results/work/row195",
    "source": "batch_results/HHT_row195.json",
    "stage1": {
     "ok": false,
@@ -507,7 +507,7 @@
   },
   "262": {
    "row": 262,
-   "work": "/workspace/three-body-kam/batch_results/work/row262",
+   "work": "batch_results/work/row262",
    "source": "batch_results/HHT_row262.json",
    "stage1": {
     "ok": false,
@@ -526,7 +526,7 @@
   },
   "927": {
    "row": 927,
-   "work": "/workspace/three-body-kam/batch_results/work/row927",
+   "work": "batch_results/work/row927",
    "source": "batch_results/HHT_row927.json",
    "stage1": {
     "ok": false,
@@ -545,7 +545,7 @@
   },
   "926": {
    "row": 926,
-   "work": "/workspace/three-body-kam/batch_results/work/row926",
+   "work": "batch_results/work/row926",
    "source": "batch_results/HHT_row926.json",
    "stage1": {
     "ok": false,
@@ -564,7 +564,7 @@
   },
   "4": {
    "row": 4,
-   "work": "/workspace/three-body-kam/batch_results/work/row004",
+   "work": "batch_results/work/row004",
    "source": "batch_results/HHT_row004.json",
    "stage1": {
     "ok": false,
@@ -583,7 +583,7 @@
   },
   "196": {
    "row": 196,
-   "work": "/workspace/three-body-kam/batch_results/work/row196",
+   "work": "batch_results/work/row196",
    "source": "batch_results/HHT_row196.json",
    "stage1": {
     "ok": false,
@@ -602,7 +602,7 @@
   },
   "313": {
    "row": 313,
-   "work": "/workspace/three-body-kam/batch_results/work/row313",
+   "work": "batch_results/work/row313",
    "source": "batch_results/HHT_row313.json",
    "stage1": {
     "ok": false,
@@ -621,7 +621,7 @@
   },
   "353": {
    "row": 353,
-   "work": "/workspace/three-body-kam/batch_results/work/row353",
+   "work": "batch_results/work/row353",
    "source": "batch_results/HHT_row353.json",
    "stage1": {
     "ok": false,
@@ -640,7 +640,7 @@
   },
   "71": {
    "row": 71,
-   "work": "/workspace/three-body-kam/batch_results/work/row071",
+   "work": "batch_results/work/row071",
    "source": "batch_results/HHT_row071.json",
    "stage1": {
     "ok": false,
@@ -659,7 +659,7 @@
   },
   "300": {
    "row": 300,
-   "work": "/workspace/three-body-kam/batch_results/work/row300",
+   "work": "batch_results/work/row300",
    "source": "batch_results/HHT_row300.json",
    "stage1": {
     "ok": false,
@@ -678,7 +678,7 @@
   },
   "351": {
    "row": 351,
-   "work": "/workspace/three-body-kam/batch_results/work/row351",
+   "work": "batch_results/work/row351",
    "source": "batch_results/HHT_row351.json",
    "stage1": {
     "ok": false,
@@ -716,7 +716,7 @@
   },
   "350": {
    "row": 350,
-   "work": "/workspace/three-body-kam/batch_results/work/row350",
+   "work": "batch_results/work/row350",
    "source": "batch_results/HHT_row350.json",
    "stage1": {
     "ok": false,
@@ -735,7 +735,7 @@
   },
   "406": {
    "row": 406,
-   "work": "/workspace/three-body-kam/batch_results/work/row406",
+   "work": "batch_results/work/row406",
    "source": "batch_results/HHT_row406.json",
    "stage1": {
     "ok": false,
@@ -830,7 +830,7 @@
   },
   "68": {
    "row": 68,
-   "work": "/workspace/three-body-kam/batch_results/work/row068",
+   "work": "batch_results/work/row068",
    "source": "batch_results/HHT_row068.json",
    "stage1": {
     "ok": false,
@@ -849,7 +849,7 @@
   },
   "67": {
    "row": 67,
-   "work": "/workspace/three-body-kam/batch_results/work/row067",
+   "work": "batch_results/work/row067",
    "source": "batch_results/HHT_row067.json",
    "stage1": {
     "ok": false,
@@ -868,7 +868,7 @@
   },
   "126": {
    "row": 126,
-   "work": "/workspace/three-body-kam/batch_results/work/row126",
+   "work": "batch_results/work/row126",
    "source": "batch_results/HHT_row126.json",
    "stage1": {
     "ok": false,
@@ -887,7 +887,7 @@
   },
   "125": {
    "row": 125,
-   "work": "/workspace/three-body-kam/batch_results/work/row125",
+   "work": "batch_results/work/row125",
    "source": "batch_results/HHT_row125.json",
    "stage1": {
     "ok": false,
@@ -906,7 +906,7 @@
   },
   "124": {
    "row": 124,
-   "work": "/workspace/three-body-kam/batch_results/work/row124",
+   "work": "batch_results/work/row124",
    "source": "batch_results/HHT_row124.json",
    "stage1": {
     "ok": false,
@@ -925,7 +925,7 @@
   },
   "123": {
    "row": 123,
-   "work": "/workspace/three-body-kam/batch_results/work/row123",
+   "work": "batch_results/work/row123",
    "source": "batch_results/HHT_row123.json",
    "stage1": {
     "ok": false,
@@ -944,7 +944,7 @@
   },
   "200": {
    "row": 200,
-   "work": "/workspace/three-body-kam/batch_results/work/row200",
+   "work": "batch_results/work/row200",
    "source": "batch_results/HHT_row200.json",
    "stage1": {
     "ok": false,
@@ -963,7 +963,7 @@
   },
   "194": {
    "row": 194,
-   "work": "/workspace/three-body-kam/batch_results/work/row194",
+   "work": "batch_results/work/row194",
    "source": "batch_results/HHT_row194.json",
    "stage1": {
     "ok": false,
@@ -982,7 +982,7 @@
   },
   "199": {
    "row": 199,
-   "work": "/workspace/three-body-kam/batch_results/work/row199",
+   "work": "batch_results/work/row199",
    "source": "batch_results/HHT_row199.json",
    "stage1": {
     "ok": false,
@@ -1001,7 +1001,7 @@
   },
   "193": {
    "row": 193,
-   "work": "/workspace/three-body-kam/batch_results/work/row193",
+   "work": "batch_results/work/row193",
    "source": "batch_results/HHT_row193.json",
    "stage1": {
     "ok": false,
@@ -1020,7 +1020,7 @@
   },
   "312": {
    "row": 312,
-   "work": "/workspace/three-body-kam/batch_results/work/row312",
+   "work": "batch_results/work/row312",
    "source": "batch_results/HHT_row312.json",
    "stage4": {
     "ok": true,
@@ -1039,7 +1039,7 @@
   },
   "358": {
    "row": 358,
-   "work": "/workspace/three-body-kam/batch_results/work/row358",
+   "work": "batch_results/work/row358",
    "source": "batch_results/HHT_row358.json",
    "stage4": {
     "ok": true,
@@ -1058,7 +1058,7 @@
   },
   "403": {
    "row": 403,
-   "work": "/workspace/three-body-kam/batch_results/work/row403",
+   "work": "batch_results/work/row403",
    "source": "batch_results/HHT_row403.json",
    "stage4": {
     "ok": true,
@@ -1072,7 +1072,7 @@
   },
   "404": {
    "row": 404,
-   "work": "/workspace/three-body-kam/batch_results/work/row404",
+   "work": "batch_results/work/row404",
    "source": "batch_results/HHT_row404.json",
    "stage4": {
     "ok": true,
@@ -1086,7 +1086,7 @@
   },
   "411": {
    "row": 411,
-   "work": "/workspace/three-body-kam/batch_results/work/row411",
+   "work": "batch_results/work/row411",
    "source": "batch_results/HHT_row411.json",
    "stage4": {
     "ok": true,
@@ -1100,7 +1100,7 @@
   },
   "412": {
    "row": 412,
-   "work": "/workspace/three-body-kam/batch_results/work/row412",
+   "work": "batch_results/work/row412",
    "source": "batch_results/HHT_row412.json",
    "stage4": {
     "ok": false,
@@ -1114,7 +1114,7 @@
   },
   "413": {
    "row": 413,
-   "work": "/workspace/three-body-kam/batch_results/work/row413",
+   "work": "batch_results/work/row413",
    "source": "batch_results/HHT_row413.json",
    "stage4": {
     "ok": true,
@@ -1128,7 +1128,7 @@
   },
   "414": {
    "row": 414,
-   "work": "/workspace/three-body-kam/batch_results/work/row414",
+   "work": "batch_results/work/row414",
    "source": "batch_results/HHT_row414.json",
    "stage4": {
     "ok": true,
@@ -1207,7 +1207,20 @@
     "detD_overlap": null,
     "elapsed_ms": 17
    },
-   "stage1_unrun": "generation of the 18 000-21 900-step chain exceeded the batch-11 session budget; not counted as a refusal and not as a pass"
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius = 5.386e+08')",
+    "chain_tolerance": "1e-23",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 8415, deviation 1.0667e-29",
+     "chain 1e-29: step 8415, deviation 1.0667e-29",
+     "chain 1e-29: step 8415, deviation 1.0667e-29",
+     "chain 1e-26: step 16824, deviation 1.0335e-26",
+     "Krawczyk at 1e-23: K radius / box radius = 5.386e+08"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
   },
   "324": {
    "row": 324,
@@ -1247,7 +1260,18 @@
     "detD_overlap": null,
     "elapsed_ms": 21
    },
-   "stage1_unrun": "generation of the 18 000-21 900-step chain exceeded the batch-11 session budget; not counted as a refusal and not as a pass"
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius = 1.808e+08')",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 16425, deviation 1.0850e-29",
+     "chain 1e-29: step 16425, deviation 1.0850e-29",
+     "Krawczyk at 1e-26: K radius / box radius = 1.808e+08"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
   },
   "510": {
    "row": 510,
@@ -1261,7 +1285,18 @@
     "detD_overlap": null,
     "elapsed_ms": 26
    },
-   "stage1_unrun": "generation of the 18 000-21 900-step chain exceeded the batch-11 session budget; not counted as a refusal and not as a pass"
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius = 2.503e+08')",
+    "chain_tolerance": "1e-23",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 14756, deviation 1.0054e-29",
+     "chain 1e-26: step 18841, deviation 1.0047e-26",
+     "Krawczyk at 1e-23: K radius / box radius = 2.503e+08"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
   },
   "508": {
    "row": 508,
@@ -1275,7 +1310,17 @@
     "detD_overlap": null,
     "elapsed_ms": 17
    },
-   "stage1_unrun": "generation of the 18 000-21 900-step chain exceeded the batch-11 session budget; not counted as a refusal and not as a pass"
+   "stage1": {
+    "ok": false,
+    "error": "('Krawczyk', 'K radius / box radius = 6.911e+07')",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 12998, deviation 1.0242e-29",
+     "Krawczyk at 1e-26: K radius / box radius = 6.911e+07"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
   },
   "507": {
    "row": 507,
@@ -1289,16 +1334,144 @@
     "detD_overlap": null,
     "elapsed_ms": 17
    },
-   "stage1_unrun": "generation of the 18 000-21 900-step chain exceeded the batch-11 session budget; not counted as a refusal and not as a pass"
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 16527, deviation 1.0315e-26')",
+    "chain_tolerance": "1e-26",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 8442, deviation 1.0567e-29",
+     "chain 1e-26: step 16527, deviation 1.0315e-26",
+     "chain 1e-26: step 16527, deviation 1.0315e-26"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "642": {
+   "row": 642,
+   "work": "batch_results/work/row642",
+   "source": "batch_results/HHT_row642.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 37
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 8643, deviation 1.0318e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 8643, deviation 1.0318e-29",
+     "chain 1e-29: step 8643, deviation 1.0318e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "643": {
+   "row": 643,
+   "work": "batch_results/work/row643",
+   "source": "batch_results/HHT_row643.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 17
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 12535, deviation 1.0402e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 12535, deviation 1.0402e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "444": {
+   "row": 444,
+   "work": "batch_results/work/row444",
+   "source": "batch_results/HHT_row444.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 15
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 8822, deviation 1.0630e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 8822, deviation 1.0630e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "590": {
+   "row": 590,
+   "work": "batch_results/work/row590",
+   "source": "batch_results/HHT_row590.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 19
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 16519, deviation 1.0438e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 16519, deviation 1.0438e-29",
+     "chain 1e-29: step 16519, deviation 1.0438e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "591": {
+   "row": 591,
+   "work": "batch_results/work/row591",
+   "source": "batch_results/HHT_row591.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 13
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 10143, deviation 1.0290e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 10143, deviation 1.0290e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
   }
  },
  "summary": {
-  "orbits": 68,
+  "orbits": 73,
   "stage1_pass": 4,
-  "stage4_pass": 66,
+  "stage4_pass": 71,
   "both": 4,
-  "stage1_refused": 54,
-  "stage1_unrun": 10
+  "stage1_refused": 64,
+  "stage1_unrun": 5
  },
  "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit.",
  "stage4_higher_precision": {
