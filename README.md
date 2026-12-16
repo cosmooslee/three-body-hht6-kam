@@ -209,8 +209,8 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   project.** The delivered `verify_twist.py` (unmodified) accepts 7, 349, 348, 324, 426, 510, 508 and
   507 in 17–21 ms each, so stage ④ stands at **66 of 68 orbits** with rows 10 and 412 still
   undetermined. Stage ① (the separate 235-bit verifier) now closes **4 of 68**: row 7 passes at the
-  default chain tolerance (2,247 steps, crossings 42, 157 s) — the first passing row longer than
-  2,000 steps. Rows 324 and 349 were driven to a recorded refusal: their chains close only at a
+  default chain tolerance (2,247 steps, crossings 42, 157 s) — the fourth of the 68 orbits it has
+  been asked about, after rows 1, 6 and 11 (311–2,737 steps). Rows 324 and 349 were driven to a recorded refusal: their chains close only at a
   tolerance of 1e-23 (accumulated deviations 1.0e-26 at step 16,448 and 1.0e-24 at 16,889), and at
   that width the verifier's own Krawczyk enclosure is 2.7e+10 and 6.7e+8 times the fixed 1e-35 box,
   while the producer certificates close the same orbits at ratios of 1.15e-6 and 3.16e-07. Rows 348,
