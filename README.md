@@ -179,8 +179,9 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   two calculations disagree at stage ④, here because the enclosures are ±3.78e22 against
   [−2.97e11, −2.96e11]. The project now holds four-stage certificates for **73 catalogue rows**
   (72 batch rows plus row 6), **70 of them beyond the literature — 41 distinct orbits**. 486 and 487
-  (21,156 and 21,109 steps, margin 0.020) were left to batch 13: with stage ① (ten rows, one hour)
-  and the documentation, a ten-row batch no longer fits the six-hour session envelope.
+  (21,156 and 21,109 steps, margin 0.020) were left to batch 13: eight rows took 3 h 50 min
+  (767 steps/min, the same per-step cost as batch 11), so a ten-row batch is about 4 h 45 min, and
+  stage ① (ten rows, one hour) plus the documentation pushes it past the six-hour session envelope.
 * **`fast_engine/` — the same arithmetic, 1.8–2× faster.** `fast_engine/` is a copy of the delivered
   pipeline with the spatial jet recursion (`fixed`) and the time recursion (`Series`) rewritten
   against the same FLINT 3.6.0 `arb`/`acb` C API that python-flint itself uses, plus a binary local-jet
