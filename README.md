@@ -415,8 +415,8 @@ Certified orbits (batches 1–12, 14–17 December 2026):
 | 590 | Figure8 (591's partner) | 12 | 1.7517122357 | 1.9781519444 | [+4.420403e7, +4.467306e7] | 414 | 22756 |
 | 591 | Figure8 (590's partner) | 12 | 1.7517122357 | 1.9781519444 | [+3.229769e7, +3.378069e7] | 414 | 22076 |
 
-(Table lists the 71 certified orbits plus row 1; row 1 is the published Figure-8 value used
-as a regression, row 4 the reproduction of Nguyen's published Moth II proof, row 2 the
+(Table lists all 72 certified batch orbits — row 1 included — plus row 6; row 1 is the published
+Figure-8 value used as a regression, row 4 the reproduction of Nguyen's published Moth II proof, row 2 the
 cross-check against a public conditional twist value `−1230.0886 ± 2.6×10⁻⁴`, which our
 interval contains. Row 6 comes from the v1.0.0 package and is not repeated in `batch_results/`.)
 
