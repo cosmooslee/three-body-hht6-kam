@@ -1,9 +1,9 @@
 {
  "author": "Dongkeun Lee",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "stage1_verifier": "batch/independent_batch.py (from astra_delivery/HHT6/independent.py, unmodified arithmetic)",
  "stage4_verifier": "astra_delivery/HHT6/verify_twist.py, run(n, folder)",
- "note": "Independent checks of every CERTIFIED batch orbit (77 batch rows plus row 6 of the v1.0.0 package). Stage 1 re-proves existence, uniqueness, crossings and the reduced period; stage 4 re-derives the cubic twist from the delivered jet in a real-symplectic formulation. Neither verifier imports producer code. Batch 13 closed the last gap: rows 403/404/411/412/413, left `stage1_unrun` by batch 10, were generated here and all five break the 1e-29 chain at steps 8 424-16 416 with deviations 1.0059e-29 to 1.0668e-29, so `stage1_unrun` is now 0. The five batch-13 certified rows (545, 688, 689, 728, 729) were generated the same way and break at steps 9 003-14 898 with deviations 1.0130e-29 to 1.0512e-29. All ten are recorded as refusals of the 235-bit chain, not as passes: the same orbits close with Krawczyk ratios 1e-7 to 1e-4 at the 1e-35 box in the producer certificate. Batch-13 keys: see `stage1` and `stage4` in the rows.",
+ "note": "Independent checks of every CERTIFIED batch orbit (96 batch rows plus row 6 of the v1.0.0 package). Stage 1 re-proves existence, uniqueness, crossings and the reduced period; stage 4 re-derives the cubic twist from the delivered jet in a real-symplectic formulation. Neither verifier imports producer code. Batch 16 generated stage 1 for its seven certified rows and every one refuses the 1e-29 chain: 723 at step 13 146 (1.0200e-29), 724 at 14 751 (1.0466e-29), 955 at 9 652 (1.0076e-29), and 862/863/908/909 at the steps recorded in their `stage1.measured` entries; the same orbits close with Krawczyk ratios 3.2e-8 to 1.1e-6 at the 1e-35 box in the producer certificate. A stage-1 refusal is a recorded refusal of the 235-bit fixed-point chain, not a pass, and not evidence against the orbit. Stage 4 passes every batch-16 certified row 32/32. The three undetermined stage-4 rows (10, 412, 685) are unchanged.",
  "rows": {
   "1": {
    "row": 1,
@@ -1925,14 +1925,177 @@
     ],
     "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
    }
+  },
+  "723": {
+   "row": 723,
+   "work": "/workspace/three-body-kam/batch_results/work/row723",
+   "source": "batch_results/HHT_row723.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 30
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 13146, deviation 1.0200e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 13146, deviation 1.0200e-29",
+     "chain 1e-29: step 13146, deviation 1.0200e-29",
+     "chain 1e-29: step 13146, deviation 1.0200e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "724": {
+   "row": 724,
+   "work": "/workspace/three-body-kam/batch_results/work/row724",
+   "source": "batch_results/HHT_row724.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 23
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 14751, deviation 1.0466e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 14751, deviation 1.0466e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "955": {
+   "row": 955,
+   "work": "/workspace/three-body-kam/batch_results/work/row955",
+   "source": "batch_results/HHT_row955.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 23
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 9652, deviation 1.0076e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 9652, deviation 1.0076e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "862": {
+   "row": 862,
+   "work": "/workspace/three-body-kam/batch_results/work/row862",
+   "source": "batch_results/HHT_row862.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 22
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 8349, deviation 1.0774e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 8349, deviation 1.0774e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "863": {
+   "row": 863,
+   "work": "/workspace/three-body-kam/batch_results/work/row863",
+   "source": "batch_results/HHT_row863.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 132
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 8347, deviation 1.0010e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 8347, deviation 1.0010e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "908": {
+   "row": 908,
+   "work": "/workspace/three-body-kam/batch_results/work/row908",
+   "source": "batch_results/HHT_row908.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 23
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 12718, deviation 1.0228e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 12718, deviation 1.0228e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
+  },
+  "909": {
+   "row": 909,
+   "work": "/workspace/three-body-kam/batch_results/work/row909",
+   "source": "batch_results/HHT_row909.json",
+   "stage4": {
+    "ok": true,
+    "status": "PASS",
+    "checks_pass": 32,
+    "checks": 32,
+    "detD_overlap": null,
+    "elapsed_ms": 22
+   },
+   "stage1": {
+    "ok": false,
+    "error": "('chain', 'step 10488, deviation 1.0214e-29')",
+    "chain_tolerance": "1e-29",
+    "box_radius_multiplier": null,
+    "measured": [
+     "chain 1e-29: step 10488, deviation 1.0214e-29"
+    ],
+    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+   }
   }
  },
  "summary": {
-  "orbits": 91,
+  "orbits": 98,
   "stage1_pass": 4,
-  "stage4_pass": 88,
+  "stage4_pass": 95,
   "both": 4,
-  "stage1_refused": 87,
+  "stage1_refused": 94,
   "stage1_unrun": 0
  },
  "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit.",
