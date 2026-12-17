@@ -1,7 +1,7 @@
 {
  "author": "Dongkeun Lee",
  "updated": "2026-12-17",
- "note": "Stage-4 index: the two empirically sufficient conditions for the twist stage, measured on every batch certificate through batch 11 (90 certificates) plus the v1.0.0 release row 6. (a) spectrum margin 2 - max|s_i| from stage 2; (b) relative half-width of the enclosed degree-3 return jet, median of (radius / |midpoint|). Condition (b) is measured on the 80 third-order coefficients in batches 1-6 and on the 34 enclosed entries of `jet{n}.json` (degrees 1-3) in batches 7-9, so its numbers are not comparable across those two groups; (a) is one number for all rows. What the rows through batch 9 show: every row that passes stage 4 has margin (a) >= 1.2e-3 (batch 9: rows 125/126 at 1.17e-3); every row whose (b) is large fails stage 4 (8, 13, 16, 17, 32 at 1e-4-1e+8, 160 at 1.5e-4 in the batch-1-6 column); and, new in batch 9, four rows whose jet is as good as any (1.4e-10-1.3e-6) still fail stage 4 because the second pair sits 2e-10-4e-10 from the parabolic boundary (154, 155, 335, 334). Row 33 fails at margin 1.6e-4 and rows 40/41 pass at 2.7e-4, so the useful cut in (a) lies between 2.7e-4 and 1.2e-3. This is an observation on 67 rows, not a theorem, and (b) is only measurable after stage 1. | Batch 8 (16 December): rows 511, 71, 300, 405, 406, 352, 350, 351, 402 and 401 were added (all ten CERTIFIED, all ④ PASS; jet column read the batch-7 way). | Batch 9 (16 December): the rows listed in `NEW` were added; twelve of them are the margin-ranked pool that replaced the rho-ranked 9th-batch list, four are the rho-ranked rows that were run anyway (all four stop at stage 4, their jet columns record why). | Batch 9 (16 December): the rows listed in `NEW` were added; twelve of them are the margin-ranked pool that replaced the rho-ranked 9th-batch list, four are the rho-ranked rows that were run anyway (all four stop at stage 4, their jet columns record why). | Batch 11 (16 December): rows 7, 54, 91, 321, 323, 324, 348, 349, 426, 507, 508 and 510 were added at chain width 1e-29. The columns show why the margin-ranked queue split: the eight certified rows have detD_relative_width 4.4e-9 to 0.102, the four that stop at stage 4 have 0.90 to 2.00 (their interval straddles zero), and spectrum_margin does not separate the two groups (426 passes with the smallest margin, 0.025). | Batch 12 (16-17 December): rows 441, 442, 443, 444, 590, 591, 642 and 643 were added at chain width 1e-29. The det D enclosure, not the spectrum margin, decides stage 4 again: 642 (relative width 1.04e-2) and 643 (5.97e-4) pass, while 441 and 443 have zero-centred det D intervals (-3.69e26..3.69e26 and -3.78e22..3.78e22) and stop there although their spectrum margins are the largest in the batch (0.221 and 0.031). | Batch 13 (17 December): rows 486, 487, 544, 545, 688, 689, 728 and 729 were added at chain width 1e-29. The 1e-1 threshold on the det D relative width called seven of the eight outcomes and missed two: 728 (0.271) and 729 (0.311) were tagged 'FAIL expected' and both passed 32/32, so the certified range now reaches 0.311 while every stop is either zero-centred (486, 487, 544) or above 18.8 (batch 11's 323). A zero-centred enclosure stays the only sharp pre-recorded stop signal. | Batch 7 (15 December): rows 313, 353, 32 and 17 were added. For those four the jet column is read directly from the delivered `jet{n}.json` third-order table (34 enclosed entries), reported as `deg3_median_rel_halfwidth` / `deg3_worst_rel_halfwidth`; it is the same quantity in spirit as the 80-coefficient column of batches 1-6 but is not numerically comparable to it, so it is not used for the empirical condition (b) on those rows. | Batch 10 (16 December): rows 151, 312, 358, 359, 403, 404, 411, 412, 413 and 414 were added. | Batch 11 (16 December): rows 7, 54, 91, 321, 323, 324, 348, 349, 426, 507, 508 and 510 were added at chain width 1e-29. The columns show why the margin-ranked queue split: the eight certified rows have detD_relative_width 4.4e-9 to 0.103; the four that stop at stage 4 have 18.8 (323), 2.5e7 (321) and a zero-centred interval with no ratio at all (54, 91). spectrum_margin does not separate the two groups (426 passes with the smallest margin, 0.025; 323 and its scaled copy 324 share 0.563 and split), and neither does the deg-3 jet column alone (323 sits at 1.57e-6, between certified 508 at 1.01e-6 and 349 at 9.3e-7). The measurable quantity that does separate them is the relative width of the det D enclosure, which is only available after `finish`. | Batch 14 (17 December): rows 624, 684, 685, 687, 803, 804, 808 and 811 were added at chain width 1e-29. Seven are certified with det D relative widths 3.5e-4 to 0.188, and 624 is the only zero-centred enclosure (+-3.81e8) and the only stop. The pre-record now carries no threshold (a zero-straddling interval is the only stop signal) and matched 8 of 8 outcomes: 804 at 0.188 and 811 at 0.0234 pass like batch 13's 728/729 at 0.271/0.311.",
+ "note": "Stage-4 index: the two empirically sufficient conditions for the twist stage, measured on every batch certificate through batch 11 (90 certificates) plus the v1.0.0 release row 6. (a) spectrum margin 2 - max|s_i| from stage 2; (b) relative half-width of the enclosed degree-3 return jet, median of (radius / |midpoint|). Condition (b) is measured on the 80 third-order coefficients in batches 1-6 and on the 34 enclosed entries of `jet{n}.json` (degrees 1-3) in batches 7-9, so its numbers are not comparable across those two groups; (a) is one number for all rows. What the rows through batch 9 show: every row that passes stage 4 has margin (a) >= 1.2e-3 (batch 9: rows 125/126 at 1.17e-3); every row whose (b) is large fails stage 4 (8, 13, 16, 17, 32 at 1e-4-1e+8, 160 at 1.5e-4 in the batch-1-6 column); and, new in batch 9, four rows whose jet is as good as any (1.4e-10-1.3e-6) still fail stage 4 because the second pair sits 2e-10-4e-10 from the parabolic boundary (154, 155, 335, 334). Row 33 fails at margin 1.6e-4 and rows 40/41 pass at 2.7e-4, so the useful cut in (a) lies between 2.7e-4 and 1.2e-3. This is an observation on 67 rows, not a theorem, and (b) is only measurable after stage 1. | Batch 8 (16 December): rows 511, 71, 300, 405, 406, 352, 350, 351, 402 and 401 were added (all ten CERTIFIED, all ④ PASS; jet column read the batch-7 way). | Batch 9 (16 December): the rows listed in `NEW` were added; twelve of them are the margin-ranked pool that replaced the rho-ranked 9th-batch list, four are the rho-ranked rows that were run anyway (all four stop at stage 4, their jet columns record why). | Batch 9 (16 December): the rows listed in `NEW` were added; twelve of them are the margin-ranked pool that replaced the rho-ranked 9th-batch list, four are the rho-ranked rows that were run anyway (all four stop at stage 4, their jet columns record why). | Batch 11 (16 December): rows 7, 54, 91, 321, 323, 324, 348, 349, 426, 507, 508 and 510 were added at chain width 1e-29. The columns show why the margin-ranked queue split: the eight certified rows have detD_relative_width 4.4e-9 to 0.102, the four that stop at stage 4 have 0.90 to 2.00 (their interval straddles zero), and spectrum_margin does not separate the two groups (426 passes with the smallest margin, 0.025). | Batch 12 (16-17 December): rows 441, 442, 443, 444, 590, 591, 642 and 643 were added at chain width 1e-29. The det D enclosure, not the spectrum margin, decides stage 4 again: 642 (relative width 1.04e-2) and 643 (5.97e-4) pass, while 441 and 443 have zero-centred det D intervals (-3.69e26..3.69e26 and -3.78e22..3.78e22) and stop there although their spectrum margins are the largest in the batch (0.221 and 0.031). | Batch 13 (17 December): rows 486, 487, 544, 545, 688, 689, 728 and 729 were added at chain width 1e-29. The 1e-1 threshold on the det D relative width called seven of the eight outcomes and missed two: 728 (0.271) and 729 (0.311) were tagged 'FAIL expected' and both passed 32/32, so the certified range now reaches 0.311 while every stop is either zero-centred (486, 487, 544) or above 18.8 (batch 11's 323). A zero-centred enclosure stays the only sharp pre-recorded stop signal. | Batch 7 (15 December): rows 313, 353, 32 and 17 were added. For those four the jet column is read directly from the delivered `jet{n}.json` third-order table (34 enclosed entries), reported as `deg3_median_rel_halfwidth` / `deg3_worst_rel_halfwidth`; it is the same quantity in spirit as the 80-coefficient column of batches 1-6 but is not numerically comparable to it, so it is not used for the empirical condition (b) on those rows. | Batch 10 (16 December): rows 151, 312, 358, 359, 403, 404, 411, 412, 413 and 414 were added. | Batch 11 (16 December): rows 7, 54, 91, 321, 323, 324, 348, 349, 426, 507, 508 and 510 were added at chain width 1e-29. The columns show why the margin-ranked queue split: the eight certified rows have detD_relative_width 4.4e-9 to 0.103; the four that stop at stage 4 have 18.8 (323), 2.5e7 (321) and a zero-centred interval with no ratio at all (54, 91). spectrum_margin does not separate the two groups (426 passes with the smallest margin, 0.025; 323 and its scaled copy 324 share 0.563 and split), and neither does the deg-3 jet column alone (323 sits at 1.57e-6, between certified 508 at 1.01e-6 and 349 at 9.3e-7). The measurable quantity that does separate them is the relative width of the det D enclosure, which is only available after `finish`. | Batch 14 (17 December): rows 624, 684, 685, 687, 803, 804, 808 and 811 were added at chain width 1e-29. Seven are certified with det D relative widths 3.5e-4 to 0.188, and 624 is the only zero-centred enclosure (+-3.81e8) and the only stop. The pre-record now carries no threshold (a zero-straddling interval is the only stop signal) and matched 8 of 8 outcomes: 804 at 0.188 and 811 at 0.0234 pass like batch 13's 728/729 at 0.271/0.311. | Batch 15 (17 December, partial): rows 802, 864, 865, 958 and 959 were run at chain width 1e-29; four are certified with det D relative widths 1.39e-3 (864), 2.08e-4 (865), 2.09e-2 (802) and 1.31e-2 (958), and 959 is the only stop because its interval straddles zero (-2.83e8 .. 9.84e7). The threshold-free pre-record matched 4 of 4: the three rows it tagged for passing passed, and the zero-straddling 959 stopped. 864/865 are a scaled-copy pair and both certify; 958's copy 959 stops.",
  "rows": {
   "1": {
    "verdict": "CERTIFIED",
@@ -1432,6 +1432,71 @@
    "detD_width": 359151.49755859375,
    "detD_relative_width": 0.023398854532326645,
    "steps": 25534
+  },
+  "802": {
+   "verdict": "CERTIFIED",
+   "stage4": "PASS",
+   "spectrum_margin": 0.04325590913383381,
+   "deg3_entries": 34,
+   "deg3_median_rel_halfwidth": 1.5134252296160027e-06,
+   "deg3_worst_rel_halfwidth": 9.501953486420507e-05,
+   "uniform_cubic_radius": 0.5521185568050299,
+   "detD_mid": 6400702.250287378,
+   "detD_width": 133593.9287109375,
+   "detD_relative_width": 0.02087176117353989,
+   "steps": 26842
+  },
+  "864": {
+   "verdict": "CERTIFIED",
+   "stage4": "PASS",
+   "spectrum_margin": 0.06026701796349965,
+   "deg3_entries": 34,
+   "deg3_median_rel_halfwidth": 2.1873718381700715e-07,
+   "deg3_worst_rel_halfwidth": 3.252854618343699e-05,
+   "uniform_cubic_radius": 9.047888137841213,
+   "detD_mid": -1700208676.83657,
+   "detD_width": 2361055.203125,
+   "detD_relative_width": 0.001388685539188054,
+   "steps": 26493
+  },
+  "865": {
+   "verdict": "CERTIFIED",
+   "stage4": "PASS",
+   "spectrum_margin": 0.06026701796349965,
+   "deg3_entries": 34,
+   "deg3_median_rel_halfwidth": 3.6484919065229924e-07,
+   "deg3_worst_rel_halfwidth": 0.0009344215553860075,
+   "uniform_cubic_radius": 50.10294370454749,
+   "detD_mid": -1697234439.1203403,
+   "detD_width": 353782.68359375,
+   "detD_relative_width": 0.0002084465619122789,
+   "steps": 26491
+  },
+  "958": {
+   "verdict": "CERTIFIED",
+   "stage4": "PASS",
+   "spectrum_margin": 0.06501469697815909,
+   "deg3_entries": 34,
+   "deg3_median_rel_halfwidth": 4.41244165805818e-08,
+   "deg3_worst_rel_halfwidth": 0.0002032563426697792,
+   "uniform_cubic_radius": 0.051558205404106716,
+   "detD_mid": -113933787.80744274,
+   "detD_width": 1474551.287109375,
+   "detD_relative_width": 0.012942177342523582,
+   "steps": 27897
+  },
+  "959": {
+   "verdict": "FAILED",
+   "stage4": "FAIL",
+   "spectrum_margin": 0.06501469697815909,
+   "deg3_entries": 34,
+   "deg3_median_rel_halfwidth": 2.1208909108973778e-06,
+   "deg3_worst_rel_halfwidth": 0.000457562160963675,
+   "uniform_cubic_radius": 0.2613377954370952,
+   "detD_mid": -92066985.14976525,
+   "detD_width": 380933262.0,
+   "detD_relative_width": 4.137566374964232,
+   "steps": 27323
   }
  }
 }
