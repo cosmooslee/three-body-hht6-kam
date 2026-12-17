@@ -1,6 +1,6 @@
 {
  "author": "Dongkeun Lee",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "batches": [
   1,
   2,
@@ -16,26 +16,27 @@
   12,
   13,
   14,
-  15
+  15,
+  16
  ],
  "summary": {
-  "total": 121,
-  "certified": 90,
-  "failed": 31,
-  "distinct_catalogue_orbits_certified": 54,
+  "total": 129,
+  "certified": 97,
+  "failed": 32,
+  "distinct_catalogue_orbits_certified": 58,
   "earlier_release": [
    6
   ],
-  "distinct_catalogue_orbits_certified_total": 55
+  "distinct_catalogue_orbits_certified_total": 59
  },
- "note": "Rows 1 and 4 are the literature controls and are not counted as new results. Batch 15 (2026-12-17) ran seven of its eight scheduled rows at chain width 1e-29 with the unchanged batch/ drivers on fast_engine (186,731 steps): 802, 864, 865, 958, 686 and 698 are certified (159,408 steps, 2,868 crossings), while 959 closes stages 1-3 and stops at stage 4 with a det D enclosure that straddles zero ([-2.825e8, +9.840e7], relative width 4.14). Row 723 was planned but not built: the session ran out of its budget with the machine at roughly 1,300-1,500 steps/min against batch 14's 750, so it is carried to batch 16 and is not judged. Batch 15 recorded the det D relative width right after finish without a threshold and called 7 of 7 outcomes: the certified rows span 2.1e-4 to 4.3e-2. 864/865 and 959/958 are scaled-copy pairs: 864/865 are both certified, while 958 is certified and its copy 959 stops at the twist - the fourth copy pair whose two rows split at stage 4. 686 is the scaled copy of batch-14's 687 and closes all four stages like 687, its det D midpoint differing by a factor 1.6. Chain widths: 1e-29 for every batch 8-15 row, 1e-30 for the earlier rows. No priority claim.",
+ "note": "Rows 1 and 4 are the literature controls and are not counted as new results. Batch 16 (2026-12-17 22:11 to 2026-12-18) ran all eight of its scheduled rows at chain width 1e-29 with the unchanged batch/ drivers on fast_engine, one row at a time with four workers (213,485 steps): 723, 724, 955, 862, 863, 908 and 909 are certified (189,668 steps, 3,420 crossings), while 236 closes stages 1-3 and stops at stage 4 with a det D enclosure of [-9.92e18, +9.92e18] that straddles zero. The threshold-free det D pre-record called 8 of 8 outcomes; the certified rows' relative widths span 3.05e-3 (862) to 0.194 (724), and 908 is the only row of the batch with a positive det D enclosure and 909, its copy, is positive too ([+3.4976e8, +3.6087e8]). Three scaled-copy pairs ran together: 723/724 and 862/863 certified both rows while their det D widths differ by factors 43 and 2.3, which is the same 'copies do not split in the verdict but the enclosure is not identical' observation as 686/687. Row 236 is an Intermediate Moth orbit with rmin 0.0193 and a spectrum margin of only 0.0271; its det D box is 2e19 wide, the same encounter-orbit effect measured for batch 6's row 3. Chain widths: 1e-29 for every batch 8-16 row, 1e-30 for the earlier rows. No priority claim.",
  "independent": {
   "source": "batch_results/INDEPENDENT_CHECK.json",
-  "orbits_checked": 91,
+  "orbits_checked": 98,
   "stage1_pass": 4,
-  "stage4_pass": 88,
+  "stage4_pass": 95,
   "both": 4,
-  "note": "Counts cover every CERTIFIED orbit including row 6 of the v1.0.0 package (91 rows). Stage 4 passes 88 with 3 undetermined (rows 685, 412, 10); stage 1 passes 4 (rows 1, 6, 7, 11), refuses 87 with the measured reason, and leaves 0 rows not run. A stage-1 refusal is a recorded refusal of the independent Krawczyk test, not a pass: see `stage1_note` in INDEPENDENT_CHECK.json."
+  "note": "Counts cover every CERTIFIED orbit including row 6 of the v1.0.0 package (98 rows). Stage 4 passes 95 with 3 undetermined (rows 685, 412, 10); stage 1 passes 4 (rows 1, 6, 7, 11), refuses 94 with the measured reason, and leaves 0 rows not run. A stage-1 refusal is a recorded refusal of the independent Krawczyk test, not a pass: see `stage1_note` in INDEPENDENT_CHECK.json."
  },
  "orbits": [
   {
@@ -2843,6 +2844,33 @@
    }
   },
   {
+   "row": 236,
+   "batch": 16,
+   "verdict": "FAILED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "FAIL"
+   },
+   "region": "Intermediate_Moth",
+   "partner": 235,
+   "published_T": "0.2589320563491528261869879312422605312515329227744158563961497606009249399199255766465783628069595189e3",
+   "rho": 0.02627317261223274,
+   "rmin": 0.019292705225108106,
+   "steps": 23817,
+   "crossings": 272,
+   "radius": "1.0000000016073174e-37",
+   "chain_width": "1273147485209053803917778555255861350657167746041210156647589/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+   "krawczyk_ratio": 1.0738134545893667e-06,
+   "detD": [
+    -9.924806046590263e+18,
+    9.924796975899124e+18
+   ],
+   "detD_relative_width": null,
+   "failed_stage": "4_twist"
+  },
+  {
    "row": 240,
    "batch": 3,
    "verdict": "CERTIFIED",
@@ -5462,6 +5490,60 @@
    "failed_stage": null
   },
   {
+   "row": 723,
+   "batch": 16,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": 724,
+   "published_T": "0.3563184343474020911460043938178430738510116633017741155636671192802007099163972057882922394170474799e3",
+   "rho": 0.40654850273184495,
+   "rmin": 0.25876246545951664,
+   "steps": 26475,
+   "crossings": 456,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1273147485209053803917778555255861350657167746041210156647589/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+   "krawczyk_ratio": 3.1524990688314085e-07,
+   "detD": [
+    -13188368205.1611,
+    -13128819053.4111
+   ],
+   "detD_relative_width": 0.004525495157587806,
+   "failed_stage": null
+  },
+  {
+   "row": 724,
+   "batch": 16,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": 723,
+   "published_T": "0.3563860571193714227822615904159682422365309626211950441391920712668667591578378988637846949275691837e3",
+   "rho": 0.4065533084626869,
+   "rmin": 0.258798262538286,
+   "steps": 26473,
+   "crossings": 456,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1273147485209053803917778555255861350657167746041210156647589/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+   "krawczyk_ratio": 9.869090305616461e-07,
+   "detD": [
+    -14431524429.255526,
+    -11882334389.255526
+   ],
+   "detD_relative_width": 0.19375265768369307,
+   "failed_stage": null
+  },
+  {
    "row": 728,
    "batch": 13,
    "verdict": "CERTIFIED",
@@ -5651,6 +5733,60 @@
    "failed_stage": null
   },
   {
+   "row": 862,
+   "batch": 16,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": 863,
+   "published_T": "0.3912721072193839741541033231515222891029748248101447230895733358236418416483543419486854026447124022e3",
+   "rho": 0.5167917271421036,
+   "rmin": 0.33271558594772327,
+   "steps": 27677,
+   "crossings": 492,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1273147485209053803917778555255861350657167746041210156647589/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+   "krawczyk_ratio": 3.1907692527947905e-08,
+   "detD": [
+    -1220481035.9186165,
+    -1216761963.6256478
+   ],
+   "detD_relative_width": 0.003051868273835783,
+   "failed_stage": null
+  },
+  {
+   "row": 863,
+   "batch": 16,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": 862,
+   "published_T": "0.3917383077322774600274691483898541946566883945079711303819365443975598481229651597039599080492368762e3",
+   "rho": 0.5167902199793886,
+   "rmin": 0.33297884936121425,
+   "steps": 27675,
+   "crossings": 492,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1273147485209053803917778555255861350657167746041210156647589/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+   "krawczyk_ratio": 3.3291732783491856e-08,
+   "detD": [
+    -1222004514.0968397,
+    -1213304426.6280897
+   ],
+   "detD_relative_width": 0.007144955880760004,
+   "failed_stage": null
+  },
+  {
    "row": 864,
    "batch": 14,
    "verdict": "CERTIFIED",
@@ -5702,6 +5838,60 @@
     -1697057547.7785435
    ],
    "detD_relative_width": 0.0002084465619122789,
+   "failed_stage": null
+  },
+  {
+   "row": 908,
+   "batch": 16,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": 909,
+   "published_T": "0.7046989199854384742769204010420960834706091130449589230443136196044067321997255173813544388769256546e3",
+   "rho": 0.5063426866948382,
+   "rmin": 0.47488604246693167,
+   "steps": 26953,
+   "crossings": 504,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1273147485209053803917778555255861350657167746041210156647589/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+   "krawczyk_ratio": 4.495336313691026e-07,
+   "detD": [
+    350107954.34351605,
+    357929840.00757855
+   ],
+   "detD_relative_width": 0.022094542767257596,
+   "failed_stage": null
+  },
+  {
+   "row": 909,
+   "batch": 16,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": 908,
+   "published_T": "0.7008479871629980813103481916187323133985257950977878166017773797928358401349057845530365133156135616e3",
+   "rho": 0.5063430562121476,
+   "rmin": 0.47315475094953097,
+   "steps": 26960,
+   "crossings": 504,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1273147485209053803917778555255861350657167746041210156647589/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+   "krawczyk_ratio": 4.896409202438693e-07,
+   "detD": [
+    349759847.5940159,
+    360869136.6252659
+   ],
+   "detD_relative_width": 0.0312660735150143,
    "failed_stage": null
   },
   {
@@ -5816,6 +6006,33 @@
     "stage1_crossings": null,
     "stage4_checks": 32
    }
+  },
+  {
+   "row": 955,
+   "batch": 16,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "region": "Figure8",
+   "partner": 954,
+   "published_T": "0.7323839837543330751211546262468866195929364882073494672452677882634655998234745606129286593158592194e3",
+   "rho": 0.5175631455736411,
+   "rmin": 0.4902675632465217,
+   "steps": 27455,
+   "crossings": 516,
+   "radius": "1.0000000000658891e-35",
+   "chain_width": "1273147485209053803917778555255861350657167746041210156647589/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336",
+   "krawczyk_ratio": 4.1220394172284325e-07,
+   "detD": [
+    -141297416.86261958,
+    -139618939.4270727
+   ],
+   "detD_relative_width": 0.011950015710840001,
+   "failed_stage": null
   },
   {
    "row": 958,
