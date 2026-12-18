@@ -18,12 +18,12 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
 * **v1.0.0–v1.0.2 (Zenodo DOI):** row 6 certificate with the figure-eight regression, two
   separately written verifiers. Contents of this directory down to `SHA256SUMS`.
 * **Batch pipeline (this commit):** `batch_prove.py` certifies any catalogue row in four
-  stages and writes `batch_results/HHT_rowNNN.json`. Batches 1–18 hold four-stage
-  certificates for **106 catalogue rows** (the 105 batch rows plus row 6 of the earlier
-  release). Two of the 106 already have published proofs — the figure-eight row 1 and, from
-  batch 6, the Moth II row 4 — so **103 are beyond the literature** (63 distinct orbits), and
-  **102 of those have no published or conditional KAM result** (row 2 is a cross-check against
-  a public conditional value). No priority claim is made. The batch-17 bullet below carries the newest
+  stages and writes `batch_results/HHT_rowNNN.json`. Batches 1–19 hold four-stage
+  certificates for **110 catalogue rows** (the 109 batch rows plus row 6 of the earlier
+  release). Two of the 110 already have published proofs — the figure-eight row 1 and, from
+  batch 6, the Moth II row 4 — so **107 are beyond the literature** (66 distinct orbits), and
+  **106 of those have no published or conditional KAM result** (row 2 is a cross-check against
+  a public conditional value). No priority claim is made. The batch-19 bullet below carries the newest
   numbers; the per-batch bullets keep the totals they had when they ran. Batch 3 (15 December) ran nine more rows and closed
   seven: 212, 309, 308, 546, 240, 162, 163; rows 160 and 161 close ①–③ but not ④. Batch 4
   (15 December) ran five and closed four: **107, 191, 192, 261**; row 927 stopped at stage ①
@@ -312,6 +312,25 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   also settles the ranking question in the other direction: spectrum margins of 0.0058 (482/483) certify
   while margins up to 1.34 stop in earlier batches, so the screening margin is neither necessary nor
   sufficient for ④.
+* **Batch 19 (18 December) — the last six viable rows, and the 110-row pool closes.** Rows 929, 940,
+  the copy pair 705/706 and the copy pair 249/250 — the last six unjudged rows of the screening's
+  110-row viable pool — ran at a chain width of 1e-29 on `fast_engine`: planned in two parallel
+  rounds (4 + 2 rows, 8 min for 134,654 steps), then one build lane of four workers (2 h 14 min).
+  **Four are certified**: 929 (27,578 steps, 510 crossings, `det D` [−7.7052e8, −7.6397e8], relative
+  width 8.54e-03), 940 (27,515, 510, [−8.4021e7, −8.2933e7], 1.30e-02), 705 (25,124, 450,
+  [−1.3837e9, −1.3796e9], 2.96e-03) and 706 (24,218, 450, [−9.1893e8, −9.0971e8], 1.01e-02) —
+  104,435 of the batch's 134,654 steps and 1,920 of its 2,472 crossings. Rows **249 and 250** are the
+  scaled-copy pair of one Figure8 orbit (s₁ −1.9942807366, s₂ 1.9946498043, order-4 angle gap
+  7.90e-04): both close stages ①–③ and both **stop at stage ④** with `det D` straddling zero —
+  [−1.9825e14, +1.9386e14] for 249 and [−7.2619e15, +7.2588e15] for 250 — while their degree-3 jet
+  widths differ 7.3× (6.5e-07 vs 4.8e-06). The other pair, 705/706, differs by 3.2× in jet width and
+  3.4× in det D relative width and both certify. The threshold-free pre-record called **6 of 6**
+  (cumulative 41 of 41). The project now holds four-stage certificates for **110 catalogue rows**
+  (109 batch rows plus row 6), **107 of them beyond the literature — 66 distinct orbits**; the
+  110-row viable pool is fully judged (90 certified, 20 stopped at ④). Independent verification:
+  stage ④ closes **106 of 110** (rows 10, 412, 685, 644 undetermined) — all four new rows pass
+  32/32 — and stage ① closes 4 and refuses **106**, including all four new rows (1e-29 chain breaks
+  at steps 8,836–11,689, deviations 1.0055e-29–1.0260e-29). No priority claim is made.
 * **`fast_engine/` — the same arithmetic, 1.8–2× faster.** `fast_engine/` is a copy of the delivered
   pipeline with the spatial jet recursion (`fixed`) and the time recursion (`Series`) rewritten
   against the same FLINT 3.6.0 `arb`/`acb` C API that python-flint itself uses, plus a binary local-jet
@@ -390,12 +409,23 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   row left unrun** — the seven new rows break the 1e-29 chain at steps 8,347 … 14,751 with
   deviations 1.0010e-29 … 1.0774e-29 (the copy pair 862/863 breaks two steps apart, 8,347 and
   8,349). Row 236 stops at ④ and is not certified, so it enters neither tally.
-  **Batch 18: six of the seven new certified rows pass ④ 32/32 and row 644 stops at 30/32** on two containment checks, so stage ④ now stands at **102 of 106**
-  (rows 10, 412, 685 undetermined); stage ① at **4 of 99**, with 95 recorded refusals and **no row
-  left unrun** — 954 breaks the 1e-29 chain at step 16,426 with deviation 1.0208e-29, the same
-  accumulated 235-bit rounding as every batch 8–16 row, while its producer certificate closes the
-  orbit at a Krawczyk ratio of 4.5e-08 at the 1e-35 box. The seven batch-17 rows that stop at ④
-  (879, 664, 665, 283, 904, 905, 856) are not certified and enter neither tally.
+  **Batch 17: one new certified row (954) passes ④ 32/32**, and stage ④ stood at **96 of 99** at that
+  point (rows 10, 412, 685 undetermined); stage ① at **4 of 99**, with 95 recorded refusals
+  and **no row left unrun** — 954 breaks the 1e-29 chain at step 16,426 with deviation 1.0208e-29,
+  the same accumulated 235-bit rounding as every batch 8–16 row, while its producer certificate
+  closes the orbit at a Krawczyk ratio of 4.5e-08 at the 1e-35 box. The seven batch-17 rows that
+  stop at ④ (879, 664, 665, 283, 904, 905, 856) are not certified and enter neither tally.
+  **Batch 18: six of the seven new certified rows pass ④ 32/32 and row 644 stops at 30/32** on two
+  containment checks (4.0e-20 and 8.6e-21 at the boundary, while its copy 645 passes), so stage ④
+  stood at **102 of 106** (rows 10, 412, 685, 644 undetermined); stage ① at **4 of 106**, with 102
+  recorded refusals — all seven new rows break the 1e-29 chain at steps 8,369–16,414 with
+  deviations 1.0069e-29–1.0420e-29. Row 702 stops at ④ and is not certified, so it enters neither
+  tally.
+  **Batch 19: all four new certified rows pass ④ 32/32**, and stage ④ now stands at **106 of 110**
+  (rows 10, 412, 685, 644 undetermined); stage ① at **4 of 110**, with 106 recorded refusals and
+  **no row left unrun** — 929, 940, 705 and 706 break the 1e-29 chain at steps 8,836, 10,110, 10,447
+  and 11,689 with deviations 1.0241e-29, 1.0260e-29, 1.0170e-29 and 1.0055e-29. Rows 249 and 250
+  stop at ④ and are not certified, so they enter neither tally.
   **Batch 11: all eight new rows pass ④ 32/32, and stage ① gains its fourth pass in the whole
   project.** The delivered `verify_twist.py` (unmodified) accepts 7, 349, 348, 324, 426, 510, 508 and
   507 in 17–21 ms each, so stage ④ stood at 66 of 68 orbits at that point with rows 10 and 412 still
