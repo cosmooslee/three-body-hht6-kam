@@ -5,9 +5,15 @@ tolerances) with one addition: the chain is checkpointed every 200 steps to
 `plan{n}.part.json` and resumed on the next call, so that long orbits can be
 planned across several process invocations.  The emitted `plan{n}.json` has
 exactly the format `verify.py` reads.
+
+Batch 17: the checkpoint is written to `plan{n}.part.json.tmp` and moved into
+place with os.replace, because a call that ends by SIGKILL could otherwise
+catch the write half done and leave a truncated checkpoint, which made row 904
+restart from step 0 three times (bookkeeping only: the chain arithmetic, the
+step search and the emitted plan are unchanged).
 """
 
-import sys, time, json
+import os, sys, time, json
 from pathlib import Path
 from flint import arb, ctx, fmpq
 from kam.series import Series, evaluate
@@ -17,6 +23,13 @@ from kam.tm_cauchy import _scalar, _time, Rejected, top, symmetric
 
 def load(n):
     return list(map(arb, json.loads(Path("rows.json").read_text())[str(n)]))
+
+
+def _write_checkpoint(part, obj):
+    """Atomic checkpoint write (batch 17): a SIGKILL can no longer truncate it."""
+    tmp = part.with_name(part.name + ".tmp")
+    tmp.write_text(json.dumps(obj))
+    os.replace(tmp, part)
 
 
 def make(n, N=30, bits=200, resume=True, width="1e-30"):
@@ -76,18 +89,17 @@ def make(n, N=30, bits=200, resume=True, width="1e-30"):
         t = (t + h).mid()
         p = [a.mid() for a in evaluate(S, h, N + 10)]
         if len(steps) % 200 == 0:
-            part.write_text(
-                json.dumps(
-                    dict(
-                        row=n,
-                        precision=bits,
-                        N=N,
-                        width=str(width),
-                        steps=steps,
-                        p=[str(a.fmpq()) for a in p],
-                        t=str(t.fmpq()),
-                    )
-                )
+            _write_checkpoint(
+                part,
+                dict(
+                    row=n,
+                    precision=bits,
+                    N=N,
+                    width=str(width),
+                    steps=steps,
+                    p=[str(a.fmpq()) for a in p],
+                    t=str(t.fmpq()),
+                ),
             )
             print(n, "steps", len(steps), float(t), time.perf_counter() - start, flush=True)
     print("row", n, len(steps), "time", t, "q3", p[2], "seconds", time.perf_counter() - start)
