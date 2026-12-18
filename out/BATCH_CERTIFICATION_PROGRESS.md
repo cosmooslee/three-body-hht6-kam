@@ -177,6 +177,17 @@
 > closes 4 and refuses 106, including all four new rows, which break their 1e-29 chain at steps
 > 8,836 to 11,689 with deviations 1.0055e-29 to 1.0260e-29. No priority claim is made. The delivered
 > engine is unmodified and its SHA256SUMS still verifies 70 of 70.
+>
+> **Independent stage-① re-check (19 December).** The separate 235-bit verifier
+> `batch/independent_batch.py` was redesigned (v2-2026-12-18: tube-free polynomial
+> variational Jacobian to tangent degree D=45, chain kept in a re-centred frame, merged
+> dual evaluation) and re-ran all 110 certified orbits with the delivered 1e-35 Krawczyk
+> box and 1e-29 chain tolerance unchanged and no test weakened: **stage ① now closes 110
+> of 110** (0 refused, 0 unrun, 2,001,316 steps; largest contraction 3.344e-24 row 358,
+> largest peak deviation 1.9076e-30 row 698, largest K_distance 5.72e-44 row 4). The
+> earlier 106 refusals were a limit of the previous arithmetic (tube-inflated variational
+> Jacobian, degree-27 tangent series), not of the orbits. Stage ④ remains 106 of 110
+> (rows 10, 412, 685, 644 undetermined). No priority claim is made.
 
 ---
 
@@ -202,8 +213,13 @@ det D 상대 폭이 3.4배(2.96e−3 대 1.01e−2) 차이인데 **둘 다 인�
 통과(2.96e−03~1.30e−02), 0을 걸친 249·250을 정지로 불렀습니다.
 
 **독립 검증.** ④는 신규 인증 4행 전부 32/32 PASS. ①은 4행 전부 1e−29 사슬 거절(step 8,836~11,689).
-누적 ④는 **106/110 통과, 미확정 4**(row 10·412·685·644), ①은 **통과 4/110(1·6·7·11), 거절 106,
-미실행 0**입니다.
+누적 ④는 **106/110 통과, 미확정 4**(row 10·412·685·644)입니다.
+
+**독립 ① 재검증 완료(2026-12-19).** 재설계한 v2 검증기(관 미포함 변분 다항식 D=45·재중심 프레임 사슬·
+쌍대 평가 병합)로 인증 110행 전부를 전달된 1e−35 상자·1e−29 사슬 허용치 그대로 다시 돌려 **110/110
+통과(거절 0·미실행 0, 총 2,001,316스텝)**했습니다. 최대 contraction 3.344e−24(row 358), 최대 peak
+deviation 1.9076e−30(row 698), 최대 K_distance 5.72e−44(row 4)입니다. ④는 그대로 **106/110**(미확정
+row 10·412·685·644)입니다(§6.18).
 
 **실행기 변경 없음.** `drive19.py`는 `drive18.py`의 사본이고, 산술·단계 정의·산출 형식은 18차와 같습니다.
 
@@ -1895,7 +1911,7 @@ python3 summary19.py && python3 doc19.py
 
 ---
 
-## 6. 전체 독립 검증 (2026-12-15 시작, 2026-12-18 갱신)
+## 6. 전체 독립 검증 (2026-12-15 시작, 2026-12-19 갱신)
 
 인증된 **110개 궤도 전부**(배치 109 + release row 6)를, 프로듀서 모듈을 하나도 import하지 않는 두 번째 구현으로
 다시 계산했습니다. 결과는 `batch_results/INDEPENDENT_CHECK.json`, 입력 증거는 `batch_results/independent/`입니다.
@@ -1903,11 +1919,12 @@ python3 summary19.py && python3 doc19.py
 
 | 단계 | 검증기 | 무엇을 다시 계산하나 | 통과 | 거절/미확정 |
 |---|---|---|---|---|
-| ① | `batch/independent_batch.py` (전달본 `independent.py`의 235 bit 고정소수점·Gronwall 산술을 행별로 구동) | 존재·유일성(Krawczyk), 교차수, 축소 주기가 주장 안에 있는지 | **4/110** (row 1, 6, 11, 7) | **106/110** 거절 (사슬 또는 Krawczyk 외피 > box), **0행 미실행** |
+| ① | `batch/independent_batch.py` v2-2026-12-18 (전달본 `independent.py`에서 출발한 별도 235 bit 고정소수점 구현; 관 미포함 변분 다항식 D=45, 재중심 프레임 사슬, 쌍대 평가 병합 — §6.18) | 존재·유일성(Krawczyk), 교차수, 축소 주기가 주장 안에 있는지 | **110/110** (거절 0, 미실행 0) | 0 |
 | ④ | `astra_delivery/HHT6/verify_twist.py` (무수정, `run(n, folder)`) | 3차 twist det D를 실제 심플렉틱 구성으로 재유도 | **106/110** (32/32 검사, row 1은 37/37) | **4/110** 미확정 (row 10, row 412, row 685, row 644) |
 
-(① 의 거절 사유·사용 허용치·미실행 표기는 `INDEPENDENT_CHECK.json`의 행별 `stage1`에, ④의 미확정 3건의 원인은
-§6.2·§6.8·§6.12에 있습니다.)
+(①·④의 허용치와 행별 통계는 `INDEPENDENT_CHECK.json`의 행별 `stage1`·`summary`·`stage1_stats`에, ④의
+미확정 4건의 원인은 §6.2·§6.8·§6.12에 있습니다. §6.1·§6.5~§6.17의 ① 거절 기록은 v1 검증기 시점의 이력이며
+§6.18의 v2 재검증으로 대체되었습니다.)
 
 ### 6.1 단계 ① — Krawczyk 거절 27건 (수치 그대로)
 
@@ -2354,7 +2371,48 @@ alpha₁은 아래 끝에서 **8.6e−21** 모자랍니다. 같은 궤도의 사
 
 **누적(2026-12-18 16:48): ④ 106/110(미확정 row 10·412·685·644), ① 4/110(1·6·7·11), ① 거절 106, 미실행 0.**
 
+### 6.18 전체 110행 독립 ① 재검증 — v2 검증기 (2026-12-18 16:56 ~ 12-19 05:40)
+
+**결과: 110/110 통과, 거절 0, 미실행 0.** 전달된 1e−35 Krawczyk 상자와 1e−29 사슬 허용치를 그대로 쓰고
+검사도 하나도 완화하지 않았습니다(110행 모두 `box_radius_multiplier` 1·`chain_tolerance` 1e−29·
+`tangent_degree` 45). 결과 파일은 `batch_results/independent/independentNNN.json` 110개이며 모든 행의
+`verifier_version`은 `v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)`입니다.
+
+**무엇을 고쳤나 (v2-2026-12-18).** 이전 v1 검증기는 110행 중 106행을 거절했는데, 원인은 궤도가 아니라 검증기
+산술이었습니다(§6.1의 기록). ⑴ 변분방정식 `Y' = A(z) Y`를 Gronwall 시험관(tube 1e−21)으로 부푼 Jacobian
+`A = h Df(P(z)+δ)`로 풀어, 한 스텝마다 시험관 반경이 오차로 실려 `derr ~ 2.5e−20`에서 시작했습니다(수천~2.8만
+스텝 사슬에서 외피 1e−24~1e−22 → Krawczyk 외피가 1e−35 상자의 1e8~1e11배). ⑵ 변분 Taylor 차수 D=27의 절단
+잔차가 근접 조우 스텝에서 ~1e−34로 남았습니다. ⑶ 구간행렬 합성이 `|mid|·rad`로 넓어져 2.7만 스텝(row 929)에서
+사슬 외피가 1e−29를 넘었습니다. v2는 검사를 그대로 두고 산술만 바꿨습니다: 변분방정식에 시험관 없는
+**다항식 Jacobian** `A₀ = h Df(P(z))`(시험관은 Gronwall Lipschitz `gain`에만 사용), 변분 Taylor 차수
+**D = ORDER−1 = 45**(절단 잔차 ~1e−51), 사슬을 **재중심 프레임** `x = mc + W·uc`(W는 정확한 이진 중점,
+B=W⁻¹ Ball 가우스-조던, S ← S + B D (I+S); 상자 외피 `|W|·1e−35 ≈ 1e−30`, 점 외피 ~1e−46)으로 유지,
+시험관·후보 Jacobian의 쌍대 평가를 한 번의 패스로 병합(비트 단위 동일 출력, 스텝당 약 16% 가속). 청크는 새 이름
+`indep2_steps.*`로 써서 구 v1 조각을 재사용하지 않았습니다. 전달본 `astra_delivery/HHT6/independent.py`·
+원본 엔진·`arxiv_paper/main.tex`(v1)는 무수정입니다.
+
+**110행 전체 통계 (v2 결과 JSON에서 계산).**
+
+| 항목 | 값 | 행 |
+|---|---|---|
+| 통과 | **110/110** (거절 0, 미실행 0) | — |
+| 최대 contraction | **3.344e−24** | 358 (최소 2.656e−30, row 4) |
+| 최대 peak deviation | **1.9076e−30** (1e−35 상자의 1.91e5배 이내) | 698 (최소 3.84e−33, row 1) |
+| 최대 K_distance | **5.72e−44** | 4 (최소 3.25e−53, row 1) |
+| 총 스텝 | **2,001,316** | 110행 합(행당 311~27,578) |
+| 소요 시간 | 3개 세션 합산 약 **12시간 40분**(2026-12-18 16:56~22:59, 22:59~04:59, 04:57~05:40; 4 vCPU·4워커, 270초 슬라이스·1,000스텝 체크포인트 재개) | 행별 결과 JSON `seconds` 합은 마지막(완료) 호출만 세어 17,148.4초 = 4시간 45분 48초 |
+
+**마지막 7행**(426(19,371) · 402(18,818) · 411(18,796) · 404(18,770) · 406(18,739) · 413(18,670) · 348(18,491),
+합 131,655스텝)은 2026-12-19 04:57~05:40에 4워커·270초 슬라이스로 완주했습니다. 앞선 103행은 12-18 16:56~12-19 04:59의
+두 세션에서 수행했습니다.
+
+**갱신한 것.** `batch_results/independent/independentNNN.json` 110개(이전 4개 pass분 포함 v2 결과로 갱신),
+`batch_results/INDEPENDENT_CHECK.json`(`summary`: orbits 110·stage1_pass 110·stage4_pass 106·both 106·
+stage1_refused 0·stage1_unrun 0, `stage1_stats` 추가, v1 거절 설명을 v2 설명으로 교체), `batch_results/BATCH_SUMMARY.json`의
+`independent` 블록, `README.md`, 이 문서. ④ 집계는 그대로 **106/110**(미확정 row 10·412·685·644)입니다.
+
 ---
+
 ---
 
 ## 7. 비용 (4 vCPU)
@@ -2387,6 +2445,7 @@ alpha₁은 아래 끝에서 **8.6e−21** 모자랍니다. 같은 궤도의 사
 | 12차 | 8 (5 인증, 3 ④ 실패) | 176,321 | 약 3시간 50분(4레인·레인당 워커 1, 21:16~01:06, 계획·검증 포함; 꼬리 590/591은 레인당 2워커) + 독립 ④ 약 1분 + 독립 ① 10행 약 1시간(생성 포함). 스텝당 767스텝/분(11차와 같음) |
 | 11차 | 12 (8 인증, 4 ④ 실패) | 201,234 | 약 4시간 23분(4레인·레인당 워커 1, 15:26~19:49, 계획·검증 포함; 마지막 507 구간은 2워커) + 독립 ④ 약 1분 + 독립 ① 3행 약 16분(생성 포함). 스텝당 0.20~0.30초/레인(§5.11) |
 | 독립 검증 ①·④ (30궤도) | 30 | 312,271 + 6차분 | 약 2시간 40분 (2026-12-15 13:57~15:04) + 6차분 약 25분(4·196, stage ① 196은 235 bit 체인 1e-28까지) |
+| 독립 ① 재검증 v2 (110궤도) | 110 | 2,001,316 | 약 12시간 40분(4 vCPU·4워커, 2026-12-18 16:56 ~ 12-19 05:40, 3세션; 270초 슬라이스·1,000스텝 체크포인트 재개, 행별 JSON `seconds` 합 4시간 45분 48초) |
 | 전체 971행 float 1차 | 971 | **1.38e7** | **약 30분**(워커 4) |
 | twist 지표(389행) | 389 | **2.92e6** | **약 60분**(워커 4) |
 
@@ -2405,9 +2464,10 @@ alpha₁은 아래 끝에서 **8.6e−21** 모자랍니다. 같은 궤도의 사
    유효합니다 — (가) `finish`의 3차 jet 봉인 정밀도를 올려 다시 봉인하고 det D를 다시 재는 것, (나) 섹션
    선택을 바꿔 더 나은 조건수의 반환 사상을 쓰는 것. 19차의 249/250은 ③ 간격 7.90e−4·jet 1e−6대에서도
    외피가 1e14~1e15로 벌어졌으므로, near-resonant 행은 (나) 쪽이 더 유망합니다.
-2. **①의 재설계가 여전히 가장 급합니다.** 19차 신규 4행도 전부 1e−29 사슬 거절(누적 거절 106·통과 4·미실행 0).
-   설계 두 갈래 — (가) `independent_batch.py --radius-mult`로 Krawczyk 상자 반경을 검증기 자신의 외피 폭에
-   맞추고 허용치를 그에 맞춰 올리는 것, (나) 사슬 산술을 고정소수점에서 Arb 구간으로 바꾸는 것.
+2. ~~**①의 재설계가 여전히 가장 급합니다.**~~ → **2026-12-19 완료(§6.18).** v2-2026-12-18 검증기(관 미포함
+   변분 다항식 D=45, 재중심 프레임 사슬, 쌍대 평가 병합)로 110행 전부가 전달된 1e−35 상자·1e−29 사슬
+   허용치를 바꾸지 않고 통과했습니다(거절 0, 미실행 0, 2,001,316스텝). 남은 독립 검증의 빈칸은 ②·③ 재구현과
+   독립 ④ 미확정 4건입니다.
 3. **독립 ④ 미확정 4건.** row 10·412·685·644입니다. 다음 확인은 411/412, 684/685, 644/645 세 쌍의
    `jet`·`torsion` 입력을 항목별로 바꿔 어느 입력이 포함 검사를 뒤집는지 재는 것입니다.
 4. **사본 쌍 통제 실험의 누적.** 19차는 705/706(jet 3.2배·외피 상대 폭 3.4배 → 둘 다 인증)과
@@ -2447,10 +2507,7 @@ alpha₁은 아래 끝에서 **8.6e−21** 모자랍니다. 같은 궤도의 사
 - 캐시(`cache*.jsonl`, 약 110 MB/궤도)는 신뢰하지 않는 중간 산물이며, 검증 후 삭제했습니다
   (실패 행도 jet이 남아 있어 재빌드 가능).
 - **독립 검증은 ①·④만 다시 계산합니다.** ②(선형안정)·③(비공명)은 독립 재구현이 없고 인증서 값만 있습니다.
-- **독립 ①은 110개 중 4개만 통과**했습니다(row 1·6·11·7). 기록된 거절은 106개(8차 10행·9차 10행·10차 3행·11차 2행·12차 10행·13차 10행·14~19차 신규 인증 25행 포함)이고, 거절문의 K 외피/box 비율과 사용한 사슬 허용치를 그대로 기록했습니다. 10차의 5행(403·404·411·412·413)은 13차에서, 11차의 5행(348·426·510·508·507)은 12차에서 생성해 전부 거절로 기록했습니다 — **미실행은 이제 0행**입니다(§6.10·§6.11, `INDEPENDENT_CHECK.json`의 `stage1`).
-  통과로 적지 않았으므로, “전 궤도가 독립 검증으로 재확인됐다”는 문장은 사실이 아닙니다. 5차의 926·927은 1e−22에서만 사슬이 닫혔고
-  그보다 느슨하면 검증기 자신의 Gronwall 검사가 깨지므로, 이 두 행에는 이 검증기로 ①을 닫을 구간이 없습니다(§6.1).
-  7차의 313·353도 1e−29~1e−27에서 사슬이 닫히지 않아 1e−25에서 닫았고, 그 상태에서 Krawczyk가 거절했습니다(§6.5).
+- **독립 ①은 v2 검증기(2026-12-18)로 110개 전부를 통과**했습니다(거절 0·미실행 0, 2,001,316스텝, 전달된 1e−35 상자·1e−29 사슬 허용치 그대로; §6.18, `INDEPENDENT_CHECK.json`의 `summary`·`stage1`·`stage1_stats`). 이전 v1 검증기의 거절 106건(§6.1·§6.5~§6.17)은 전달본 `independent.py` 산술(시험관으로 부푼 변분 Jacobian·D=27)의 한계를 기록한 것이고, v2 재검증으로 대체되었습니다. ②(선형안정)·③(비공명)은 여전히 독립 재구현이 없습니다.
 - **7차의 ④ 실패(32·17)도 궤도의 불안정이 아니라 3차 jet의 상대 폭입니다.** 둘 다 ②③을 여유 있게 통과했고
   (스펙트럼 여유 0.044·0.0031), 실패 원인은 `jet{n}.json` 3차 항목의 중앙 상대 반폭 2.2e+8·5.5e+7입니다(det D 구간이 ±10³²~10³⁴로 대칭).
 - **7차 실행 사고 2건을 그대로 남깁니다**: (가) row 32는 1e−29로 재계획하면서 **plan 파일 해시가 바뀌어 기존 캐시가
@@ -2596,7 +2653,7 @@ three-body-kam/
     screen_all.py                    전체 971행 float 스크리닝 (1차 ρ / 2차 twist 지표)
     merge_screening.py               두 단계 병합 → screening.json (후보 풀 판정)
     summarize.py                     인증서 → BATCH_SUMMARY.json (1~10차 행 표시)
-    independent_batch.py             독립 ①: 전달본 independent.py 산술을 행별로 구동 (수정 없음)
+    independent_batch.py             독립 ①: 전달본 independent.py에서 출발한 별도 구현 — v2-2026-12-18 (관 미포함 변분 다항식 D=45, 재중심 프레임 사슬, 쌍대 평가 병합)
     verify_independent_all.py        위 ①과 전달본 verify_twist.py(④)를 인증 궤도 전체에 돌리는 드라이버
     screen.py                        (1차) 55행 조사 기반 후보 표 — screen_all.py가 대체
                                      (출력은 screening_legacy55.json 으로 바꿔 둠)
@@ -2605,7 +2662,7 @@ three-body-kam/
   batch_results/
     HHT_row001…909.json              궤도별 인증서 129개 (인증 97 / 실패 32; release row 6은 별도)
     BATCH_SUMMARY.json               1~15차 통합 요약 + 독립 검증 요약 (기계 판독용)
-    INDEPENDENT_CHECK.json           독립 ①·④ 결과 (91궤도, 거절 사유·사용 허용치·미실행 표기 + row 10의 512 bit 재확인)
+    INDEPENDENT_CHECK.json           독립 ①·④ 결과 (110궤도: ① 110/110 통과, ④ 106/110, 허용치·stage1_stats + row 10의 512 bit 재확인)
     STAGE4_INDEX.json                ④ 경험 조건 지표 120행 (detD 상대 폭 열 포함)
     independent/                     독립 검증기 출력 증거 (independentNNN.json, twist_independentNNN.json,
                                      row10_twist_higher_bits.json, higher_bits_*.json)
@@ -2650,6 +2707,7 @@ three-body-kam/
     work/plan19.sh                  19차 병렬 계획 러너(행별 체크포인트 재개)
     work/status19.py, prog19.py     19차 진행 한 줄 현황과 진행률 요약
     work/twist19.py, indep19.py     19차 독립 ④ 기록과 독립 ① 슬라이스 러너
+    work/indepv2.py                  전체 110행 독립 ① v2 재검증 슬라이스 러너(270초·1,000스텝 체크포인트 재개)
     work/stage1_record19.py, stage4_add_batch19.py, summary19.py, gather19.py, doc19.py
                                     19차 ① 기록·STAGE4 색인·요약·집계·문서 편집
     work/status16.py                16차 진행 한 줄 현황

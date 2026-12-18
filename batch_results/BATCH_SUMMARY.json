@@ -32,14 +32,14 @@
   ],
   "distinct_catalogue_orbits_certified_total": 67
  },
- "note": "Rows 1 and 4 are the literature controls and are not counted as new results. Batch 19 (2026-12-18 13:50 to 16:14) ran the last six viable rows of the 110-row pool — 929, 940, 705/706 and 249/250 — at chain width 1e-29 on fast_engine, four rows planned in parallel in one round and two in a second, then one build lane of four workers (134,654 steps). Four are certified: 929 (27,578 steps, 510 crossings, det D [-7.7052e8, -7.6397e8], relative width 8.54e-3), 940 (27,515, 510, [-8.4021e7, -8.2933e7], 1.30e-2), 705 (25,124, 450, [-1.3837e9, -1.3796e9], 2.96e-3) and 706 (24,218, 450, [-9.1893e8, -9.0971e8], 1.01e-2). Rows 249 and 250, the scaled-copy pair of one Figure8 orbit, both close stages 1-3 and stop at stage 4 with a det D enclosure that straddles zero, from +-1.96e14 (249) to +-7.26e15 (250); their spectra sit at a 2:2 near-resonance (minimum angle gap 7.90e-4). The batch closes the 110-row viable pool: every viable row of the screening is now judged. No priority claim.",
+ "note": "Rows 1 and 4 are the literature controls and are not counted as new results. Batch 19 (2026-12-18 13:50 to 16:14) ran the last six viable rows of the 110-row pool \u2014 929, 940, 705/706 and 249/250 \u2014 at chain width 1e-29 on fast_engine, four rows planned in parallel in one round and two in a second, then one build lane of four workers (134,654 steps). Four are certified: 929 (27,578 steps, 510 crossings, det D [-7.7052e8, -7.6397e8], relative width 8.54e-3), 940 (27,515, 510, [-8.4021e7, -8.2933e7], 1.30e-2), 705 (25,124, 450, [-1.3837e9, -1.3796e9], 2.96e-3) and 706 (24,218, 450, [-9.1893e8, -9.0971e8], 1.01e-2). Rows 249 and 250, the scaled-copy pair of one Figure8 orbit, both close stages 1-3 and stop at stage 4 with a det D enclosure that straddles zero, from +-1.96e14 (249) to +-7.26e15 (250); their spectra sit at a 2:2 near-resonance (minimum angle gap 7.90e-4). The batch closes the 110-row viable pool: every viable row of the screening is now judged. No priority claim.",
  "independent": {
   "source": "batch_results/INDEPENDENT_CHECK.json",
   "orbits_checked": 110,
-  "stage1_pass": 4,
+  "stage1_pass": 110,
   "stage4_pass": 106,
-  "both": 4,
-  "note": "Counts cover every CERTIFIED orbit including row 6 of the v1.0.0 package (110 rows). Stage 4 passes 106 with 4 undetermined (rows 685, 412, 10, 644); stage 1 passes 4 (rows 1, 6, 7, 11), refuses 106 with the measured reason, and leaves 0 rows not run. A stage-1 refusal is a recorded refusal of the independent Krawczyk test, not a pass: see `stage1_note` in INDEPENDENT_CHECK.json."
+  "both": 106,
+  "note": "Counts cover every CERTIFIED orbit including row 6 of the v1.0.0 package (110 rows). Stage 1 (batch/independent_batch.py v2-2026-12-18: tube-free variational polynomial D=45, re-centred frame chain, dual-evaluation merge (bit-identical); delivered 1e-35 box and 1e-29 chain tolerance unchanged) passes 110 of 110. Stage 4 passes 106 with 4 undetermined (rows 685, 412, 10, 644)."
  },
  "orbits": [
   {

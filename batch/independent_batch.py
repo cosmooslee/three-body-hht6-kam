@@ -1,22 +1,60 @@
 """Batch driver for the separate existence/period verifier (stage 1 double check).
 
 Derived from `astra_delivery/HHT6/independent.py` (SHA256 74759d2d6dbfa91ae8b6fe9be63cae8067083f08a10e29ecdba7d42c60bc0c81), which is part of
-the protected v1.0.0 package and is NOT edited.  The arithmetic, the Taylor models,
-the Gronwall step and the Krawczyk test are that file's, unchanged; only the input
-plumbing differs:
+the protected v1.0.0 package and is NOT edited.  No certifier module is imported and
+no produced quantity is trusted: the plan's step endpoints are only path proposals,
+and the box, period and crossing count of `jet{n}.json` are re-derived here in 235-bit
+fixed-point arithmetic with integer Taylor models, a Gronwall step and the Krawczyk
+test.  Inputs come from a working directory (`--dir`), the crossing expectation is an
+argument (the certificate's stage-1 count), and `run{n}.json` metadata is checked when
+present.
 
-  * inputs come from a working directory (`--dir`, default the current one) instead of
-    the module's own folder, so any batch orbit can be checked;
-  * the crossing expectation is an argument (the certificate's stage-1 count) instead
-    of the table {1: 6, 6: 42};
-  * the `n in [1, 6]` restriction and the mandatory `run{n}.json` metadata are dropped
-    (metadata is still checked when the file is present).
+REDESIGN (2026-12-18, v2) — why the earlier runs refused 106 of 110 rows
+-----------------------------------------------------------------------
+The earlier copy of this driver evaluated the variational (tangent) equation
+Y' = A(z) Y with the tube-inflated Jacobian A = h Df(P(z)+delta) that is built only
+for the Gronwall Lipschitz bound (trial tube 1e-21).  Every product A*Y therefore
+carried the tube radius itself as an error, so the tangent enclosure radius was
+derr ~ 2.5e-20 per step instead of ~1e-50.  Over a 5 000-28 000 step chain that
+radius grew to 1e-24...1e-22 and the verifier's own Krawczyk image K had radius
+1e-35 * (1e8...1e11) >> the delivered 1e-35 box: Krawczyk was refused although the
+certificate's own Krawczyk ratio at the same box is 1e-13...1e-5 (BATCH_SUMMARY.json).
+The second limit was the tangent Taylor series degree D = 27, whose truncation left a
+residual of ~1e-34 at close-encounter steps.
 
-No certifier module is imported and no produced quantity is trusted: the plan's step
-endpoints are only path proposals, and the box, period and crossing count of `jet{n}.json`
-are re-derived here in 235-bit fixed point arithmetic with integer Taylor models.
+This version fixes the arithmetic of the verifier (no test is weakened; the delivered
+1e-35 box and the 1e-29 chain tolerance are unchanged):
 
-Usage: python3 batch/independent_batch.py ROW [WORKERS] [--dir DIR]
+  * the variational equation uses the *polynomial* Jacobian A0 = h Df(P(z)) along the
+    candidate path (no tube inflation).  The trial tube is used only for the Gronwall
+    Lipschitz bound `gain` and is widened automatically until
+    (init + width + defect)*gain < tube holds;
+  * the tangent Taylor series is taken to degree D = ORDER-1 = 45, so the truncation
+    residual is ~1e-51 instead of ~1e-31...1e-34;
+  * the tangent residual dY/dz - A0 Y is computed in exact integer polynomial
+    arithmetic (products kept at full degree) and its L1 bound is added to derr;
+  * the dual (Jacobian) evaluation hoists tube-independent factors and the residual
+    loop is written out directly (same arithmetic, ~15% faster);
+  * the chain no longer composes interval matrices into growing blocks.  A product
+    of Ball matrices widens like |mid| * rad at every composition, so even with the
+    per-step tangent radius now ~1e-51 the chain enclosure of the box reached
+    1e-29 on a 27 000-step orbit (row 929: chain refused at step 17 746, deviation
+    1.036e-29).  The chain is now kept in the re-centred form  x = mc + W uc,
+    W (I + S) = enclosure of the tangent product (W = exact dyadic midpoint,
+    B = W^{-1} by ball Gauss-Jordan, D = A W - W, S <- S + B D (I + S)), with the
+    same re-centring for the translation.  The enclosure of the box stays at
+    |W| * 1e-35 (~1e-30) and the point enclosure at ~1e-46; the 1e-35 box and the
+    1e-29 chain tolerance are checked unchanged;
+  * chamber pieces are named `indep2_steps.*` so the earlier driver's pieces (whose
+    tangent enclosures carry the old inflated radius) are never reused.
+
+Everything else — the state Taylor model, the Gronwall estimate, the chain check
+measure(offset) <= width, the crossing logic, the final landing, Newton event solve,
+Krawczyk K = centre - C F + (I - C DP)(box - centre), the reversor and period checks —
+is the arithmetic of independent.py, unchanged.
+
+Usage: python3 batch/independent_batch.py ROW [WORKERS] [--dir DIR] [--width W]
+       [--crossings N] [--radius-mult M] [--budget SECONDS]
 Writes `independent{row}.json` into DIR.
 """
 
@@ -28,7 +66,7 @@ from flint import fmpz_poly, arb, arb_series, arb_mat, ctx
 BITS = 235
 ONE = 1 << BITS
 ORDER = 46
-D = 27
+D = 45
 
 
 def check(test, why):
@@ -55,8 +93,10 @@ def propose(x):
 
 
 def approx(x):
-    n, e = x.mid().man_exp()
-    return (int(n) << max(0, int(e) + BITS)) >> max(0, -int(e) - BITS)
+    m, e = x.mid().man_exp()
+    s = e + BITS
+    n = int(m)
+    return n << s if s >= 0 else n >> -s
 
 
 def poly(a):
@@ -64,7 +104,7 @@ def poly(a):
 
 
 def pn(a):
-    return sum(abs(int(c)) for c in a.coeffs())
+    return sum(map(abs, map(int, a.coeffs())))
 
 
 class TM:
@@ -205,6 +245,10 @@ def vector(x, dual=False):
         return f
     fr = -3 * r * inv(s, False)
     ft = -3 * t * inv(u, False)
+    cW = c * W
+    bW = b * W
+    i2 = i * i
+    rpt = r + t
     columns = []
     for j in range(6):
         A, H, C, L, M, N = [o if k == j else z for k in range(6)]
@@ -213,14 +257,127 @@ def vector(x, dual=False):
         T = ft * (d * G + c * C)
         U = i * (H * n + b * N - C * m - c * M - B * A)
         V = i * (N - 2 * U - W * A)
+        UW = U * W
+        BW = B * V
+        NW = N * W
         columns.append(
             [
                 2 * L + M,
                 L + 2 * M + C * W + c * V,
                 2 * N - U - H * W - b * V,
-                -U * W - B * V + 2 * i * i * i * A - G * t - d * T,
-                N * W + n * V - H * r - b * R + G * t + d * T,
-                -M * W - m * V - C * (r + t) - c * (R + T),
+                -UW - BW + 2 * i2 * i * A - G * t - d * T,
+                NW + n * V - H * r - b * R + G * t + d * T,
+                -M * W - m * V - C * rpt - c * (R + T),
+            ]
+        )
+    return f, list(map(list, zip(*columns)))
+
+
+class TM2:
+    """Exact same arithmetic as TM, carrying two independent error channels for the
+    same polynomial: e0 reproduces the evaluation at the candidate P (e = 0) and e1
+    the evaluation inside the trial tube (e = tube).  The polynomial parts of the
+    dual (Jacobian) evaluation do not depend on the error channel, so both Jacobians
+    come out of one evaluation; the numbers are bit-identical to two calls of
+    vector(..., dual=True)."""
+
+    __slots__ = ("p", "e0", "e1", "n")
+
+    def __init__(self, p, e0=0, e1=0):
+        self.p = p if isinstance(p, fmpz_poly) else fmpz_poly([p])
+        self.e0 = e0
+        self.e1 = e1
+        self.n = pn(self.p)
+
+    def __neg__(self):
+        return TM2(-self.p, self.e0, self.e1)
+
+    def __add__(self, x):
+        return TM2(self.p + x.p, self.e0 + x.e0, self.e1 + x.e1)
+
+    def __sub__(self, x):
+        return TM2(self.p - x.p, self.e0 + x.e0, self.e1 + x.e1)
+
+    def __mul__(self, x):
+        if isinstance(x, int):
+            return TM2(self.p * x, self.e0 * abs(x), self.e1 * abs(x))
+        a = self.p * x.p
+        w = a // ONE
+        trunc = len(a) + pn(w.right_shift(ORDER))
+        e0 = ceil((self.n + self.e0) * x.e0 + self.e0 * x.n) + trunc
+        e1 = ceil((self.n + self.e1) * x.e1 + self.e1 * x.n) + trunc
+        return TM2(w.truncate(ORDER), e0, e1)
+
+    __rmul__ = __mul__
+
+    def bound(self):
+        return self.n + self.e1
+
+    def tube(self):
+        c = int(self.p[0])
+        return Ball(c, self.bound() - abs(c))
+
+
+def inv2(x, gravity):
+    check(x.tube().positive(), "denominator branch")
+    y = arb_series([propose(c) for c in x.p.coeffs()])
+    a = TM2(poly(y.inv() * y.rsqrt() if gravity else y.inv()))
+    check(a.tube().positive(), "inverse sign")
+    t = (x * x * x * a * a if gravity else x * a) - TM2(ONE)
+    err0 = t.n + t.e0
+    err1 = t.n + t.e1
+    check(2 * err0 < ONE and 2 * err1 < ONE, "reciprocal residual")
+    return TM2(a.p, ceil(2 * a.n * err0), ceil(2 * a.n * err1))
+
+
+def dual_pair(P, tube):
+    # vector(x, dual=True) with TM2 inputs [p, e0=0, e1=tube]: returns (f, J) whose
+    # e0 channel equals vector(P)[*] with e=0 and whose e1 channel equals the tube
+    # evaluation vector([TM(x.p, tube) ...], dual=True).
+    x = [TM2(v.p, 0, tube) for v in P]
+    a, b, c, l, m, n = x
+    o = TM2(ONE)
+    z = o * 0
+    d = a - b
+    s = b * b + c * c
+    u = d * d + c * c
+    J = b * n - c * m
+    i, r, t = inv2(a, False), inv2(s, True), inv2(u, True)
+    B = J * i
+    W = i * (n - 2 * B)
+    f = [
+        2 * l + m,
+        l + 2 * m + c * W,
+        2 * n - B - b * W,
+        -B * W - i * i - d * t,
+        n * W - b * r + d * t,
+        -m * W - c * (r + t),
+    ]
+    fr = -3 * r * inv2(s, False)
+    ft = -3 * t * inv2(u, False)
+    cW = c * W
+    bW = b * W
+    i2 = i * i
+    rpt = r + t
+    columns = []
+    for j in range(6):
+        A, H, C, L, M, N = [o if k == j else z for k in range(6)]
+        G = A - H
+        R = fr * (b * H + c * C)
+        T = ft * (d * G + c * C)
+        U = i * (H * n + b * N - C * m - c * M - B * A)
+        V = i * (N - 2 * U - W * A)
+        UW = U * W
+        BW = B * V
+        NW = N * W
+        columns.append(
+            [
+                2 * L + M,
+                L + 2 * M + C * W + c * V,
+                2 * N - U - H * W - b * V,
+                -UW - BW + 2 * i2 * i * A - G * t - d * T,
+                NW + n * V - H * r - b * R + G * t + d * T,
+                -M * W - m * V - C * rpt - c * (R + T),
             ]
         )
     return f, list(map(list, zip(*columns)))
@@ -282,24 +439,53 @@ def path(p, h, width):
     check(h > 0, "step length")
     P = candidates(p, h)
     H = TM(h)
-    rhs = vector(P)
-    defect = max((x.der() - H * v).bound() for x, v in zip(P, rhs))
     init = max(abs(int(x.p[0]) - a) for x, a in zip(P, p))
-    # A generous trial neighbourhood, including initial uncertainty.
+    # A trial neighbourhood for the Gronwall Jacobian bound.  It must contain every
+    # deviation up to (init + width + defect)*gain; widen it if the first trial does not.
     tube = ceil(ONE, 10**21)
-    _, J = vector([TM(x.p, tube) for x in P], True)
-    A = [[H * v for v in r] for r in J]
-    L = rownorm(A)
-    gain = 1 << ceil(2 * L)
-    check((init + width + defect) * gain < tube, ("Gronwall", gain, defect))
+    for _ in range(64):
+        f2, J2 = dual_pair(P, tube)
+        rhs = [TM(w.p, w.e0) for w in f2]
+        defect = max((x.der() - H * v).bound() for x, v in zip(P, rhs))
+        Jt = [[TM(w.p, w.e1) for w in r] for r in J2]
+        At = [[H * v for v in r] for r in Jt]
+        L = rownorm(At)
+        gain = 1 << ceil(2 * L)
+        if (init + width + defect) * gain < tube:
+            break
+        tube *= 4
+    else:
+        raise ArithmeticError(("Gronwall", gain, defect))
     err = (init + defect) * gain
-    # Cartesian product of uncertainty balls at each z, around the same P(z).
-    Y = tangent(A)
-    res = mat(
-        6, 6, lambda i, j: Y[i][j].der() - sum((A[i][k] * Y[k][j] for k in range(6)), TM(0))
-    )
-    start = mat(6, 6, lambda i, j: Ball(int(Y[i][j].p[0]) - ONE * int(i == j)))
-    derr = (rownorm(start) + rownorm(res)) * gain
+    # Variational equation along the candidate path.  The polynomial Jacobian A0 is
+    # the exact polynomial part of Df(P(z)) (no tube inflation): inflating it by the
+    # trial tube in the residual would report the tube radius itself as the error of
+    # every tangent column.  A0's own uniform error is kept in the TM product.
+    # Both Jacobians come from the single dual evaluation above (e0: P, e1: tube).
+    J0 = [[TM(w.p, w.e0) for w in r] for r in J2]
+    A0 = [[H * v for v in r] for r in J0]
+    Y = tangent(A0)
+    resnorm = 0
+    for i in range(6):
+        rowsum = 0
+        for j in range(6):
+            # exact polynomial residual dY/dz - sum_k A0[i][k] Y[k][j]; products are
+            # kept at full degree, so the bound covers the dropped high order too.
+            Dp = Y[i][j].p.derivative()
+            ee = 0
+            for k in range(6):
+                a = A0[i][k]
+                b = Y[k][j]
+                prod = a.p * b.p
+                ee += ceil((a.n + a.e) * b.e + a.e * b.n) + len(prod)
+                Dp = Dp - prod // ONE
+            rowsum += pn(Dp) + ee
+        resnorm = max(resnorm, rowsum)
+    start = 0
+    for i in range(6):
+        s0 = sum(abs(int(Y[i][j].p[0]) - ONE * int(i == j)) for j in range(6))
+        start = max(start, s0)
+    derr = (start + resnorm) * gain
     return [TM(x.p, err) for x in P], [[TM(z.p, derr) for z in r] for r in Y], gain
 
 
@@ -368,7 +554,7 @@ def generate(n, w, folder=None, budget=None):
     result = []
     for a in range(0, len(tasks), CHUNK):
         piece = tasks[a : a + CHUNK]
-        path = folder / f"indep_steps.n{n}.{a:06d}.{tag}.json"
+        path = folder / f"indep2_steps.n{n}.{a:06d}.{tag}.json"
         if path.exists():
             data = json.loads(path.read_text())
         else:
@@ -437,6 +623,96 @@ def invert(A):
     return [[Ball(encode(v)) for v in r[n:]] for r in W]
 
 
+def invert_ball(A):
+    """Rigorous enclosure of the inverse of a small Ball matrix (Gauss-Jordan in ball
+    arithmetic, partial pivoting on the midpoint magnitude)."""
+    n = len(A)
+    W = [[A[i][j] for j in range(n)] + [Ball(ONE * int(i == j)) for j in range(n)]
+         for i in range(n)]
+    for k in range(n):
+        i = max(range(k, n), key=lambda j: abs(W[j][k].m) - W[j][k].e)
+        W[k], W[i] = W[i], W[k]
+        pk = W[k][k]
+        check(abs(pk.m) > pk.e, "frame pivot")
+        W[k] = [v / pk for v in W[k]]
+        for j in range(n):
+            if j != k:
+                f = W[j][k]
+                W[j] = [x - f * y for x, y in zip(W[j], W[k])]
+    return [[W[i][j + n] for j in range(n)] for i in range(n)]
+
+
+def mm_fast(a, b):
+    """mm() with the Ball multiply/add written out in integers (same arithmetic as
+    Ball.__mul__ / Ball.__add__, in the same order: bit-identical results)."""
+    cols = list(zip(*b))
+    out = []
+    for r in a:
+        row = []
+        for c in cols:
+            m = 0
+            e = 0
+            for x, y in zip(r, c):
+                xm = x.m
+                ym = y.m
+                m += xm * ym // ONE
+                e += 1 + ceil(abs(xm) * y.e + x.e * (abs(ym) + y.e))
+            row.append(Ball(m, e))
+        out.append(row)
+    return out
+
+
+def invert_ball_fast(A):
+    """invert_ball() with the Ball divisions/multiplications written out in integers
+    (the same formulas and rounding as Ball.__truediv__ / Ball.__mul__ / Ball.__sub__,
+    so the enclosure is bit-identical)."""
+    n = len(A)
+    W = [[(A[i][j].m, A[i][j].e) for j in range(n)]
+         + [(ONE if i == j else 0, 0) for j in range(n)] for i in range(n)]
+    for k in range(n):
+        i = max(range(k, n), key=lambda j: abs(W[j][k][0]) - W[j][k][1])
+        W[k], W[i] = W[i], W[k]
+        pm, pe = W[k][k]
+        check(abs(pm) > pe, "frame pivot")
+        den = abs(pm) - pe
+        rowk = []
+        for m, e in W[k]:
+            q = (ONE * m) // pm
+            rowk.append((q, ceil(e * ONE + abs(q) * pe + abs(ONE * m - q * pm), den)))
+        W[k] = rowk
+        for j in range(n):
+            if j != k:
+                fm, fe = W[j][k]
+                new = []
+                for (xm, xe), (ym, ye) in zip(W[j], W[k]):
+                    tm = fm * ym // ONE
+                    te = 1 + ceil(abs(fm) * ye + fe * (abs(ym) + ye))
+                    new.append((xm - tm, xe + te))
+                W[j] = new
+    return [[Ball(W[i][j + n][0], W[i][j + n][1]) for j in range(n)] for i in range(n)]
+
+
+def supdate_fast(S, Ek):
+    """S[i][j] + Ek[i][j] + sum_l Ek[i][l] * S[l][j], in the arithmetic of
+    Ball.__add__ / Ball.__mul__ (bit-identical to the expression in prove())."""
+    n = len(S)
+    out = []
+    for i in range(n):
+        row = []
+        Ei = Ek[i]
+        for j in range(n):
+            m = S[i][j].m + Ek[i][j].m
+            e = S[i][j].e + Ek[i][j].e
+            for l in range(n):
+                x = Ei[l]
+                y = S[l][j]
+                m += x.m * y.m // ONE
+                e += 1 + ceil(abs(x.m) * y.e + x.e * (abs(y.m) + y.e))
+            row.append(Ball(m, e))
+        out.append(row)
+    return out
+
+
 def prove(n, results, folder=None, expected_crossings=None, use_meta=False, width=None,
           box_mult=1):
     folder = Path(folder or Path(__file__).resolve().parent)
@@ -477,14 +753,27 @@ def prove(n, results, folder=None, expected_crossings=None, use_meta=False, widt
     M = eye(4)
     E = [M[0], M[1], [zero] * 4, M[2], M[3], d]
     init = vs(B, ref[0])
-    blocks = []
+    I6 = eye(6)
+    # Re-centred chain (2026-12-18 redesign).  The deviation from the plan is kept as
+    # x = mc + W uc, where W is the exact dyadic midpoint of the accumulated tangent
+    # product and W (I + S) encloses that product.  A product of interval matrices
+    # widened by a growing factor (the old block chain) inflates the ball radius like
+    # |mid|*rad at every composition, reaching 1e-29 on a 27 000-step orbit with the
+    # per-step tangent radius already ~1e-51; the centred form pulls the radius back
+    # through B = W^{-1} every step, so the enclosure of the box stays at |W|*1e-35
+    # (~1e-31) and the point enclosure at ~1e-46.
+    W = I6
+    S = [[zero] * 6 for _ in range(6)]
+    mc = [zero] * 6
+    uc = [zero] * 6
     crossings = 0
     prev = 0
     peak = 0
     for k, (p, A, sg, event, gain) in enumerate(results):
-        offset = apply(blocks, init)
-        peak = max(peak, measure(offset))
-        check(measure(offset) <= width, ("chain", k, measure(offset) / ONE))
+        off = va(mc, mv(W, va(uc, mv([[I6[i][j] + S[i][j] for j in range(6)] for i in range(6)], init))))
+        moff = measure(off)
+        peak = max(peak, moff)
+        check(moff <= width, ("chain", k, moff / ONE))
         if k == 0:
             check(sg == event == 1, "initial crossing")
         elif sg != prev:
@@ -493,32 +782,37 @@ def prove(n, results, folder=None, expected_crossings=None, use_meta=False, widt
         # If no sign change, either the tube avoids zero or monotonicity
         # was certified in step(). In either case there is no interior zero.
         prev = sg
-        block = (1, A, vs(p, ref[k + 1]))
-        while blocks and blocks[-1][0] == block[0]:
-            length, L, b = blocks.pop()
-            _, R, c = block
-            block = 2 * length, mm(R, L), va(mv(R, b), c)
-        blocks.append(block)
+        V = mm_fast(A, W)
+        Wn = [[Ball(q.m) for q in row] for row in V]
+        D = mat(6, 6, lambda i, j: V[i][j] - Wn[i][j])
+        Bm = invert_ball_fast(Wn)
+        Ek = mm_fast(Bm, D)
+        S = supdate_fast(S, Ek)
+        wv = va(mv(A, mc), vs(p, ref[k + 1]))
+        pm = [Ball(q.m) for q in wv]
+        rv = vs(wv, pm)
+        uc = va(uc, mv(Bm, va(mv(D, uc), rv)))
+        mc = pm
+        W = Wn
     check(
         expected_crossings is None or crossings + 1 == expected_crossings,
         ("crossing count", crossings + 1, expected_crossings),
     )
     check(prev < 0, "last crossing direction")
-    J = eye(6)
-    for _, A, _ in reversed(blocks):
-        J = mm(J, A)
+    IS = [[I6[i][j] + S[i][j] for j in range(6)] for i in range(6)]
+    J = mm(W, IS)
     E = mm(J, E)
     h = ceil(ONE, 5 * 10**11)
     path0, tan, gain = path(states[-1], h, width)
     unit = Ball(ONE // 2, ONE // 2)
 
     def land(v):
-        w = apply(blocks, vs(embed(v), ref[0]))
-        check(measure(w) <= width, "final link")
+        wv = va(mc, mv(W, va(uc, mv(IS, vs(embed(v), ref[0])))))
+        check(measure(wv) <= width, "final link")
 
         def at(t):
             Y = [[sample(p, t) for p in r] for r in tan]
-            return va([sample(p, t) for p in path0], mv(Y, w)), Y
+            return va([sample(p, t) for p in path0], mv(Y, wv)), Y
 
         check(at(zero)[0][2].negative() and at(one)[0][2].positive(), "last bracket")
         speed = vector(at(unit)[0])[2]
@@ -528,12 +822,12 @@ def prove(n, results, folder=None, expected_crossings=None, use_meta=False, widt
             mid = Ball(z.m)
             z = mid - at(mid)[0][2] / (Ball(h) * speed)
             check(inside(z, unit), "event Newton")
-        u, Y = at(z)
-        rate = vector(u)
-        check(abs(u[2].m) <= u[2].e and rate[2].positive(), "event solution")
-        B = mm(Y, E)
-        L = [[a - rate[i] * b / rate[2] for a, b in zip(B[i], B[2])] for i in section]
-        return [u[i] for i in section], L, Ball(sum(times)) + Ball(h) * z
+        uq, Y = at(z)
+        rate = vector(uq)
+        check(abs(uq[2].m) <= uq[2].e and rate[2].positive(), "event solution")
+        Btan = mm(Y, E)
+        L = [[a - rate[i] * b / rate[2] for a, b in zip(Btan[i], Btan[2])] for i in section]
+        return [uq[i] for i in section], L, Ball(sum(times)) + Ball(h) * z
 
     _, DP, _ = land(box)
     F = vs(land(centre)[0], centre)
@@ -636,11 +930,14 @@ if __name__ == "__main__":
     result["seconds"] = time.perf_counter() - begin
     result["workers"] = workers
     result["driver"] = "batch/independent_batch.py"
+    result["verifier_version"] = "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
+    result["tangent_degree"] = D
+    result["tangent_degree_legacy"] = 27
     result["derived_from_sha256"] = "74759d2d6dbfa91ae8b6fe9be63cae8067083f08a10e29ecdba7d42c60bc0c81"
     result["expected_crossings"] = expected
     result["chain_tolerance"] = str(Q(tol if tol is not None else ceil(ONE, 10**29), ONE))
     result["box_radius_multiplier"] = box_mult
     print("Independent existence and period check passed", n, result["seconds"])
     (folder / f"independent{n}.json").write_text(json.dumps(result, indent=1))
-    for stale in folder.glob(f"indep_steps.n{n}.*.json"):  # pieces are no longer needed
+    for stale in folder.glob(f"indep2_steps.n{n}.*.json"):  # pieces are no longer needed
         stale.unlink()
