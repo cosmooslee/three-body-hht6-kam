@@ -331,6 +331,20 @@ DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https:
   stage ④ closes **106 of 110** (rows 10, 412, 685, 644 undetermined) — all four new rows pass
   32/32 — and stage ① closes 4 and refuses **106**, including all four new rows (1e-29 chain breaks
   at steps 8,836–11,689, deviations 1.0055e-29–1.0260e-29). No priority claim is made.
+* **Independent stage-① re-check finished (19 December): 110 of 110 orbits pass.** The separate
+  235-bit verifier `batch/independent_batch.py` was redesigned (v2-2026-12-18: the variational
+  equation uses the tube-free polynomial Jacobian `A₀ = h Df(P(z))` with tangent degree D=45, the
+  chain is kept in a re-centred frame `x = mc + W·uc` with Ball arithmetic, and the tube/P dual
+  Jacobian evaluation is merged into one pass, bit-identical in output) and re-ran all 110
+  certified orbits. The delivered 1e-35 Krawczyk box and 1e-29 chain tolerance are unchanged and
+  no test was weakened (every row: `box_radius_multiplier` 1, `chain_tolerance` 1e-29): **110 pass,
+  0 refused, 0 unrun**, 2,001,316 steps in total. Largest contraction **3.344e-24** (row 358,
+  minimum 2.656e-30 at row 4); largest peak deviation **1.9076e-30** (row 698, inside the 1e-35
+  box within 1e5×); largest K_distance **5.72e-44** (row 4). Stage ④ stays at **106 of 110**
+  (rows 10, 412, 685, 644 undetermined). The earlier 106 stage-① refusals came from that
+  verifier's own arithmetic (tube-inflated variational Jacobian, tangent degree 27), not from the
+  orbits, and are superseded (`batch_results/INDEPENDENT_CHECK.json`,
+  `out/BATCH_CERTIFICATION_PROGRESS.md` §6.18).
 * **`fast_engine/` — the same arithmetic, 1.8–2× faster.** `fast_engine/` is a copy of the delivered
   pipeline with the spatial jet recursion (`fixed`) and the time recursion (`Series`) rewritten
   against the same FLINT 3.6.0 `arb`/`acb` C API that python-flint itself uses, plus a binary local-jet
@@ -693,7 +707,10 @@ stage. Row 927 left this list in batch 5: it had failed **stage ①**, not ④ �
 stages without changing a single step position. Certificates keep the per-stage verdicts, so these are
 "twist not closed", not "orbit unstable".
 
-Independent stage-① status of the certified rows (see the bullets at the top):
+Independent stage-① status of the certified rows (see the bullets at the top). **Under the v2
+verifier of 18–19 December every one of the 110 rows now closes stage ①** (0 refused, 0 unrun;
+status bullet above and §6.18 of the report). The table below is kept as the record of the
+earlier verifier's refusals (its tube-inflated variational Jacobian and tangent degree 27):
 
 | status | rows |
 |---|---|
@@ -758,16 +775,16 @@ the product of the s₂ margin and the cubic jet radius, which the float screen 
   enclosed cubic return jet; the verifier checks the normal-form algebra, not the provenance
   of that jet. The weakest link named in v1.0.0 is the row 6 cubic jet with maximum
   coefficient radius `4.43×10⁻⁷`.
-* **The batch stage ① is the primary Krawczyk image only — and the independent one refuses
-  27 of the 30 orbits at 235 bit (20 of 30 remain refused or untested after the 400-bit
-  rerun).** `batch/independent_batch.py` (separate 235-bit fixed-point
-  arithmetic, own Taylor models, Gronwall and Krawczyk) now runs per batch row, but it fixes
-  the Krawczyk box at the delivered 10⁻³⁵ while its own enclosure of `K` is wider than that
-  box for any chain longer than a few thousand steps; the refusal ratios (1.08 … 9.0×10¹¹)
-  and the chain tolerance used per orbit are recorded in `batch_results/INDEPENDENT_CHECK.json`.
-  Stage ④ is the part that survives independently for 29 of 30 orbits. The two Krawczyk
-  enclosures are different implementations of the same test, so the disagreement is about
-  arithmetic width and the box radius, not a re-derivation of the certificates.
+* **Independent stage ① closes all 110 orbits under the redesigned v2 verifier (18–19 December), and
+  stage ④ survives independently for 106 of the 110.** `batch/independent_batch.py` (separate
+  235-bit fixed-point arithmetic, own Taylor models, Gronwall and Krawczyk) now fixes neither
+  tolerance: the delivered 1e-35 Krawczyk box and 1e-29 chain tolerance are unchanged and every
+  row passes with them (0 refused, 0 unrun, 2,001,316 steps). The redesign is arithmetic only
+  (tube-free polynomial variational Jacobian to degree D=45, re-centred frame chain, merged
+  dual evaluation); its earlier version refused 106 rows because its own enclosure of `K` was
+  wider than the box, a limit of that arithmetic rather than of the orbits. The two Krawczyk
+  enclosures are different implementations of the same test, so the agreement is an independent
+  re-derivation, not a shared computation.
 * **Row 2 is not claimed.** It is used as a cross-check only. Row 6's closest approach is
   `0.3605`; the often-quoted `0.079` belongs to Moth I.
 
@@ -819,10 +836,10 @@ tree) or at the repository root (this layout), and the catalogue at `data/ics_97
 | `kam/local.py`, `kam/ring.py`, `kam/algebra.py`, `kam/series.py` | propagation core |
 | `plan.py build.py verify.py check_events.py catalogue.py finish.py` | the v1.0.0 four-stage pipeline |
 | `batch_prove.py` | batch runner: row → four stages → certificate |
-| `batch/` | `plan.py build.py verify.py check_events.py finish.py` (row-independent ports), `screen_all.py`, `merge_screening.py`, `summarize.py`, `screen.py` (legacy 55-row survey), `independent_batch.py` and `verify_independent_all.py` (independent ①/④ driver) |
+| `batch/` | `plan.py build.py verify.py check_events.py finish.py` (row-independent ports), `screen_all.py`, `merge_screening.py`, `summarize.py`, `screen.py` (legacy 55-row survey), `independent_batch.py` (independent ①, v2-2026-12-18: tube-free variational polynomial D=45, re-centred frame chain, dual-evaluation merge) and `verify_independent_all.py` (independent ①/④ driver) |
 | `batch_results/HHT_rowNNN.json` | per-orbit certificates (40: 29 certified, 10 twist-not-closed, 1 stage-1 chain-width refusal) |
 | `batch_results/BATCH_SUMMARY.json` | machine-readable summary of batches 1–6 + independent-check counts |
-| `batch_results/INDEPENDENT_CHECK.json` | independent ①/④ result for all 30 certified orbits, refusals and tolerances recorded |
+| `batch_results/INDEPENDENT_CHECK.json` | independent ①/④ result for all 110 certified orbits: stage ① 110/110 pass (v2-2026-12-18 verifier), stage ④ 106/110, tolerances recorded |
 | `batch_results/STAGE4_INDEX.json` | per orbit: spectrum margin, degree-3 jet relative half-width, `det D` width — the two measured conditions behind the stage-④ outcome |
 | `batch_results/RETRY_row003.json` | batch-6 retry of row 3: width-invariance measurement, box-radius limits, why stage ④ still does not close |
 | `batch_results/independent/` | output evidence of the independent verifiers |

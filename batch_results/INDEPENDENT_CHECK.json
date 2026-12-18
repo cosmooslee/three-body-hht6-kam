@@ -1,9 +1,9 @@
 {
  "author": "Dongkeun Lee",
- "updated": "2026-12-18",
- "stage1_verifier": "batch/independent_batch.py (from astra_delivery/HHT6/independent.py, unmodified arithmetic)",
+ "updated": "2026-12-19",
+ "stage1_verifier": "batch/independent_batch.py, v2-2026-12-18 (tube-free variational polynomial D=45, re-centred frame chain, dual-evaluation merge (bit-identical); derived from astra_delivery/HHT6/independent.py; delivered 1e-35 Krawczyk box and 1e-29 chain tolerance unchanged)",
  "stage4_verifier": "astra_delivery/HHT6/verify_twist.py, run(n, folder)",
- "note": "Independent checks of every CERTIFIED batch orbit (109 batch rows plus row 6 of the v1.0.0 package = 110). Stage 1 re-proves existence, uniqueness, crossings and the reduced period; stage 4 re-derives the cubic twist from the delivered jet in a real-symplectic formulation. Neither verifier imports producer code. Batch 19 ran stage 4 on its four certified rows (929, 940, 705, 706) and all four pass 32/32; rows 249 and 250 stop at stage 4 in their certificates and are not part of this independent set. Stage 1 generated the 235-bit chain for the same four rows and every one refuses the 1e-29 chain: 929 at step 8 836 (1.0241e-29), 940 at 10 110 (1.0260e-29), 705 at 10 447 (1.0170e-29) and 706 at 11 689 (1.0055e-29); the same orbits close with Krawczyk ratios 1.1e-7 to 2.8e-5 at the 1e-35 box in the producer certificate. A stage-1 refusal is a recorded refusal of the 235-bit fixed-point chain, not a pass and not evidence against the orbit. Stage 4 now passes 106 of 110 with four undetermined (rows 10, 412, 685, 644); stage 1 passes 4 of 110 (rows 1, 6, 7, 11), refuses 106, leaves 0 unrun.",
+ "note": "Independent checks of every CERTIFIED batch orbit (109 batch rows plus row 6 of the v1.0.0 package = 110). Stage 1 re-proves existence, uniqueness, crossings and the reduced period with a separate 235-bit fixed-point implementation (neither verifier imports producer code); stage 4 re-derives the cubic twist from the delivered jet in a real-symplectic formulation. Stage 1 passes 110 of 110 rows (re-run 2026-12-18/19 with the redesigned v2 verifier described in stage1_note); stage 4 passes 106 of 110, with rows 10, 412, 685 and 644 undetermined.",
  "rows": {
   "1": {
    "row": 1,
@@ -14,10 +14,15 @@
     "crossings": 6,
     "certificate_crossings": 6,
     "period_inside_claim": true,
-    "norm_bound": "53261881302801706536911337157432480685631228315114250396501587/55213970774324510299478046898216203619608871777363092441300193790394368",
-    "K_distance": "532618978972864658483300177/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "norm_bound": "122493920861464767221437611763071118738909/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "1793736707476251871/55213970774324510299478046898216203619608871777363092441300193790394368",
     "steps": 311,
-    "seconds": 0.8
+    "seconds": 7.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.874125091428972e-30,
+    "peak_deviation": "212175618160385062820560664398032966961/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -37,11 +42,15 @@
     "crossings": 42,
     "certificate_crossings": 42,
     "period_inside_claim": true,
-    "norm_bound": "48863484956702962091169159728669388576261881304208219740755741171787/55213970774324510299478046898216203619608871777363092441300193790394368",
-    "K_distance": "244317428158686250292979620030495/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "norm_bound": "1534169610208462361155071317887854965704675/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "21950423459445960906807/27606985387162255149739023449108101809804435888681546220650096895197184",
     "steps": 2320,
-    "seconds": 46.5,
-    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368"
+    "seconds": 51.0,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.778589528507301e-29,
+    "peak_deviation": "159106447487116365938830835903233638313/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -61,11 +70,15 @@
     "crossings": 48,
     "certificate_crossings": 48,
     "period_inside_claim": true,
-    "norm_bound": "2776762857357752838788716612759697776620432965569698409621249313782565/55213970774324510299478046898216203619608871777363092441300193790394368",
-    "K_distance": "14020434124430112253460548842548707/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "norm_bound": "144729481618777318603367577139940158510525907/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "1092975338221638522009337/55213970774324510299478046898216203619608871777363092441300193790394368",
     "steps": 2737,
-    "seconds": 56.2,
-    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368"
+    "seconds": 60.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.621247477569194e-27,
+    "peak_deviation": "9744237405411213389607975912844632981871/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -81,10 +94,19 @@
    "work": "batch_results/work/row035",
    "source": "batch_results/HHT_row035.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '10302.393354770606')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 102,
+    "certificate_crossings": 102,
+    "period_inside_claim": true,
+    "norm_bound": "8764043041486266947820089419692883809136373/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "K_distance": "1962990451951229165761875/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 5527,
+    "seconds": 121.6,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.2698297794675842e-27,
+    "peak_deviation": "14625352087953383795711802391693560853717/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -100,10 +122,19 @@
    "work": "batch_results/work/row002",
    "source": "batch_results/HHT_row002.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '4.673628730874005')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 16,
+    "certificate_crossings": 16,
+    "period_inside_claim": true,
+    "norm_bound": "139739277250465803074967870060604620537849/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "K_distance": "200108363516117125233169/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 1362,
+    "seconds": 30.0,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.024694479179854e-29,
+    "peak_deviation": "5618965906858623485524942679591883968253/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -119,10 +150,19 @@
    "work": "batch_results/work/row010",
    "source": "batch_results/HHT_row010.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '1.0752867843755272')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 48,
+    "certificate_crossings": 48,
+    "period_inside_claim": true,
+    "norm_bound": "789382445129681521767335445920813034199702909/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "K_distance": "1041820621860076006616970135/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 2744,
+    "seconds": 60.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.2874861099372583e-25,
+    "peak_deviation": "10007326662795711254533084175467154886545/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": false,
@@ -149,10 +189,19 @@
    "work": "batch_results/work/row041",
    "source": "batch_results/HHT_row041.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '12242.591481679456')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 102,
+    "certificate_crossings": 102,
+    "period_inside_claim": true,
+    "norm_bound": "8383772341603162753724243920470253380309019231/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "2225571476187871948415507/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 5477,
+    "seconds": 121.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.518415035910036e-25,
+    "peak_deviation": "3236356903701931915944400153060724896753/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -168,10 +217,19 @@
    "work": "batch_results/work/row036",
    "source": "batch_results/HHT_row036.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '980.653318387587')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 102,
+    "certificate_crossings": 102,
+    "period_inside_claim": true,
+    "norm_bound": "68125197272595130329429142948859502526887077/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "1069898240161825205810263/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 5479,
+    "seconds": 131.0,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.4676796947295293e-27,
+    "peak_deviation": "2951696878127855947442608947869296018447/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -187,10 +245,19 @@
    "work": "batch_results/work/row037",
    "source": "batch_results/HHT_row037.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '764.8860536952047')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 102,
+    "certificate_crossings": 102,
+    "period_inside_claim": true,
+    "norm_bound": "108159539248993589128200614451932403572430133/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "929410741489275567042477/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 5479,
+    "seconds": 123.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.958916153505296e-27,
+    "peak_deviation": "2935845029034273366099139725478915276803/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -206,10 +273,19 @@
    "work": "batch_results/work/row040",
    "source": "batch_results/HHT_row040.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '24737.365218368333')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 102,
+    "certificate_crossings": 102,
+    "period_inside_claim": true,
+    "norm_bound": "4521215756441062236972290152080415987645606327/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "215489390598516334258279/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 5486,
+    "seconds": 120.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.188535787293003e-26,
+    "peak_deviation": "2536641570104159901902047292473940734409/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -225,10 +301,19 @@
    "work": "batch_results/work/row034",
    "source": "batch_results/HHT_row034.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '21384.137161837163')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 102,
+    "certificate_crossings": 102,
+    "period_inside_claim": true,
+    "norm_bound": "208314631271006633058273854250392605894787753/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "5837287298827408079489107/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 5528,
+    "seconds": 121.7,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.7728608964287114e-27,
+    "peak_deviation": "1655360920990744435825646779554800230635/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -244,10 +329,19 @@
    "work": "batch_results/work/row072",
    "source": "batch_results/HHT_row072.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '106.27639208370009')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 144,
+    "certificate_crossings": 144,
+    "period_inside_claim": true,
+    "norm_bound": "4540422747759865239375892333721586076330315/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "114296888002368215728555/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 7628,
+    "seconds": 48.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.223322257183581e-29,
+    "peak_deviation": "13530457107642218995881137835645583061239/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -263,10 +357,19 @@
    "work": "batch_results/work/row105",
    "source": "batch_results/HHT_row105.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '657407.2889082463')",
-    "chain_tolerance": "1e-28",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 186,
+    "certificate_crossings": 186,
+    "period_inside_claim": true,
+    "norm_bound": "410932910512510970097608281989950540692477/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "9820233507202758285011/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "steps": 10453,
+    "seconds": 230.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 7.44255312105903e-30,
+    "peak_deviation": "7548288610310630902735111414987080606709/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -282,10 +385,19 @@
    "work": "batch_results/work/row163",
    "source": "batch_results/HHT_row163.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '1880672.4346018678')",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 228,
+    "certificate_crossings": 228,
+    "period_inside_claim": true,
+    "norm_bound": "74652203462026050163824024835061644884255161/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "483593579424895281311905/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 13188,
+    "seconds": 290.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.3520527941587688e-27,
+    "peak_deviation": "10977333133641770136436358633979374469953/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -301,10 +413,19 @@
    "work": "batch_results/work/row162",
    "source": "batch_results/HHT_row162.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '79683.27963284357')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 228,
+    "certificate_crossings": 228,
+    "period_inside_claim": true,
+    "norm_bound": "83388189745860029328581384487602785052180771/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "789570909013924161555389/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 13237,
+    "seconds": 291.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.5102733706056338e-27,
+    "peak_deviation": "2321039519809200777803550578227917147449/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -320,10 +441,19 @@
    "work": "batch_results/work/row212",
    "source": "batch_results/HHT_row212.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '5075865.572123867')",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 258,
+    "certificate_crossings": 258,
+    "period_inside_claim": true,
+    "norm_bound": "5598582522470871620691913820579092369402705/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "9728611232429704971109795/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 14614,
+    "seconds": 124.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.013979332396487e-28,
+    "peak_deviation": "27454341895296521517213114488046578218019/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -339,10 +469,19 @@
    "work": "batch_results/work/row240",
    "source": "batch_results/HHT_row240.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '24298.250796329907')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 270,
+    "certificate_crossings": 270,
+    "period_inside_claim": true,
+    "norm_bound": "11450049344039327301415040986987665088808347/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "204337366149238432207637/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 14876,
+    "seconds": 168.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.295037783708036e-28,
+    "peak_deviation": "5646553048406425325383509264965199475517/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -358,10 +497,19 @@
    "work": "batch_results/work/row309",
    "source": "batch_results/HHT_row309.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '1225540059.3096886')",
-    "chain_tolerance": "1e-25",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 312,
+    "certificate_crossings": 312,
+    "period_inside_claim": true,
+    "norm_bound": "12398117249597222934031588230557951578128837/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "2923694165410179042775371/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 16773,
+    "seconds": 249.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.981869679521452e-28,
+    "peak_deviation": "37686620026546363737979346572790585907079/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -377,10 +525,19 @@
    "work": "batch_results/work/row308",
    "source": "batch_results/HHT_row308.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '428903164.08043337')",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 312,
+    "certificate_crossings": 312,
+    "period_inside_claim": true,
+    "norm_bound": "1358370876652321071570175488800944338332266397/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "2058685641563539492135655/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 17234,
+    "seconds": 201.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 9.84077658319034e-26,
+    "peak_deviation": "16173291284549865835971053954639488265425/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -396,10 +553,19 @@
    "work": "batch_results/work/row546",
    "source": "batch_results/HHT_row546.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '2043287519.3981068')",
-    "chain_tolerance": "1e-24",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 402,
+    "certificate_crossings": 402,
+    "period_inside_claim": true,
+    "norm_bound": "16676031800076378631952943310124772283165657/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "4939751387114457745260695/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 23683,
+    "seconds": 59.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 6.040511691592025e-28,
+    "peak_deviation": "5659818569403905682855597125271438596305/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -415,10 +581,19 @@
    "work": "batch_results/work/row107",
    "source": "batch_results/HHT_row107.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '2321213.3251151913')",
-    "chain_tolerance": null,
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 186,
+    "certificate_crossings": 186,
+    "period_inside_claim": true,
+    "norm_bound": "199922916009089498893056510275456706873912509/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "K_distance": "1436808763739687096394401/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 10091,
+    "seconds": 61.7,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.896700428610467e-26,
+    "peak_deviation": "6866186544703874597591358768669181650689/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -434,10 +609,19 @@
    "work": "batch_results/work/row191",
    "source": "batch_results/HHT_row191.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '27149390.00361154')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 246,
+    "certificate_crossings": 246,
+    "period_inside_claim": true,
+    "norm_bound": "20667133534416929070799956598798464209306213/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "124633927608340595663301/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 13868,
+    "seconds": 68.0,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 7.486197150677494e-28,
+    "peak_deviation": "4753191209876042172422005873705431203191/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -453,10 +637,19 @@
    "work": "batch_results/work/row261",
    "source": "batch_results/HHT_row261.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '1664385.5616411893')",
-    "chain_tolerance": "1e-28",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 288,
+    "certificate_crossings": 288,
+    "period_inside_claim": true,
+    "norm_bound": "113827510078495227041359188478208710055478267/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "183698027113375342801949/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "steps": 15538,
+    "seconds": 286.7,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 4.123141606451064e-27,
+    "peak_deviation": "34708816242225718848862685476041976003029/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -472,10 +665,19 @@
    "work": "batch_results/work/row192",
    "source": "batch_results/HHT_row192.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '5553358.7562008025')",
-    "chain_tolerance": "1e-28",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 246,
+    "certificate_crossings": 246,
+    "period_inside_claim": true,
+    "norm_bound": "1529622506787644778427218305716932628509726519/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "819546944167959214399357/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "steps": 13319,
+    "seconds": 293.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.770354106643869e-26,
+    "peak_deviation": "28745482443995269257439166751766288314595/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -491,10 +693,19 @@
    "work": "batch_results/work/row195",
    "source": "batch_results/HHT_row195.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '63517847.5062027')",
-    "chain_tolerance": "1e-28",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 246,
+    "certificate_crossings": 246,
+    "period_inside_claim": true,
+    "norm_bound": "2863435081257581713799757797109465308659804377/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "2692545714902620442233453/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 13725,
+    "seconds": 27.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.03721396635691e-25,
+    "peak_deviation": "2371992823972704282343119078491313599425/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -510,10 +721,19 @@
    "work": "batch_results/work/row262",
    "source": "batch_results/HHT_row262.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '2039218.4627943465')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 288,
+    "certificate_crossings": 288,
+    "period_inside_claim": true,
+    "norm_bound": "61168676514000589182301017337251104932605031/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "574748961447420595977291/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 15535,
+    "seconds": 222.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.215695616749416e-27,
+    "peak_deviation": "9821339791611440332731752168866717305619/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -529,10 +749,19 @@
    "work": "batch_results/work/row927",
    "source": "batch_results/HHT_row927.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '95651330046.3199')",
-    "chain_tolerance": "1e-22",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 510,
+    "certificate_crossings": 510,
+    "period_inside_claim": true,
+    "norm_bound": "1625493894897199248184714430400990262826106307/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "5302564669818745730220443/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 27597,
+    "seconds": 145.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.9439902113562227e-26,
+    "peak_deviation": "17400110451688341944856745698321017674671/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -548,10 +777,19 @@
    "work": "batch_results/work/row926",
    "source": "batch_results/HHT_row926.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '896835028248.3059')",
-    "chain_tolerance": "1e-22",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 510,
+    "certificate_crossings": 510,
+    "period_inside_claim": true,
+    "norm_bound": "53314306905113776307800049930538857185624131/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "860850260360778533920541/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 28462,
+    "seconds": 246.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.9311890145711413e-27,
+    "peak_deviation": "7231804723667097389462509916311849380239/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -567,10 +805,19 @@
    "work": "batch_results/work/row004",
    "source": "batch_results/HHT_row004.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '276047185.7390067')",
-    "chain_tolerance": null,
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 28,
+    "certificate_crossings": 28,
+    "period_inside_claim": true,
+    "norm_bound": "9164115630716376147336857045966857999975/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "K_distance": "12334244022901798405827799/215679573337205118357336120696157045389097155380324579848828881993728",
+    "steps": 2233,
+    "seconds": 49.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.655593286176869e-30,
+    "peak_deviation": "628024334346829778178896057539148725903/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -586,10 +833,19 @@
    "work": "batch_results/work/row196",
    "source": "batch_results/HHT_row196.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '28550360.26985796')",
-    "chain_tolerance": "1e-28",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 246,
+    "certificate_crossings": 246,
+    "period_inside_claim": true,
+    "norm_bound": "1631628084034893677599977674894839771520317359/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "36717469671733657945878143/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 13235,
+    "seconds": 291.0,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 5.910200122008359e-26,
+    "peak_deviation": "12556235080880676242696507036634031187745/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -605,10 +861,19 @@
    "work": "batch_results/work/row313",
    "source": "batch_results/HHT_row313.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '620479818.7978576')",
-    "chain_tolerance": "1e-25",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 312,
+    "certificate_crossings": 312,
+    "period_inside_claim": true,
+    "norm_bound": "63827644863271613417362467819119595151352705/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "1107079686765076407634143/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 16580,
+    "seconds": 165.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.15600533647822e-27,
+    "peak_deviation": "17759190447388364541087514605929670207925/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -624,10 +889,19 @@
    "work": "batch_results/work/row353",
    "source": "batch_results/HHT_row353.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '2260711221.221261')",
-    "chain_tolerance": "1e-25",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 330,
+    "certificate_crossings": 330,
+    "period_inside_claim": true,
+    "norm_bound": "83512806439413236424767533708632434037983093/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "2490551980294869049243497/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 17622,
+    "seconds": 36.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 6.050121392699994e-27,
+    "peak_deviation": "17106982437686518671979934732091059356281/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -643,10 +917,19 @@
    "work": "batch_results/work/row071",
    "source": "batch_results/HHT_row071.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '172.1350304245006')",
-    "chain_tolerance": null,
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 144,
+    "certificate_crossings": 144,
+    "period_inside_claim": true,
+    "norm_bound": "117431731457040113969043321184822589025584191/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "28136317142781209593627/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "steps": 7849,
+    "seconds": 175.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.50739258996732e-27,
+    "peak_deviation": "2738884793725354589602302362408428532409/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -662,10 +945,19 @@
    "work": "batch_results/work/row300",
    "source": "batch_results/HHT_row300.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '1463913057.3617594')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 306,
+    "certificate_crossings": 306,
+    "period_inside_claim": true,
+    "norm_bound": "179964178365631476592748873842481090944861259/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "845892942982323523950197/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 16463,
+    "seconds": 84.7,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.259395689927776e-27,
+    "peak_deviation": "19787976998569713643481349536183123201829/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -681,10 +973,19 @@
    "work": "batch_results/work/row351",
    "source": "batch_results/HHT_row351.json",
    "stage1": {
-    "ok": false,
-    "error": "('chain', 16539, 1.0003350822479232e-26)",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 330,
+    "certificate_crossings": 330,
+    "period_inside_claim": true,
+    "norm_bound": "960563359457306591147293062942183608923986341/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "634789973320175460619939/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "steps": 17626,
+    "seconds": 154.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.4794214072500136e-26,
+    "peak_deviation": "9377854019492028964673782024712372644493/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -700,10 +1001,19 @@
    "work": "batch_results/work/row352",
    "source": "batch_results/HHT_row352.json",
    "stage1": {
-    "ok": false,
-    "error": "chain refused at 1e-29 (link 16,349, 1.048e-29), 1e-28 (link 16,478, 1.025e-28) and 1e-27 (link 16,681, 1.061e-27); at 1e-26 the chain closes and the Krawczyk test refuses: K radius / box radius = 1.722e+09",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": 1
+    "ok": true,
+    "crossings": 330,
+    "certificate_crossings": 330,
+    "period_inside_claim": true,
+    "norm_bound": "2108056115529889142097274100611648820374478369/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "954851993589680718957339/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 18079,
+    "seconds": 78.7,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.527190372991738e-25,
+    "peak_deviation": "14285658359860407147381388304836643452571/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -719,10 +1029,19 @@
    "work": "batch_results/work/row350",
    "source": "batch_results/HHT_row350.json",
    "stage1": {
-    "ok": false,
-    "error": "chain refused at 1e-29 (link 16,451, 1.0200e-29), 1e-28 (link 16,534, 1.0502e-28) and 1e-27 (link 17,189, 1.0117e-27); at 1e-26 the chain closes and the Krawczyk test refuses: K radius / box radius = 5.343e+08",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": 1
+    "ok": true,
+    "crossings": 330,
+    "certificate_crossings": 330,
+    "period_inside_claim": true,
+    "norm_bound": "1804156000702618803475184523376584449895438513/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "482408916554545401650791/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 18102,
+    "seconds": 206.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.30702862004019e-25,
+    "peak_deviation": "975527036103535736086426245474049516193/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -738,10 +1057,19 @@
    "work": "batch_results/work/row406",
    "source": "batch_results/HHT_row406.json",
    "stage1": {
-    "ok": false,
-    "error": "chain refused at 1e-29 (link 12,508, 1.0486e-29), 1e-28 (link 14,786, 1.0033e-28), 1e-27 (link 16,547, 1.0005e-27) and 1e-26 (link 17,189, 1.0113e-26); at 1e-25 the chain closes and the Krawczyk test refuses: K radius / box radius = 1.825e+09",
-    "chain_tolerance": "1e-25",
-    "box_radius_multiplier": 1
+    "ok": true,
+    "crossings": 348,
+    "certificate_crossings": 348,
+    "period_inside_claim": true,
+    "norm_bound": "123891263523264109998405759606755923820743981/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "909752797936030540750271/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 18739,
+    "seconds": 191.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.975356185096239e-27,
+    "peak_deviation": "11472810537133520082430710199134285189623/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -757,10 +1085,19 @@
    "work": "batch_results/work/row402",
    "source": "batch_results/HHT_row402.json",
    "stage1": {
-    "ok": false,
-    "error": "chain refused at 1e-29 (link 8,504, 1.0143e-29) and 1e-25 (link 18,568, 1.0213e-25); at 1e-24 the chain closes and the Krawczyk test refuses: K radius / box radius = 3.677e+09",
-    "chain_tolerance": "1e-24",
-    "box_radius_multiplier": 1
+    "ok": true,
+    "crossings": 348,
+    "certificate_crossings": 348,
+    "period_inside_claim": true,
+    "norm_bound": "6636573438670570335399639151118404016750434825/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "884832074765269202007507/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 18818,
+    "seconds": 198.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.2019735848733227e-25,
+    "peak_deviation": "43195188209188755928559418112287843294901/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -776,10 +1113,19 @@
    "work": "batch_results/work/row405",
    "source": "batch_results/HHT_row405.json",
    "stage1": {
-    "ok": false,
-    "error": "chain refused at 1e-29 (link 9,457, 1.0161e-29) and 1e-25 (link 17,227, 1.0138e-25); at 1e-24 the chain closes and the Krawczyk test refuses: K radius / box radius = 3.263e+10",
-    "chain_tolerance": "1e-24",
-    "box_radius_multiplier": 1
+    "ok": true,
+    "crossings": 348,
+    "certificate_crossings": 348,
+    "period_inside_claim": true,
+    "norm_bound": "622789351491892233062989327348558478819442397/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "418858358292274080759743/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 19444,
+    "seconds": 260.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.1279561001642368e-26,
+    "peak_deviation": "3788457323336576820029055139360732556525/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -795,10 +1141,19 @@
    "work": "batch_results/work/row401",
    "source": "batch_results/HHT_row401.json",
    "stage1": {
-    "ok": false,
-    "error": "chain refused at 1e-29 (link 8,322, 1.0055e-29), 1e-25 (link 16,556, 1.0123e-25) and 1e-24 (link 18,124, 1.0010e-24); at 1e-23 the chain closes and the Krawczyk test refuses: K radius / box radius = 2.293e+11",
-    "chain_tolerance": "1e-23",
-    "box_radius_multiplier": 1
+    "ok": true,
+    "crossings": 348,
+    "certificate_crossings": 348,
+    "period_inside_claim": true,
+    "norm_bound": "1227857091823768407488661951767843409217921013/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "2786898087877128243225463/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 19572,
+    "seconds": 36.6,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.223815955643502e-26,
+    "peak_deviation": "12900926595357415999442025037222729493331/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -814,10 +1169,19 @@
    "work": "batch_results/work/row511",
    "source": "batch_results/HHT_row511.json",
    "stage1": {
-    "ok": false,
-    "error": "chain refused at 1e-29 (link 10,666, 1.0033e-29); at 1e-25 the chain closes and the Krawczyk test refuses: K radius / box radius = 2.186e+09",
-    "chain_tolerance": "1e-25",
-    "box_radius_multiplier": 1
+    "ok": true,
+    "crossings": 390,
+    "certificate_crossings": 390,
+    "period_inside_claim": true,
+    "norm_bound": "1835096744147307797974916910300838566629883297/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "849577269905123123730051/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 21173,
+    "seconds": 237.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.3236094387195583e-26,
+    "peak_deviation": "1043768970939722713469564861078687851607/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -833,10 +1197,19 @@
    "work": "batch_results/work/row068",
    "source": "batch_results/HHT_row068.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '750.7257153350718')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 144,
+    "certificate_crossings": 144,
+    "period_inside_claim": true,
+    "norm_bound": "102624978730865538497230986684549510813404655/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "57161995482296917908653/1725436586697640946858688965569256363112777243042596638790631055949824",
+    "steps": 7625,
+    "seconds": 168.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.8586777457162708e-27,
+    "peak_deviation": "14920989496924920223724040417603266152603/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -852,10 +1225,19 @@
    "work": "batch_results/work/row067",
    "source": "batch_results/HHT_row067.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '536.4222692296972')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 144,
+    "certificate_crossings": 144,
+    "period_inside_claim": true,
+    "norm_bound": "350512750665674065392699300913635085600090611/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "224895718051364818225713/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 7857,
+    "seconds": 113.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.2696523932260593e-26,
+    "peak_deviation": "1430694948606330362038846030599229441705/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -871,10 +1253,19 @@
    "work": "batch_results/work/row126",
    "source": "batch_results/HHT_row126.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '189202.98290029907')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 204,
+    "certificate_crossings": 204,
+    "period_inside_claim": true,
+    "norm_bound": "2622999002495313452148184410119164646128846109/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "3331822584604714564951913/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 10986,
+    "seconds": 245.6,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 4.750607438136029e-26,
+    "peak_deviation": "26089795390616379494585934626006012092901/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -890,10 +1281,19 @@
    "work": "batch_results/work/row125",
    "source": "batch_results/HHT_row125.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '4936138.583840995')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 204,
+    "certificate_crossings": 204,
+    "period_inside_claim": true,
+    "norm_bound": "8759936416156611794240235004327263331511829717/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "2016244972263421663632933/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "steps": 10988,
+    "seconds": 249.6,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.5865434587128336e-25,
+    "peak_deviation": "25828880500444583550640427822064195648807/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -909,10 +1309,19 @@
    "work": "batch_results/work/row124",
    "source": "batch_results/HHT_row124.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '73101945.38005665')",
-    "chain_tolerance": "1e-28",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 204,
+    "certificate_crossings": 204,
+    "period_inside_claim": true,
+    "norm_bound": "5939809743809860386279001543146322368947516403/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "11711134064379511819285139/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 11064,
+    "seconds": 250.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.0757802165846002e-25,
+    "peak_deviation": "14342802448858573724155314637448008981395/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -928,10 +1337,19 @@
    "work": "batch_results/work/row123",
    "source": "batch_results/HHT_row123.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '152896770.99427596')",
-    "chain_tolerance": "1e-28",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 204,
+    "certificate_crossings": 204,
+    "period_inside_claim": true,
+    "norm_bound": "16942683846942910373489991243327242919461709381/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "32224982112502887367740737/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 11068,
+    "seconds": 247.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.0685501530387237e-25,
+    "peak_deviation": "3423916379199085959244059995693477644191/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -947,10 +1365,19 @@
    "work": "batch_results/work/row200",
    "source": "batch_results/HHT_row200.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '1702797.784733453')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 246,
+    "certificate_crossings": 246,
+    "period_inside_claim": true,
+    "norm_bound": "3167877646098406513163629849552022850754404331/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "558203701411618769005193/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 13017,
+    "seconds": 286.6,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 5.73745666481123e-26,
+    "peak_deviation": "357459553213079006166887830975712566355/862718293348820473429344482784628181556388621521298319395315527974912",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -966,10 +1393,19 @@
    "work": "batch_results/work/row194",
    "source": "batch_results/HHT_row194.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '105182.8442163788')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 246,
+    "certificate_crossings": 246,
+    "period_inside_claim": true,
+    "norm_bound": "851164004446251399997054284693421008039989369/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "7684160662755869507695507/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 13262,
+    "seconds": 291.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.5415736135428572e-26,
+    "peak_deviation": "14693010440093886281452246791194214075629/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -985,10 +1421,19 @@
    "work": "batch_results/work/row199",
    "source": "batch_results/HHT_row199.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '27074116.61877256')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 246,
+    "certificate_crossings": 246,
+    "period_inside_claim": true,
+    "norm_bound": "21157609032539637927325633784005482750315772147/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "341551145309923357135029/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 13326,
+    "seconds": 293.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.8319303494792854e-25,
+    "peak_deviation": "4940059852837390359954003750947023451997/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -1004,10 +1449,19 @@
    "work": "batch_results/work/row193",
    "source": "batch_results/HHT_row193.json",
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '9333756.542459931')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 246,
+    "certificate_crossings": 246,
+    "period_inside_claim": true,
+    "norm_bound": "41736738393406607089430342888436115914481725/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "224381963466130169752737/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 13770,
+    "seconds": 43.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.0236360695010865e-27,
+    "peak_deviation": "10355150889163431821636893025732280096477/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    },
    "stage4": {
     "ok": true,
@@ -1031,10 +1485,19 @@
     "elapsed_ms": 26
    },
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '216545412.35832912')",
-    "chain_tolerance": "1e-27",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 312,
+    "certificate_crossings": 312,
+    "period_inside_claim": true,
+    "norm_bound": "4045169408632984945997597988075599561168729883/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "921998223291158669508431/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 17058,
+    "seconds": 96.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 7.326351196813509e-26,
+    "peak_deviation": "6964109564016911981349291783465873419865/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "358": {
@@ -1050,10 +1513,19 @@
     "elapsed_ms": 23
    },
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '27932025281.808575')",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 330,
+    "certificate_crossings": 330,
+    "period_inside_claim": true,
+    "norm_bound": "1442485576222848153638008429384528361692588441/431359146674410236714672241392314090778194310760649159697657763987456",
+    "K_distance": "4006857426645953573188953/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 17810,
+    "seconds": 113.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.344047732252298e-24,
+    "peak_deviation": "11137708697660634559962665800967883861571/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "403": {
@@ -1069,14 +1541,19 @@
     "elapsed_ms": 17
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 8424, deviation 1.0395e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8424, deviation 1.0395e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 348,
+    "certificate_crossings": 348,
+    "period_inside_claim": true,
+    "norm_bound": "311377930490051633903888342825300931250066737/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "590539640658127570200443/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 19494,
+    "seconds": 162.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.2557908885976952e-26,
+    "peak_deviation": "7447487089156251789206964586827357760345/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "404": {
@@ -1092,14 +1569,19 @@
     "elapsed_ms": 20
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12998, deviation 1.0316e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12998, deviation 1.0316e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 348,
+    "certificate_crossings": 348,
+    "period_inside_claim": true,
+    "norm_bound": "152569251361318053771102314036615111930156793/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "K_distance": "830208457612628055928409/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 18770,
+    "seconds": 107.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.210589084199907e-26,
+    "peak_deviation": "10743120235398881806156738297587893992805/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "411": {
@@ -1115,14 +1597,19 @@
     "elapsed_ms": 20
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 10121, deviation 1.0059e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 10121, deviation 1.0059e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 348,
+    "certificate_crossings": 348,
+    "period_inside_claim": true,
+    "norm_bound": "1180764405673563728859467809927331775212205177/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "754069896038273805040697/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 18796,
+    "seconds": 25.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.554098820385079e-26,
+    "peak_deviation": "14415485134781378358695231131304197790297/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "412": {
@@ -1138,14 +1625,19 @@
     "elapsed_ms": 20
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 16416, deviation 1.0668e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 16416, deviation 1.0668e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 348,
+    "certificate_crossings": 348,
+    "period_inside_claim": true,
+    "norm_bound": "65611136430600169824416827273464474367537705/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "359090588845967882056725/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 18329,
+    "seconds": 171.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.3766135820505243e-27,
+    "peak_deviation": "15785748906549340891892707137897143201567/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "413": {
@@ -1161,14 +1653,19 @@
     "elapsed_ms": 20
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 14577, deviation 1.0219e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 14577, deviation 1.0219e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 348,
+    "certificate_crossings": 348,
+    "period_inside_claim": true,
+    "norm_bound": "14726678620361251443895889286166616216574719417/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "1589038486279493524502859/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 18670,
+    "seconds": 275.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 5.334403019320401e-25,
+    "peak_deviation": "1639354181329695825121932338976808898437/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "414": {
@@ -1184,10 +1681,19 @@
     "elapsed_ms": 21
    },
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '970576111.5757339')",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": null
+    "ok": true,
+    "crossings": 348,
+    "certificate_crossings": 348,
+    "period_inside_claim": true,
+    "norm_bound": "1020176355208902105957295868094587060012313437/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "K_distance": "1632125062084040805500303/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 18317,
+    "seconds": 44.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.956284696505262e-25,
+    "peak_deviation": "30454433912995787009963913314416287279565/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "7": {
@@ -1207,13 +1713,15 @@
     "crossings": 42,
     "certificate_crossings": 42,
     "period_inside_claim": true,
-    "norm_bound": "1553831140640533539724579862056310410686236296624810877109862665360663/55213970774324510299478046898216203619608871777363092441300193790394368",
-    "K_distance": "1942318240479956033968696584464425/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "norm_bound": "555270737524067753160132103515677565115219/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "38524010008610776523191/55213970774324510299478046898216203619608871777363092441300193790394368",
     "steps": 2247,
-    "seconds": 157.0,
-    "contraction": 0.028141992304655854,
+    "seconds": 49.5,
     "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
-    "box_radius_multiplier": 1
+    "box_radius_multiplier": 1,
+    "contraction": 1.0056707201762758e-29,
+    "peak_deviation": "2169491072628003227381134939361351013431/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "349": {
@@ -1229,15 +1737,19 @@
     "elapsed_ms": 17
    },
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '673520552.1659126')",
-    "chain_tolerance": "1e-23",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: deviation 1.013e-29 exceeded at step 12534",
-     "chain 1e-23: chain closes; Krawczyk K radius / box radius = 6.735e8"
-    ],
-    "note": "Chain closed only after the tolerance was raised to 1e-23 (one decade above the measured accumulated deviation); at that width the verifier's own Krawczyk enclosure is far wider than the fixed 1e-35 box, so the refusal is a property of this 235-bit verifier, not of the orbit. See INDEPENDENT_CHECK.json stage1_note."
+    "ok": true,
+    "crossings": 330,
+    "certificate_crossings": 330,
+    "period_inside_claim": true,
+    "norm_bound": "77352616175397466888890895879038335165848365/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "1237006171777419418856699/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 17813,
+    "seconds": 238.7,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.4009609359841191e-27,
+    "peak_deviation": "23378919947381280379844575853701511360721/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "348": {
@@ -1253,18 +1765,19 @@
     "elapsed_ms": 17
    },
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius = 5.386e+08')",
-    "chain_tolerance": "1e-23",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8415, deviation 1.0667e-29",
-     "chain 1e-29: step 8415, deviation 1.0667e-29",
-     "chain 1e-29: step 8415, deviation 1.0667e-29",
-     "chain 1e-26: step 16824, deviation 1.0335e-26",
-     "Krawczyk at 1e-23: K radius / box radius = 5.386e+08"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 330,
+    "certificate_crossings": 330,
+    "period_inside_claim": true,
+    "norm_bound": "1593918085308810320190744481999716061574849/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "K_distance": "465264611816284614674469/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 18491,
+    "seconds": 67.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 4.618883410718248e-28,
+    "peak_deviation": "13285559580008692543057676950265638715153/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "324": {
@@ -1280,17 +1793,19 @@
     "elapsed_ms": 18
    },
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius =', '27272411575.54558')",
-    "chain_tolerance": "1e-23",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: deviation 1.025e-29 exceeded at step 8374",
-     "chain 1e-28 / 1e-27: still refused (ladder run with MAX_RETRY=3)",
-     "chain 1e-26: deviation 1.003e-26 exceeded at step 16448",
-     "chain 1e-23: chain closes; Krawczyk K radius / box radius = 2.727e10"
-    ],
-    "note": "Chain closed only after the tolerance was raised to 1e-23 (one decade above the measured accumulated deviation); at that width the verifier's own Krawczyk enclosure is far wider than the fixed 1e-35 box, so the refusal is a property of this 235-bit verifier, not of the orbit. See INDEPENDENT_CHECK.json stage1_note."
+    "ok": true,
+    "crossings": 318,
+    "certificate_crossings": 318,
+    "period_inside_claim": true,
+    "norm_bound": "61162505345723387509432049537690120088128857/1725436586697640946858688965569256363112777243042596638790631055949824",
+    "K_distance": "12551927688844681117401125/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 17646,
+    "seconds": 273.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.5447553284345233e-26,
+    "peak_deviation": "36795003797482481538129586047427871351857/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "426": {
@@ -1306,16 +1821,19 @@
     "elapsed_ms": 21
    },
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius = 1.808e+08')",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 16425, deviation 1.0850e-29",
-     "chain 1e-29: step 16425, deviation 1.0850e-29",
-     "Krawczyk at 1e-26: K radius / box radius = 1.808e+08"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 354,
+    "certificate_crossings": 354,
+    "period_inside_claim": true,
+    "norm_bound": "72616803377932498692764781214021970032880875/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "2574382241073466270581263/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 19371,
+    "seconds": 102.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.3151889342416326e-27,
+    "peak_deviation": "15631466240033972677191259518341779418161/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "510": {
@@ -1331,16 +1849,19 @@
     "elapsed_ms": 26
    },
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius = 2.503e+08')",
-    "chain_tolerance": "1e-23",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 14756, deviation 1.0054e-29",
-     "chain 1e-26: step 18841, deviation 1.0047e-26",
-     "Krawczyk at 1e-23: K radius / box radius = 2.503e+08"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 390,
+    "certificate_crossings": 390,
+    "period_inside_claim": true,
+    "norm_bound": "10810844672343171192661736159062559044470607/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "246419557995245242990779/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 21225,
+    "seconds": 114.7,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.9579907984756656e-28,
+    "peak_deviation": "16163261987436335171797055111000014066779/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "508": {
@@ -1356,15 +1877,19 @@
     "elapsed_ms": 17
    },
    "stage1": {
-    "ok": false,
-    "error": "('Krawczyk', 'K radius / box radius = 6.911e+07')",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12998, deviation 1.0242e-29",
-     "Krawczyk at 1e-26: K radius / box radius = 6.911e+07"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 390,
+    "certificate_crossings": 390,
+    "period_inside_claim": true,
+    "norm_bound": "9001999389065944539156422241253460091504405/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "3267423403736205196243887/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 21013,
+    "seconds": 99.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 6.521537402814026e-28,
+    "peak_deviation": "13109153028301337104516766480163239189701/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "507": {
@@ -1380,16 +1905,19 @@
     "elapsed_ms": 17
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 16527, deviation 1.0315e-26')",
-    "chain_tolerance": "1e-26",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8442, deviation 1.0567e-29",
-     "chain 1e-26: step 16527, deviation 1.0315e-26",
-     "chain 1e-26: step 16527, deviation 1.0315e-26"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 390,
+    "certificate_crossings": 390,
+    "period_inside_claim": true,
+    "norm_bound": "11533677418101866037857638271724320378013281/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "445054773209197920856995/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 21911,
+    "seconds": 262.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.0889056259408233e-28,
+    "peak_deviation": "7850644394162604445776545541924789061569/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "642": {
@@ -1405,15 +1933,19 @@
     "elapsed_ms": 37
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 8643, deviation 1.0318e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8643, deviation 1.0318e-29",
-     "chain 1e-29: step 8643, deviation 1.0318e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 432,
+    "certificate_crossings": 432,
+    "period_inside_claim": true,
+    "norm_bound": "341556228524402104358934669513978496134127825/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "172356643024098111474371/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 24214,
+    "seconds": 276.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.2372094371565535e-26,
+    "peak_deviation": "16269528790301429069872775973823689890509/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "643": {
@@ -1429,14 +1961,19 @@
     "elapsed_ms": 17
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12535, deviation 1.0402e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12535, deviation 1.0402e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 432,
+    "certificate_crossings": 432,
+    "period_inside_claim": true,
+    "norm_bound": "87974012860101669327979915927395579277008081/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "996204191255286467198691/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 23314,
+    "seconds": 221.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 6.3733154219012384e-27,
+    "peak_deviation": "60494217358665497450172211381489705393975/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "444": {
@@ -1452,14 +1989,19 @@
     "elapsed_ms": 15
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 8822, deviation 1.0630e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8822, deviation 1.0630e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 360,
+    "certificate_crossings": 360,
+    "period_inside_claim": true,
+    "norm_bound": "9021923929354790676227047654098586924719256265/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "11817875425967287769407699/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "steps": 20959,
+    "seconds": 222.6,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.6339929555564853e-25,
+    "peak_deviation": "97163432095900017548813055337247802545875/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "590": {
@@ -1475,15 +2017,19 @@
     "elapsed_ms": 19
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 16519, deviation 1.0438e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 16519, deviation 1.0438e-29",
-     "chain 1e-29: step 16519, deviation 1.0438e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 414,
+    "certificate_crossings": 414,
+    "period_inside_claim": true,
+    "norm_bound": "9084785316442990947186412640255579844174343821/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "9092814753810799688704927/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 22756,
+    "seconds": 110.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.6453780065148981e-25,
+    "peak_deviation": "2148750259232674883942661591255783267189/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "591": {
@@ -1499,14 +2045,19 @@
     "elapsed_ms": 13
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 10143, deviation 1.0290e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 10143, deviation 1.0290e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 414,
+    "certificate_crossings": 414,
+    "period_inside_claim": true,
+    "norm_bound": "3073516338505435224533870926827255456875641987/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "3323574343859596691939763/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "steps": 22076,
+    "seconds": 131.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.22662220840286e-25,
+    "peak_deviation": "46093378256784074453095866675560330256421/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "545": {
@@ -1522,14 +2073,19 @@
     "elapsed_ms": 33
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 14898, deviation 1.0215e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 14898, deviation 1.0215e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 402,
+    "certificate_crossings": 402,
+    "period_inside_claim": true,
+    "norm_bound": "50480977727310848313517239109242160421553205/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "29586700530191341273869515/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 22886,
+    "seconds": 247.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 9.142790677678522e-28,
+    "peak_deviation": "48168659064648044894350258888551180444699/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "688": {
@@ -1545,15 +2101,19 @@
     "elapsed_ms": 19
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 9003, deviation 1.0130e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 9003, deviation 1.0130e-29",
-     "chain 1e-29: step 9003, deviation 1.0130e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 444,
+    "certificate_crossings": 444,
+    "period_inside_claim": true,
+    "norm_bound": "229257927001204955314985471098985170627045215/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "2741366623477701434762533/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 24776,
+    "seconds": 282.0,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 4.152172426399987e-27,
+    "peak_deviation": "10770410117221373189439696526173204297815/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "689": {
@@ -1569,14 +2129,19 @@
     "elapsed_ms": 18
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12805, deviation 1.0512e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12805, deviation 1.0512e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 444,
+    "certificate_crossings": 444,
+    "period_inside_claim": true,
+    "norm_bound": "32751720875820730515366575428766178905180529/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "6243136550402197639510369/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 23869,
+    "seconds": 164.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 5.931781470614838e-28,
+    "peak_deviation": "28807229852660107311714174570606099120031/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "728": {
@@ -1592,14 +2157,19 @@
     "elapsed_ms": 17
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 11905, deviation 1.0137e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 11905, deviation 1.0137e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 456,
+    "certificate_crossings": 456,
+    "period_inside_claim": true,
+    "norm_bound": "728512416273575924999404293399650652859056879/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "218444143222488928704082681/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 24312,
+    "seconds": 175.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.638869858685647e-26,
+    "peak_deviation": "49119850377125119715201821404910880583553/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "729": {
@@ -1615,14 +2185,19 @@
     "elapsed_ms": 18
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 11906, deviation 1.0260e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 11906, deviation 1.0260e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 456,
+    "certificate_crossings": 456,
+    "period_inside_claim": true,
+    "norm_bound": "1428858651302578650624775389624182501157514631/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "223001145911325701930002721/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 24311,
+    "seconds": 89.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.587857079040263e-26,
+    "peak_deviation": "49010782898981782080999180658233504823837/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "687": {
@@ -1638,15 +2213,19 @@
     "elapsed_ms": 25
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 11998, deviation 1.0452e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 11998, deviation 1.0452e-29",
-     "chain 1e-29: step 11998, deviation 1.0452e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 444,
+    "certificate_crossings": 444,
+    "period_inside_claim": true,
+    "norm_bound": "158270221965477062131806497631614488665263787/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "9868925078207366011525155/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 24869,
+    "seconds": 183.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.8664886757080613e-27,
+    "peak_deviation": "88191463533168875013586854737034384384267/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "811": {
@@ -1662,14 +2241,19 @@
     "elapsed_ms": 21
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 14636, deviation 1.0055e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 14636, deviation 1.0055e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 474,
+    "certificate_crossings": 474,
+    "period_inside_claim": true,
+    "norm_bound": "18059767364769671305972219702018054949042418735/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "1802021388470651442131839/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 25534,
+    "seconds": 75.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.270869149872443e-25,
+    "peak_deviation": "20428083188092517050249120882697424455721/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "684": {
@@ -1685,14 +2269,19 @@
     "elapsed_ms": 22
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12660, deviation 1.0058e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12660, deviation 1.0058e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 444,
+    "certificate_crossings": 444,
+    "period_inside_claim": true,
+    "norm_bound": "7253920215089672808582672738556204913952515629/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "29669876387486312742458045/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 26030,
+    "seconds": 84.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.3137834706253143e-25,
+    "peak_deviation": "30519932628190492388439193148021728270035/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "685": {
@@ -1708,14 +2297,19 @@
     "elapsed_ms": 23
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12187, deviation 1.0436e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12187, deviation 1.0436e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 444,
+    "certificate_crossings": 444,
+    "period_inside_claim": true,
+    "norm_bound": "45873164209718387540758035067924336955084771/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "55464456356237287012461031/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 24868,
+    "seconds": 97.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.308253068270583e-28,
+    "peak_deviation": "46250242609471222512574736059654127333379/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "803": {
@@ -1731,14 +2325,19 @@
     "elapsed_ms": 18
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 8473, deviation 1.0022e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8473, deviation 1.0022e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 474,
+    "certificate_crossings": 474,
+    "period_inside_claim": true,
+    "norm_bound": "2349720975870136528911018993937236785634488331/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "4273455386629959219434225/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 26711,
+    "seconds": 85.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 4.2556638164534966e-26,
+    "peak_deviation": "8956921546454871161315748354137137899067/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "804": {
@@ -1754,14 +2353,19 @@
     "elapsed_ms": 22
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 9322, deviation 1.0457e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 9322, deviation 1.0457e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 474,
+    "certificate_crossings": 474,
+    "period_inside_claim": true,
+    "norm_bound": "5422990759194425193431437877487816228524423/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "688888567209896440849755/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "steps": 25619,
+    "seconds": 128.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 9.821772792541509e-29,
+    "peak_deviation": "17022875740573120417106806695459107827475/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "808": {
@@ -1777,14 +2381,19 @@
     "elapsed_ms": 22
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12954, deviation 1.0071e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12954, deviation 1.0071e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 474,
+    "certificate_crossings": 474,
+    "period_inside_claim": true,
+    "norm_bound": "1943859706845237883218507901125937553325076291/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "671177033224866582903705/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 25778,
+    "seconds": 281.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 3.5205939358905294e-26,
+    "peak_deviation": "20412766884515024391059398040467408897153/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "802": {
@@ -1800,15 +2409,19 @@
     "elapsed_ms": 30
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 9307, deviation 1.0169e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 9307, deviation 1.0169e-29",
-     "chain 1e-29: step 9307, deviation 1.0169e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 474,
+    "certificate_crossings": 474,
+    "period_inside_claim": true,
+    "norm_bound": "3307678010386055665915694824668372438460506053/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "1995221407577212280217841/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 26842,
+    "seconds": 92.6,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 5.990654111629633e-26,
+    "peak_deviation": "16356292312524923366083052980097623779733/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "864": {
@@ -1824,14 +2437,19 @@
     "elapsed_ms": 17
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12456, deviation 1.0499e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12456, deviation 1.0499e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 492,
+    "certificate_crossings": 492,
+    "period_inside_claim": true,
+    "norm_bound": "2419757505070988790008501305623739649485811815/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "14294897839841864693198561/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 26493,
+    "seconds": 35.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.76501896580211e-26,
+    "peak_deviation": "62184650948307684739135360468165757111331/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "865": {
@@ -1847,14 +2465,19 @@
     "elapsed_ms": 14
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12462, deviation 1.0365e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12462, deviation 1.0365e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 492,
+    "certificate_crossings": 492,
+    "period_inside_claim": true,
+    "norm_bound": "321596552906572676591522718899976179836819491/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "K_distance": "8059268562999482504901855/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 26491,
+    "seconds": 263.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 4.659640281566141e-26,
+    "peak_deviation": "66052225336115191383391742025741889406665/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "958": {
@@ -1870,14 +2493,19 @@
     "elapsed_ms": 27
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 10933, deviation 1.0203e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 10933, deviation 1.0203e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 516,
+    "certificate_crossings": 516,
+    "period_inside_claim": true,
+    "norm_bound": "6106955684962168563660062769700654179499082875/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "847577189735018904917821/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 27897,
+    "seconds": 88.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.2121052332653504e-25,
+    "peak_deviation": "21911581622008006365001109784607890660323/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "686": {
@@ -1893,14 +2521,19 @@
     "elapsed_ms": 22
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 8771, deviation 1.0208e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8771, deviation 1.0208e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 444,
+    "certificate_crossings": 444,
+    "period_inside_claim": true,
+    "norm_bound": "130300854335202853901135918462414088889638359/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "12136118989615440014974003/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 26034,
+    "seconds": 137.5,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 4.719850882226174e-27,
+    "peak_deviation": "17101436142013315226079516988029485269675/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "698": {
@@ -1916,14 +2549,19 @@
     "elapsed_ms": 17
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12564, deviation 1.0266e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12564, deviation 1.0266e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 450,
+    "certificate_crossings": 450,
+    "period_inside_claim": true,
+    "norm_bound": "14917680402297631342612531125833950572608161/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "79728388884131971700573419/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 25651,
+    "seconds": 196.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.0807178105896794e-27,
+    "peak_deviation": "105324333776387894136184879647381891216253/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "723": {
@@ -1939,16 +2577,19 @@
     "elapsed_ms": 30
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 13146, deviation 1.0200e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 13146, deviation 1.0200e-29",
-     "chain 1e-29: step 13146, deviation 1.0200e-29",
-     "chain 1e-29: step 13146, deviation 1.0200e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 456,
+    "certificate_crossings": 456,
+    "period_inside_claim": true,
+    "norm_bound": "2605135250578567731229757430397814412242991915/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "20361079191913484269319875/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 26475,
+    "seconds": 214.6,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 4.718253757235664e-26,
+    "peak_deviation": "15556531342404886684695603518163640887389/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "724": {
@@ -1964,14 +2605,19 @@
     "elapsed_ms": 23
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 14751, deviation 1.0466e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 14751, deviation 1.0466e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 456,
+    "certificate_crossings": 456,
+    "period_inside_claim": true,
+    "norm_bound": "1624960377893199030875356155182490681054107035/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "52936161310419097564735585/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 26473,
+    "seconds": 181.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 5.886047879203917e-26,
+    "peak_deviation": "6705728254185431027213132841972307698831/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "955": {
@@ -1987,14 +2633,19 @@
     "elapsed_ms": 23
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 9652, deviation 1.0076e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 9652, deviation 1.0076e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 516,
+    "certificate_crossings": 516,
+    "period_inside_claim": true,
+    "norm_bound": "2238366548768914864399601863061391475526035/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "1530686570209095996386761/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 27455,
+    "seconds": 238.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 4.053985825286443e-29,
+    "peak_deviation": "29039752937889235224284497800733296394231/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "862": {
@@ -2010,14 +2661,19 @@
     "elapsed_ms": 22
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 8349, deviation 1.0774e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8349, deviation 1.0774e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 492,
+    "certificate_crossings": 492,
+    "period_inside_claim": true,
+    "norm_bound": "51978720010719441243141525805338052732621619/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "K_distance": "939223337835760752531337/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 27677,
+    "seconds": 48.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 7.531241717524214e-27,
+    "peak_deviation": "9393594372717984297219085010637960593821/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "863": {
@@ -2033,14 +2689,19 @@
     "elapsed_ms": 132
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 8347, deviation 1.0010e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8347, deviation 1.0010e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 492,
+    "certificate_crossings": 492,
+    "period_inside_claim": true,
+    "norm_bound": "53192017166514231773347685018188854401741147/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "K_distance": "1002427293229669894909611/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 27675,
+    "seconds": 273.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 7.707037392246308e-27,
+    "peak_deviation": "9150565310595204561534049112370193249409/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "908": {
@@ -2056,14 +2717,19 @@
     "elapsed_ms": 23
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12718, deviation 1.0228e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12718, deviation 1.0228e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 504,
+    "certificate_crossings": 504,
+    "period_inside_claim": true,
+    "norm_bound": "356015619498741902068542690863077784659393953/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "1994454834725850303803267/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 26953,
+    "seconds": 140.9,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 6.447926394460577e-27,
+    "peak_deviation": "61219084478731202241116388418218550462109/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "909": {
@@ -2079,14 +2745,19 @@
     "elapsed_ms": 22
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 10488, deviation 1.0214e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 10488, deviation 1.0214e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 504,
+    "certificate_crossings": 504,
+    "period_inside_claim": true,
+    "norm_bound": "45535092688410076738588123916419072916723337/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "2123535400524734660277837/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 26960,
+    "seconds": 196.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 8.247023724217407e-28,
+    "peak_deviation": "58625959556168874879850846132455857158519/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "954": {
@@ -2102,14 +2773,19 @@
     "elapsed_ms": 36
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 16426, deviation 1.0208e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 16426, deviation 1.0208e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 516,
+    "certificate_crossings": 516,
+    "period_inside_claim": true,
+    "norm_bound": "233980642327935397119116692656229802862596731/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "128776244133628625452101/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "steps": 28303,
+    "seconds": 116.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.6950828860636164e-26,
+    "peak_deviation": "23738949617247278227699676946816237044353/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "935": {
@@ -2125,14 +2801,19 @@
     "elapsed_ms": 55
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 12445, deviation 1.0172e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 12445, deviation 1.0172e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 510,
+    "certificate_crossings": 510,
+    "period_inside_claim": true,
+    "norm_bound": "534997096330809678783496463191092673890407699/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "1042961298887608274153415/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 28447,
+    "seconds": 167.8,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.937904804990381e-26,
+    "peak_deviation": "21689461903316041118724911525733194529277/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "836": {
@@ -2148,14 +2829,19 @@
     "elapsed_ms": 18
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 15722, deviation 1.0069e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 15722, deviation 1.0069e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 486,
+    "certificate_crossings": 486,
+    "period_inside_claim": true,
+    "norm_bound": "27893459311028250945661569948850181321181259/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "3895357613731791405844139/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 28352,
+    "seconds": 136.7,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.0207537273518616e-27,
+    "peak_deviation": "13237015726600239514602929698697264844971/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "701": {
@@ -2171,14 +2857,19 @@
     "elapsed_ms": 19
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 8369, deviation 1.0306e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8369, deviation 1.0306e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 450,
+    "certificate_crossings": 450,
+    "period_inside_claim": true,
+    "norm_bound": "1327909055455119334812296514042320916317112415/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "8073576701156432212320263/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 25404,
+    "seconds": 277.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 9.620094601655572e-26,
+    "peak_deviation": "20598707962350186617993244504626605410715/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "644": {
@@ -2195,14 +2886,19 @@
     "note": "Two containment checks fail at the boundary: the verifier's own s1 ball [1.8555110018876190 +/- 6.9e-18] misses the delivered enclosure (width 1.14e-17) by 4.0e-20 at its upper end, and its alpha1 ball misses the delivered alpha1 by 8.6e-21 at its lower end. Copy row 645 passes the same two checks with the same 16-digit centres because its verifier balls are wider (s1 4.4e-16, alpha1 9.3e-17). D components, det D and Krein signs pass in 644, so this is a verifier boundary case, not a twist failure; it is not counted as a pass. Same class as rows 412 and 685."
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 10426, deviation 1.0087e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 10426, deviation 1.0087e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 432,
+    "certificate_crossings": 432,
+    "period_inside_claim": true,
+    "norm_bound": "13481042076631706338808991857523125172245087831/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "1317535272322855632404561/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 23284,
+    "seconds": 102.0,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 9.766399255530908e-25,
+    "peak_deviation": "16933877699894108804300870839108226317751/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "645": {
@@ -2218,14 +2914,19 @@
     "elapsed_ms": 20
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 14145, deviation 1.0075e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 14145, deviation 1.0075e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 432,
+    "certificate_crossings": 432,
+    "period_inside_claim": true,
+    "norm_bound": "5088179073380498822686118439200320413322846147/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "439091482173321338645185/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 22748,
+    "seconds": 261.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.843076671365427e-25,
+    "peak_deviation": "18763214410281036136832316018861979733309/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "482": {
@@ -2241,14 +2942,19 @@
     "elapsed_ms": 19
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 16414, deviation 1.0211e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 16414, deviation 1.0211e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 372,
+    "certificate_crossings": 372,
+    "period_inside_claim": true,
+    "norm_bound": "418651889720673058985932880835980319794262923/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "1136703552959015511316471/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 20357,
+    "seconds": 73.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 7.582354318109534e-27,
+    "peak_deviation": "15523099156920256690911521714297694454137/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "483": {
@@ -2264,14 +2970,19 @@
     "elapsed_ms": 19
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 16405, deviation 1.0420e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 16405, deviation 1.0420e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit: where the ladder was continued the chain closes at a wider tolerance and the verifier's own Krawczyk enclosure is then 1e8-1e9 times its 1e-35 box. Where even 1e-23 was not reached the entry records only the measured breaks. Same diagnosis as rows 324 and 349 (section 6.9)."
+    "ok": true,
+    "crossings": 372,
+    "certificate_crossings": 372,
+    "period_inside_claim": true,
+    "norm_bound": "55262974290009761963561330390021542172212945431/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "K_distance": "7071908132415823961887983/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "steps": 20298,
+    "seconds": 198.7,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 2.0017750404471194e-24,
+    "peak_deviation": "8069425847284473991182598565332221958413/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "929": {
@@ -2287,14 +2998,19 @@
     "elapsed_ms": 59
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 8836, deviation 1.0241e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 8836, deviation 1.0241e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit; the same orbit closes with a Krawczyk ratio well below 1 at the 1e-35 box in the producer certificate. Same diagnosis as the batch 12-18 refusals (section 6.1)."
+    "ok": true,
+    "crossings": 510,
+    "certificate_crossings": 510,
+    "period_inside_claim": true,
+    "norm_bound": "1190622824927696574919279983098122053521376853/6901746346790563787434755862277025452451108972170386555162524223799296",
+    "K_distance": "14480878488341074555551479/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 27578,
+    "seconds": 58.2,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 1.7251037130354083e-25,
+    "peak_deviation": "73978725488571958404408451471673194096277/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "940": {
@@ -2310,14 +3026,19 @@
     "elapsed_ms": 18
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 10110, deviation 1.0260e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 10110, deviation 1.0260e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit; the same orbit closes with a Krawczyk ratio well below 1 at the 1e-35 box in the producer certificate. Same diagnosis as the batch 12-18 refusals (section 6.1)."
+    "ok": true,
+    "crossings": 510,
+    "certificate_crossings": 510,
+    "period_inside_claim": true,
+    "norm_bound": "8270364430636156286726394251128910601155208995/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "K_distance": "1288569962669724513272743/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 27515,
+    "seconds": 67.3,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 5.991501291902755e-25,
+    "peak_deviation": "21939332899216918986447621605651909828911/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "705": {
@@ -2333,14 +3054,19 @@
     "elapsed_ms": 18
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 10447, deviation 1.0170e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 10447, deviation 1.0170e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit; the same orbit closes with a Krawczyk ratio well below 1 at the 1e-35 box in the producer certificate. Same diagnosis as the batch 12-18 refusals (section 6.1)."
+    "ok": true,
+    "crossings": 450,
+    "certificate_crossings": 450,
+    "period_inside_claim": true,
+    "norm_bound": "336548599952452790463427588684767502244446073/3450873173395281893717377931138512726225554486085193277581262111899648",
+    "K_distance": "27730920205704653117309427/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "steps": 25124,
+    "seconds": 95.4,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 9.752563569913112e-26,
+    "peak_deviation": "9466263650591183235249048271956465978111/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   },
   "706": {
@@ -2356,26 +3082,31 @@
     "elapsed_ms": 19
    },
    "stage1": {
-    "ok": false,
-    "error": "('chain', 'step 11689, deviation 1.0055e-29')",
-    "chain_tolerance": "1e-29",
-    "box_radius_multiplier": null,
-    "measured": [
-     "chain 1e-29: step 11689, deviation 1.0055e-29"
-    ],
-    "note": "The 1e-29 chain of this row breaks on accumulated 235-bit grid rounding, not on the orbit; the same orbit closes with a Krawczyk ratio well below 1 at the 1e-35 box in the producer certificate. Same diagnosis as the batch 12-18 refusals (section 6.1)."
+    "ok": true,
+    "crossings": 450,
+    "certificate_crossings": 450,
+    "period_inside_claim": true,
+    "norm_bound": "50565016229466316664923518689124207770906775943/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "K_distance": "206234488874862474102255799/27606985387162255149739023449108101809804435888681546220650096895197184",
+    "steps": 24218,
+    "seconds": 101.1,
+    "chain_tolerance": "552139707743245102994780468982162036196089/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "box_radius_multiplier": 1,
+    "contraction": 9.158011191794226e-25,
+    "peak_deviation": "57594890423190080454952442015785141662331/55213970774324510299478046898216203619608871777363092441300193790394368",
+    "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)"
    }
   }
  },
  "summary": {
   "orbits": 110,
-  "stage1_pass": 4,
+  "stage1_pass": 110,
   "stage4_pass": 106,
-  "both": 4,
-  "stage1_refused": 106,
+  "both": 106,
+  "stage1_refused": 0,
   "stage1_unrun": 0
  },
- "stage1_note": "Stage 1 refusals are recorded, not passed: the delivered verifier fixes the Krawczyk box radius at 1e-35 (from the jet), and this independent run's own enclosure of K is wider than that box, by the ratio quoted in `error`. The ratio is a property of this verifier's 235-bit fixed-point chain (accumulated deviation measured 1e-29 ... 1e-25 over chains of 5 000-24 000 steps) rather than of the orbit: the same orbits close with Krawczyk ratios 1e-13 ... 1e-5 at the same 1e-35 box in the producer certificate (see BATCH_SUMMARY.json `krawczyk_ratio`). Where the chain check itself first exceeded the delivered 1e-29 constant the tolerance actually used is recorded per orbit.",
+ "stage1_note": "Stage 1 passes 110 of 110 orbits. Each row was re-run 2026-12-18/19 with the redesigned verifier batch/independent_batch.py v2-2026-12-18 (tube-free variational polynomial, tangent degree D=45, re-centred frame chain, dual-evaluation merge (bit-identical)). The delivered 1e-35 Krawczyk box and 1e-29 chain tolerance are unchanged and no test is weakened: every row has box_radius_multiplier 1 and chain_tolerance 1e-29. The earlier arithmetic of the delivered independent.py (variational equation evaluated with the tube-inflated Jacobian and tangent degree 27) had refused 106 of the 110 rows; those refusals were a limit of that arithmetic (accumulated enclosure width of its own chain), not of the orbits, and are superseded by this pass.",
  "stage4_higher_precision": {
   "10": {
    "row": 10,
@@ -2410,5 +3141,39 @@
    "conclusion": "Raising the precision does not resolve the undetermined check: the 512-bit interval reproduces the 256-bit one (endpoints agree to 2e-4), so the width is set by the delivered jet box widths amplified by the normal-form conditioning, not by the verifier's arithmetic. The second readout of the same run (Hamiltonian Hessian of the averaged quartic) determines det D fully negative, [-166402, -78585], which overlaps the certificate's own [-157691, -87296]. The primary record stays ok=false / undetermined: the delivered verifier's PASS requires both readouts.",
    "evidence": "batch_results/independent/row10_twist_higher_bits.json, batch_results/independent/higher_bits_twist_independent10.json"
   }
+ },
+ "stage1_stats": {
+  "rows": 110,
+  "total_steps": 2001316,
+  "total_seconds_recorded": 17148.4,
+  "max_contraction": {
+   "value": 3.344047732252298e-24,
+   "row": 358
+  },
+  "min_contraction": {
+   "value": 2.655593286176869e-30,
+   "row": 4
+  },
+  "max_peak_deviation": {
+   "value": 1.907566731740395e-30,
+   "row": 698
+  },
+  "min_peak_deviation": {
+   "value": 3.842788612824248e-33,
+   "row": 1
+  },
+  "max_K_distance": {
+   "value": 5.718781724228364e-44,
+   "row": 4
+  },
+  "min_K_distance": {
+   "value": 3.248700794963241e-53,
+   "row": 1
+  },
+  "chain_tolerance": "1e-29",
+  "box_radius_multiplier": 1,
+  "tangent_degree": 45,
+  "verifier_version": "v2-2026-12-18 (tube-free variational polynomial, tangent degree 45, re-centred frame chain)",
+  "peak_deviation_box_note": "1e-35 box = 1e-35; max peak deviation / box = 1.908e+05"
  }
 }
