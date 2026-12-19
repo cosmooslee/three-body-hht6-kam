@@ -5,15 +5,17 @@ three-body problem at zero angular momentum are accumulated by invariant two-tor
 orbits of the **Hristov–Hristova–Tanikawa catalogue** (971 linearly stable orbits), with the
 figure-eight orbit (row 1) carried along as a regression against published values.
 
-Author: **Dongkeun Lee** · 16 December 2026 · MIT licence (code) / CC BY 4.0 (text)
+Author: **Dongkeun Lee** · 19 December 2026 · MIT licence (code) / CC BY 4.0 (text)
 Repository: <https://github.com/cosmooslee/three-body-hht6-kam>
-DOI of this release (v1.1.0, 15 December 2026): [10.5281/zenodo.25242800](https://doi.org/10.5281/zenodo.25242800)
+This release (v1.4.0, 19 December 2026): version DOI on the Zenodo record
+· v1.3.0 package: [10.5281/zenodo.25329603](https://doi.org/10.5281/zenodo.25329603)
+· v1.1.0 package: [10.5281/zenodo.25242800](https://doi.org/10.5281/zenodo.25242800)
 · v1.0.0 package: [10.5281/zenodo.25178100](https://doi.org/10.5281/zenodo.25178100)
-· all versions: [10.5281/zenodo.25178099](https://doi.org/10.5281/zenodo.25178099)
+· all versions (points to the newest): [10.5281/zenodo.25178099](https://doi.org/10.5281/zenodo.25178099)
 
 ---
 
-## Status, 18 December 2026
+## Status, 19 December 2026
 
 * **v1.0.0–v1.0.2 (Zenodo DOI):** row 6 certificate with the figure-eight regression, two
   separately written verifiers. Contents of this directory down to `SHA256SUMS`.
