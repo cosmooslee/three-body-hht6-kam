@@ -1,0 +1,128 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Capi\'nski and Wodka-Cholewa(2022)]{CW2022}
+Maciej~J. Capi\'nski and Natalia Wodka-Cholewa.
+\newblock Computer assisted proof of drift orbits along normally hyperbolic
+  manifolds {II}: Application to the restricted three body problem.
+\newblock \emph{Commun. Nonlinear Sci. Numer. Simul.}, 111:\penalty0 106424,
+  2022.
+\newblock \doi{10.1016/j.cnsns.2022.106424}.
+
+\bibitem[Capi\'nski et~al.(2023)Capi\'nski, Kepley, and Mireles~James]{CKM2023}
+Maciej~J. Capi\'nski, Shane Kepley, and J.~D. Mireles~James.
+\newblock Computer assisted proofs for transverse collision and near collision
+  orbits in the restricted three body problem.
+\newblock \emph{J. Differ. Equ.}, 366:\penalty0 132--191, 2023.
+\newblock \doi{10.1016/j.jde.2023.03.053}.
+
+\bibitem[Chenciner and Montgomery(2000)]{CM2000}
+Alain Chenciner and Richard Montgomery.
+\newblock A remarkable periodic solution of the three-body problem in the case
+  of equal masses.
+\newblock \emph{Ann. Math.}, 152:\penalty0 881--901, 2000.
+\newblock \doi{10.2307/2661357}.
+
+\bibitem[Dmitra\v{s}inovi\'c et~al.(2018)Dmitra\v{s}inovi\'c, Hudomal,
+  Shibayama, and Sugita]{DSHS2018}
+Veljko Dmitra\v{s}inovi\'c, Ana Hudomal, Mitsuru Shibayama, and Ayumu Sugita.
+\newblock Linear stability of periodic three-body orbits with zero angular
+  momentum and topological dependence of {Kepler's} third law: a numerical
+  test.
+\newblock \emph{J. Phys. A: Math. Theor.}, 51:\penalty0 315101, 2018.
+\newblock \doi{10.1088/1751-8121/aaca41}.
+
+\bibitem[{FLINT team}(2026)]{FLINT}
+{FLINT team}.
+\newblock Flint 3.6.0 documentation.
+\newblock \url{https://flintlib.org/doc/}, 2026.
+\newblock python-flint 0.9.0, \url{https://github.com/flintlib/python-flint}.
+  Accessed December 2026.
+
+\bibitem[Hristov et~al.(2026)Hristov, Hristova, and Tanikawa]{HHT2026}
+Ivan Hristov, Rositsa Hristova, and Kiyotaka Tanikawa.
+\newblock An extensive search for stable periodic orbits of the equal-mass zero
+  angular momentum three-body problem.
+\newblock \emph{New Astron.}, 125:\penalty0 102528, 2026.
+\newblock \doi{10.1016/j.newast.2026.102528}.
+\newblock \url{https://arxiv.org/abs/2510.22802}.
+
+\bibitem[Johansson(2017)]{Arb}
+Fredrik Johansson.
+\newblock Arb: efficient arbitrary-precision midpoint--radius interval
+  arithmetic.
+\newblock \emph{IEEE Trans. Comput.}, 66:\penalty0 1281--1292, 2017.
+\newblock \doi{10.1109/TC.2017.2690633}.
+
+\bibitem[Kapela and Sim\'o(2007)]{KapelaSimo2007}
+Tomasz Kapela and Carles Sim\'o.
+\newblock Computer assisted proofs for nonsymmetric planar choreographies and
+  for stability of the eight.
+\newblock \emph{Nonlinearity}, 20:\penalty0 1241--1255, 2007.
+\newblock \doi{10.1088/0951-7715/20/5/010}.
+
+\bibitem[Kapela and Sim\'o(2017)]{KS2017}
+Tomasz Kapela and Carles Sim\'o.
+\newblock Rigorous {KAM} results around arbitrary periodic orbits for
+  {Hamiltonian} systems.
+\newblock \emph{Nonlinearity}, 30:\penalty0 965--986, 2017.
+\newblock \doi{10.1088/1361-6544/aa4ff3}.
+
+\bibitem[Kapela and Zgliczy\'nski(2003)]{KZ2003}
+Tomasz Kapela and Piotr Zgliczy\'nski.
+\newblock The existence of simple choreographies for the {$N$}-body problem---a
+  computer-assisted proof.
+\newblock \emph{Nonlinearity}, 16:\penalty0 1899--1918, 2003.
+\newblock \doi{10.1088/0951-7715/16/6/302}.
+
+\bibitem[Lee(2026{\natexlab{a}})]{Lee2026}
+Dongkeun Lee.
+\newblock A computer-assisted {KAM} certificate for the equal-mass planar
+  three-body periodic solution {HHT} no.~6, with a figure-eight regression.
+\newblock Preprint, revision 2 (CMDA submission), 2026{\natexlab{a}}.
+\newblock Data and code: \url{https://doi.org/10.5281/zenodo.25409785};
+  \url{https://github.com/cosmooslee/three-body-hht6-kam}.
+
+\bibitem[Lee(2026{\natexlab{b}})]{LeePlanarUnequal}
+Dongkeun Lee.
+\newblock Computer-assisted {KAM} certificates for unequal-mass planar
+  three-body orbits: twenty catalogue orbits, six orbits beyond the mass grid,
+  and a full screening of the 2018 catalogue.
+\newblock Preprint (CMDA-style draft), 2026{\natexlab{b}}.
+\newblock Companion paper (paper 2); package
+  \texttt{three-body-kam/paper2\_unequal\_novel}.
+
+\bibitem[Li and Liao(2026)]{LiLiao2026}
+Xiaoming Li and Shijun Liao.
+\newblock Discovery of massive three-dimensional periodic orbits for the
+  general three-body problem.
+\newblock \emph{Sci. China Phys. Mech. Astron.}, 69:\penalty0 119515, 2026.
+\newblock \doi{10.1007/s11433-026-3056-8}.
+\newblock \url{https://arxiv.org/abs/2508.08568}.
+
+\bibitem[Li et~al.(2018)Li, Jing, and Liao]{LiJingLiao2018}
+Xiaoming Li, Yipeng Jing, and Shijun Liao.
+\newblock The 1223 new periodic orbits of planar three-body problem with
+  unequal mass and zero angular momentum.
+\newblock \emph{Publ. Astron. Soc. Jpn.}, 70:\penalty0 64, 2018.
+\newblock \url{https://arxiv.org/abs/1709.04775}.
+
+\bibitem[Li et~al.(2021)Li, Li, and Liao]{LiLiao2021}
+Xiaoming Li, Xiao Li, and Shijun Liao.
+\newblock One family of 13315 stable periodic orbits of non-hierarchical
+  unequal-mass triple systems.
+\newblock \emph{Sci. China Phys. Mech. Astron.}, 64:\penalty0 219511, 2021.
+\newblock \doi{10.1007/s11433-020-1624-7}.
+\newblock \url{https://arxiv.org/abs/2007.10184}.
+
+\bibitem[Nguyen(2026)]{NguyenZenodo}
+Dang Nguyen.
+\newblock A computer-assisted proof of {KAM} stability of a figure-eight
+  satellite in the equal-mass three-body problem, v2 [software and data set].
+\newblock Zenodo, 2026.
+
+\end{thebibliography}

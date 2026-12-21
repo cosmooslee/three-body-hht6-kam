@@ -1,0 +1,40 @@
+{
+ "failed": {
+  "tol": "1e-30",
+  "steps": 1751,
+  "krawczyk_ratio": 4.64961489837712e-05,
+  "jet_radii": [
+   5.9096433299169705e-18,
+   1.0688098545097446e-08,
+   12.939804181456566
+  ],
+  "detD": [
+   -27.911450070543317,
+   7.929636734323475
+  ],
+  "detD_width": 35.84108680486679,
+  "twist_ok": false,
+  "verdict": "FAIL",
+  "cert_file": "expansion_3d_unequal/three_d_c_engine/orbits/o4_m20/attic_tol1e-30/cert_o4_m20_FAILED_twist.json",
+  "plan_file": "expansion_3d_unequal/three_d_c_engine/orbits/o4_m20/attic_tol1e-30/plan.json"
+ },
+ "final": {
+  "tol": "1e-34",
+  "steps": 1892,
+  "krawczyk_ratio": 6.033707186332374e-10,
+  "jet_radii": [
+   7.430631617500999e-22,
+   1.313072197698631e-12,
+   0.0015493305309064453
+  ],
+  "detD": [
+   -9.992820587126268,
+   -9.988992748378884
+  ],
+  "detD_width": 0.003827838747383794,
+  "twist_ok": true,
+  "verdict": "PASS",
+  "cert_file": "expansion_3d_unequal/three_d_c_engine/orbits/o4_m20/cert_o4_m20.json",
+  "plan_file": "expansion_3d_unequal/three_d_c_engine/orbits/o4_m20/plan8d.json"
+ }
+}

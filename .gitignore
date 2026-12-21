@@ -8,3 +8,14 @@ cache*.bin
 fast_engine/kam/*.so
 fast_engine/logs/
 fast_engine/**/__pycache__/
+# 3D extension (paper3): step caches are regenerated locally and are hundreds of MB
+expansion_3d_unequal/**/cache*.jsonl
+expansion_3d_unequal/**/indep3d*.jsonl
+expansion_3d_unequal/**/refine_new.jsonl
+expansion_3d_unequal/**/__pycache__/
+expansion_3d_unequal/**/*.so
+expansion_3d_unequal/**/micro2
+expansion_3d_unequal/**/micro3
+expansion_3d_unequal/**/micro4
+expansion_3d_unequal/**/microbench
+paper3_3d_unequal/__pycache__/
