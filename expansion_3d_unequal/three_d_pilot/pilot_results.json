@@ -1,0 +1,41 @@
+{
+ "source": "Li & Liao 2025, arXiv:2508.08568, initial-condition-of-3D-periodic-orbits.txt (github sjtu-liao/three-body)",
+ "initial_configuration": "r1=(-1,0,0), r2=(1,0,0), r3=(0,0,z0); v1=(vx,vy,vz), v2=(vx,vy,-vz), v3=(-2vx/m3,-2vy/m3,0); m1=m2=1",
+ "catalogue_counts": {"total": 10059, "stable_S": 1996, "m3=1.0_total": 1504, "m3=1.0_S_T<30": [3, 4, 7, 9, 20]},
+ "symmetry": "initial state fixed by S = time reversal o rotation by pi about z o swap(1,2) (a symmetry only when m1=m2): r1=(-1,0,0)->R_z(pi)->(1,0,0)->swap to body2; v1=(vx,vy,vz)->(-vx,-vy,vz)->swap to 2->(-vx,-vy,vz) time reversed = (vx,vy,-vz)=v2",
+ "orbits": {
+  "O_3(1.0)": {"z0": 0.476878264280312, "vx": 0.402136910074724, "vy": 0.180356951286259, "vz": 0.210445128137873,
+               "T": 6.83162203628444, "T_refined": 6.831622036248976, "refinement_residual": 1.3e-11,
+               "L": [0.17201662, 0.03734955, 0.0], "absL": 0.17602473, "E": -1.67822347,
+               "min_pair_distance": 0.10580,
+               "nontrivial_pairs_cycles": [0.200543, 0.022758, 0.492491], "all_moduli_one_within": 3e-7,
+               "note": "3 elliptic pairs (6 nontrivial multipliers); linearly stable in the 6D reduced section"},
+  "O_9(1.0)": {"z0": 0.192548096928661, "vx": 0.333884106665291, "vy": 0.539782494938433, "vz": 0.00361054528535772,
+               "T": 19.6566389794529, "T_refined": 19.65663897944548, "refinement_residual": 3.8e-12,
+               "L": [0.20786818, -0.12135641, 0.0], "absL": 0.24070015, "E": -1.25538103,
+               "min_pair_distance": 0.45713,
+               "nontrivial_pairs_cycles": [0.058656, 0.275565, 0.473502], "all_moduli_one_within": 3e-8,
+               "note": "3 elliptic pairs; best 3D candidate (no close encounter, |lambda| = 1 to 1e-8)"},
+  "O_20(1.0)": {"z0": 0.144949067603394, "vx": 0.336002691823856, "vy": 0.535082609776682, "vz": 0.00146096069635829,
+                "T": 25.4311471535674, "T_refined": 25.431147153534244, "min_pair_distance": 0.49142,
+                "absL": 0.18162982, "E": -1.28167939,
+                "nontrivial_pairs_cycles": {"elliptic": [0.332469, 0.426732], "real_pair": [0.99948493, 1.00051534]},
+                "note": "catalogue says S but one pair is weakly hyperbolic (|lambda| = 1.0005): catalogue tolerance or borderline"},
+  "O_6(1.0)": {"z0": 0.257381108694003, "vx": 0.302417243984710, "vy": 0.560569480937655, "vz": 0.00528961092172110,
+               "T": 13.6540158417866, "T_refined": 13.654015841814832, "min_pair_distance": 0.38975,
+               "absL": 0.32298462, "E": -1.21976354,
+               "nontrivial_pairs_cycles": {"elliptic": [0.347053, 0.304485], "real_pair": [0.96286473, 1.03856748]},
+               "note": "catalogue U: confirmed unstable (real reciprocal pair)"},
+  "O_4(1.0)": {"T": 7.23030545798305, "min_pair_distance": 0.00579,
+               "note": "catalogue S but min pair distance 0.0058: double precision monodromy unreliable; needs high precision"},
+  "O_6(0.1)": {"T": 38.2476667873813, "min_pair_distance": 0.01218,
+               "note": "catalogue S; min distance 0.012 makes the double precision 18x18 monodromy unreliable (computed real pair 0.683/1.463 may be numerical)"}
+ },
+ "dimension_count": {
+  "full_phase_space": "18D (incl. translations); COM removed: 12D",
+  "rotational_reduction_at_mu_nonzero": "dim(J^-1(mu)/SO(3)) = 12 - 3 - dim SO(3)_mu = 12 - 3 - 1 = 8D (4 DOF)",
+  "energy_surface": "7D; Poincare section: 6D symplectic return map, 3 pairs of multipliers",
+  "zero_angular_momentum_3D_would_be": "12 - 3 - 3 = 6D (3 DOF), section 4D = the existing planar 4D machinery, but the Li-Liao 3D orbits generically have L != 0 (measured 0.11 .. 0.32)"
+ },
+ "bottleneck": "The 3D linear-stable orbits reduce to a 6D symplectic Poincare map with 3 elliptic pairs (verified in float). The existing 4-stage pipeline certifies a 4D map (35 monomials, 2x2 twist determinant). A 3D certificate needs (i) the spatial SO(3) reduction at mu != 0 to build the reduced 6D ODE, (ii) a 6D Birkhoff normal form (degree-3 jet in 6 variables: 84 monomials; 3x3 twist determinant; order<=4 resonance), (iii) a 6D Krawczyk box, (iv) a reversor / lift-periodicity argument for the symmetry S = T o R_z(pi) o (1 2). None of these exists yet; no 3D orbit is certified."
+}

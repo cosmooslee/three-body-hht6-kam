@@ -1,0 +1,17 @@
+{
+ "status": "PASS",
+ "checks_run": 2391,
+ "failures": [],
+ "certified_orbits": 10,
+ "pending": [],
+ "candidates": 15,
+ "pdf_pages": 29,
+ "pdf_tables_captioned": 14,
+ "table_fragments": 12,
+ "abstract_words_tex_source": 233,
+ "abstract_words_pdf": 244,
+ "table_cells_checked_in_pdf": 580,
+ "table_cells_missing_in_pdf": 0,
+ "log_bad_lines": 0,
+ "pdf_bytes": 258018
+}

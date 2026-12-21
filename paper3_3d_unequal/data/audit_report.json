@@ -1,0 +1,32 @@
+{
+ "status": "PASS",
+ "checks": 26,
+ "failures": [],
+ "seconds": 1.1,
+ "certified_orbits": 10,
+ "pending": [],
+ "candidates": {
+  "total": 15,
+  "certified": 6,
+  "out": 9,
+  "pending": 0
+ },
+ "hashed_files": 68,
+ "independent_steps_total": 43435,
+ "verify_tables": {
+  "checks_run": 2391,
+  "status": "PASS",
+  "failures": []
+ },
+ "pdf_pages": 29,
+ "pdf_tables": 14,
+ "abstract_words_pdf": 244,
+ "abstract_words_tex_source": 233,
+ "sha256": {
+  "main.tex": "73b8e93f4a72e3eacc53668d82a70172b5bdc1f3c132302e818f55efa34a7d05",
+  "main.pdf": "eef43b1daf724a1e7757809426e0406b1913c45a9847f3127d69611216b1bf3a",
+  "reproduce_and_audit.py": "5a624e8fc153a8f01a14718e32804507e4a256fa312c334d57495f96da39d7ba",
+  "scripts/verify_tables.py": "af6735619d712e8d37512927ab426c8ce222df1fc9c4a8de822ac2f074b8a3a6",
+  "scripts/build_tables.py": "8dd7526fe28d1cae6568580120067231d4826ac6d76dabcba05a1e693b33233b"
+ }
+}

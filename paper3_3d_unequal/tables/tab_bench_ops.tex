@@ -1,0 +1,11 @@
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+operation & Python & C (\texttt{\_fast8d}) & speedup \\
+\midrule
+series\_ext arb, $N=40$ & 227\,ms & 73\,ms & 3.10$\times$ \\
+series\_ext acb, $M=44$ & 153\,ms & 141\,ms & 1.10$\times$ \\
+fixed8, degree 1 & 0.054\,s & 0.034\,s & 1.61$\times$ \\
+fixed8, degree 2 & 0.899\,s & 0.373\,s & 2.41$\times$ \\
+fixed8, degree 3 & 6.320\,s & 2.360\,s & 2.67$\times$ \\
+\bottomrule
+\end{tabular}

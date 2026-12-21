@@ -1,0 +1,52 @@
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}From the planar to the spatial problem}{3}{subsection.1.1}%
+\contentsline {paragraph}{What is new.}{4}{section*.3}%
+\contentsline {paragraph}{What is not claimed.}{5}{section*.5}%
+\contentsline {section}{\numberline {2}Setting: the spatial problem and the $\mathrm {SO}(3)$-reduced 8D chart}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The spatial three-body problem and the catalogue convention}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}The body frame and the reduced Hamiltonian}{7}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}The 8D canonical chart and the momentum sphere}{8}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}The section, the return map and the period}{8}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}The reversor $S$ and the half-period box}{9}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Cross-check of the reduced chart against the Cartesian flow}{9}{subsection.2.6}%
+\contentsline {section}{\numberline {3}The four-stage certificate}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Summary of the stages}{9}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}A validated time step: the 17D polynomial extended field}{10}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Fixed steps, degree-3 spatial jets and the chain}{11}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Existence and uniqueness: the 6D Krawczyk test}{11}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Linear stability and non-resonance}{11}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}The cubic 6D Birkhoff normal form and the twist}{13}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}The KAM conclusion}{13}{subsection.3.7}%
+\contentsline {section}{\numberline {4}The C Taylor engine \texttt {\_fast8d}}{14}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Design}{14}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Benchmarks}{14}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Full regression on $O_9(1.0)$}{15}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Screening the catalogue and the certified orbits}{15}{section.5}%
+\contentsline {subsection}{\numberline {5.1}The catalogue and the screening}{15}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}The certified numbers}{17}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}The $O_4(2.0)$ Cauchy-tail escalation}{18}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}The candidate $O_2(0.4)$: tail-tolerance escalation}{19}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}The added orbits $O_1(1.5)$, $O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$}{19}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Independent verification}{20}{section.6}%
+\contentsline {subsection}{\numberline {6.1}A second program with a different arithmetic and field derivation}{20}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Independently refined step plans}{20}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Results}{21}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}What independence does and does not establish}{21}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Reproduction, data and cost}{22}{section.7}%
+\contentsline {paragraph}{Computing environment.}{22}{section*.17}%
+\contentsline {paragraph}{Data and files.}{22}{section*.18}%
+\contentsline {paragraph}{One-command audit.}{22}{section*.19}%
+\contentsline {paragraph}{Cost.}{23}{section*.20}%
+\contentsline {section}{\numberline {8}Limitations and what is not claimed}{23}{section.8}%
+\contentsline {section}{\numberline {9}Conclusion}{24}{section.9}%
+\contentsline {paragraph}{Competing interests.}{24}{section*.22}%
+\contentsline {paragraph}{Funding.}{24}{section*.23}%
+\contentsline {paragraph}{Author contributions.}{24}{section*.24}%
+\contentsline {paragraph}{Data availability.}{24}{section*.25}%
+\contentsline {paragraph}{Acknowledgements.}{25}{section*.26}%
+\contentsline {section}{\numberline {A}Proof sketch of the time-tail theorem}{26}{appendix.A}%
+\contentsline {section}{\numberline {B}Numerical parameters}{27}{appendix.B}%
+\contentsline {section}{\numberline {C}Reproducibility manifest and commands}{28}{appendix.C}%
+\contentsline {paragraph}{Regenerating the tables and the PDF.}{28}{section*.29}%
+\contentsline {paragraph}{Replaying an orbit.}{28}{section*.30}%
+\contentsline {paragraph}{Archived layout.}{28}{section*.31}%

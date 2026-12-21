@@ -1,0 +1,1582 @@
+% ======================================================================
+%  Computer-assisted KAM certificates for spatial three-body periodic
+%  orbits: the SO(3)-reduced 8D chart, a C Taylor engine, and the
+%  cubic 6D Birkhoff twist
+%  Dongkeun Lee -- preprint draft, 20 December 2026
+%
+%  Paper 3, companion to the equal-mass HHT no. 6 certificate
+%  (arxiv_paper/v2) and to the unequal-mass planar paper 2
+%  (paper2_unequal_novel).  Tables, macros and the summary JSON are
+%  generated from the archived certificate and independent-verifier JSON
+%  by scripts/build_tables.py; do not edit tables/*.tex by hand.
+%
+%  Build:  tectonic -X compile main.tex --keep-logs --keep-intermediates
+%           (Tectonic 0.17.0; pdfLaTeX with bibtex also compiles the source)
+% ======================================================================
+\documentclass[11pt]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[round,authoryear,sort]{natbib}
+\setcitestyle{aysep={}}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+            urlcolor=blue!45!black]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\emergencystretch}{3em}
+\tolerance=3000
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\intv}[2]{[#1,\, #2]}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Rea}{Re}
+
+\input{tables/macros.tex}
+
+\title{\bfseries Computer-assisted KAM certificates for ten spatial\\
+three-body periodic orbits: an $\mathrm{SO}(3)$-reduced 8D chart,\\
+a C Taylor engine, and the cubic 6D Birkhoff twist}
+
+\author{Dongkeun Lee\\[2pt]
+\small CosmoSpace Inc., Busan, Republic of Korea\\
+\small \href{mailto:cosmospace.inc@gmail.com}{\texttt{cosmospace.inc@gmail.com}} (corresponding author)
+}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Computer-assisted KAM certificates are given for ten spatial (three-dimensional)
+Newtonian three-body periodic orbits with masses $(m_1,m_2,m_3)=(1,1,m_3)$ and non-zero
+total angular momentum $\mu$. The $\mathrm{SO}(3)$-reduced flow on the level
+$\abs{M}=\mu$ is written in an 8-dimensional canonical chart
+$(a,b,c,p_a,p_b,p_c,Z,\phi)$ whose momentum-sphere coordinates $(Z,\phi)$ keep the
+complete momentum dynamics; the return map lives on a 6-dimensional section
+$b=x\cdot y=0$. A validated fixed-step Taylor pipeline with a 17-variable polynomial
+extended field, Cauchy--Gronwall time tails and degree-3 spatial jets encloses in Arb
+arithmetic: (i) a fixed point of the reduced return map (6D Krawczyk test, reversor and
+half-period boxes); (ii) three simple elliptic multiplier pairs; (iii) non-resonance
+through order four; and (iv) the determinant of the $3\times3$ cubic Birkhoff twist
+matrix. Ten orbits of the Li--Liao 2026 catalogue pass all four stages: $O_9(1.0)$
+and, computed with a C Taylor engine \texttt{\_fast8d} (\SpeedupStep$\times$ faster per
+step than Python), $O_2(0.6)$, $O_2(1.4)$, $O_2(1.6)$, $O_4(2.0)$, $O_2(0.4)$,
+$O_1(1.5)$, $O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$. All ten pass an independent 235-bit fixed-point stage-1
+verifier. A tail tolerance $10^{-30}$ leaves the last stage of $O_4(2.0)$ and $O_2(0.4)$
+open; $10^{-34}$ closes both. $O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$ are planned at $10^{-34}$, and
+their independent tubes are $2\times10^{-24}$. A one-command audit
+re-checks the archived hashes and printed numbers
+(PASS). Closure in the full inertial frame is verified numerically, not enclosed, and no
+Lyapunov-stability claim is made.
+\end{abstract}
+
+\noindent\textbf{Keywords:} three-body problem; spatial periodic orbits; KAM theory;
+computer-assisted proof; interval arithmetic; Birkhoff normal form; twist condition.
+
+\smallskip
+\noindent\textbf{MSC 2020:} 37J40, 70F07, 65G20, 37M21.
+
+\tableofcontents
+
+% ======================================================================
+\section{Introduction}\label{sec:intro}
+% ======================================================================
+
+A numerical periodic orbit of the three-body problem is evidence, not proof. The published
+catalogues of the problem --- the 971 equal-mass planar initial conditions of
+\citet{HHT2026}, the 1,349 planar families with two equal masses and zero angular momentum
+of \citet{LiJingLiao2018}, the 135,445 planar orbits with three unequal masses and
+generally non-zero angular momentum of \citet{LiLiao2021}, and the 10,059 spatial orbits
+of \citet{LiLiao2026} --- are produced by high-order numerical integration with Newton
+refinement. Their reported digits are accurate but unverified. Whether a true periodic
+solution exists within a stated distance of a printed initial condition, whether the
+surrounding flow has invariant tori, and whether those tori have positive measure are
+separate questions that numerical integration cannot answer.
+
+For the figure-eight and a few choreographies these questions have been settled by
+computer-assisted proof \citep{CM2000,KZ2003,KapelaSimo2007}. For the planar problem we
+recently enclosed the four hypotheses of the Kapela--Sim\'o KAM criterion
+\citep{KS2017} for row~6 of the equal-mass catalogue of \citet{HHT2026} and for 113 rows
+of that catalogue \citep{Lee2026}, and for twenty catalogue orbits and six further
+orbits with three unequal masses \citep{LeePlanarUnequal}. The present paper is the
+companion for the spatial problem, where the three bodies move in $\R^3$ and the generic
+orbit carries a non-zero total angular momentum vector $L\neq0$.
+
+Three structural differences separate the spatial problem from the planar one. First,
+after removing translations the phase space is 12-dimensional and the reduction by
+rotations at fixed $L$ leaves 4 degrees of freedom: the reduced chart has dimension~8 and
+the Poincar\'e section dimension~6, so the return map has three multiplier pairs and its
+cubic Birkhoff normal form has 84 monomials and a $3\times3$ torsion matrix $D$. Second,
+the direction of the angular momentum in the body frame is dynamical and must be charted:
+we use the sphere coordinates $(Z,\phi)$ of the body-frame angular momentum $M$ on the
+level $\abs{M}=\mu$, which are canonical with $\{Z,\phi\}=1$ and keep the complete
+momentum dynamics. Third, the trigonometric chart introduces new divisors: besides the
+shape denominators $a$ and $c$ and the reduced mass-matrix determinant, the chart needs
+$\sqrt{\mu^2-Z^2}$ and $\sin\phi$, $\cos\phi$. A polynomial extended system of 17
+variables removes all divisions, square roots and trigonometric functions, so that the
+validated time tail remains an elementary Cauchy--Gronwall bound.
+
+\subsection{From the planar to the spatial problem}\label{sec:barrier}
+
+The planar certificates \citep{Lee2026,LeePlanarUnequal} act on a six-dimensional reduced
+flow $(q_1,q_2,q_3,p_1,p_2,p_3)$ whose return map on a four-dimensional section has two
+multiplier pairs and a $2\times2$ torsion matrix; its field becomes polynomial after the
+three auxiliary variables $i=1/q_1$, $r=(q_2^2+q_3^2)^{-3/2}$ and
+$v=((q_1-q_2)^2+q_3^2)^{-3/2}$ are adjoined, nine variables in all. In the spatial problem
+the reduction by rotations at fixed $|L|=\mu$ is a genuine quotient, because the direction
+of the angular momentum in the body frame is dynamical, and every object in the chain grows
+(Table~\ref{tab:barrier}): the leaf $|M|=\mu$ is charted by eight canonical coordinates,
+the section has dimension six, the return map has three multiplier pairs and a
+$3\times3$ torsion matrix $D$ (84 monomials in six variables), order-four non-resonance
+must be tested for 128 integer vectors instead of 40, and the degree-3 spatial jet has 165
+monomials in eight variables against 35 monomials in four variables for the planar section
+jet. The chart field is no longer rational in the state: the momentum sphere adds
+$\sqrt{\mu^2-Z^2}$, $\sin\phi$ and $\cos\phi$, and the QR body frame adds $a$, $c$,
+$I_{33}$, $d_{13}$ and $d_{23}$; adjoining nine auxiliary variables gives a 17-variable
+polynomial extended field (Section~\ref{sec:tail}).
+
+Three further obstacles are quantitative. (i) The per-step time tail $b\le\mathrm{tol}$
+enters the cubic coefficients inflated by Cauchy's estimate as $b/s^3$ with the spatial
+polydisc radius $s=2\times10^{-5}$ (a factor $1.25\times10^{14}$), and the chain
+amplifies the cubic radius by about $10^{14}$ (Section~\ref{sec:tol}); the spatial
+polydisc is ten times narrower than the planar $s=2\times10^{-4}$. (ii) The reduced orbits
+make close approaches: the shape coordinate $c$ drops to $0.04$--$0.06$ while the
+pointwise Lipschitz bound $h\|Df\|_\infty$ of a production step reaches 33--47, so the
+independent 235-bit verifier splits exactly those steps into dyadic substeps
+(Section~\ref{sec:indep-plan}). (iii) The box radius and chain width had to be
+re-calibrated: the nine C-engine orbits use $r=10^{-29}$ and $w=10^{-22}$ against the
+pilot values $r=10^{-33}$ and $w=10^{-27}$, because a box of radius $10^{-33}$ cannot
+contain the $K$ of their wider return-map defect, while the reversor map amplifies its
+argument and needs $r$ above about $10^{-30}$ for $S_6(K)\subset X$; at $r=10^{-29}$ the
+verified chain links remain below $1.5\times10^{-24}$, almost two orders of magnitude
+inside $w=10^{-22}$ (Tables~\ref{tab:stage1} and~\ref{tab:params}).
+
+The spatial run became affordable through a C extension engine. \texttt{\_fast8d.c}
+transcribes the 17D Picard series and the eight-variable degree-3 jet recursion expression
+by expression from the Python reference: the 17D series is \SpeedupSeries$\times$ faster,
+the degree-3 spatial jet \SpeedupJetThree$\times$ faster ($6.320$\,s $\to$ $2.360$\,s)
+and the complete chain step \SpeedupStep$\times$ faster on average ($\MeanTPy$\,s $\to$
+$\MeanTC$\,s), with a full regression on the 2,868 pilot steps in which all \RegDisplay{}
+jet intervals agree to their displayed digits and \RegBitExact{} (99.93\%) are bit
+identical (Section~\ref{sec:engine}). The speedup is thus an audited claim, not a
+benchmark: the engine reproduces the Python pilot cache bit by bit where rounding allows
+and to every printed digit everywhere else.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+Object & Planar (papers 1--2) & Spatial (this paper) \\
+\midrule
+Reduced flow chart & 6 coordinates $(q_1,q_2,q_3,p_1,p_2,p_3)$; zero angular momentum & 8 canonical coordinates $(a,b,c,p_a,p_b,p_c,Z,\phi)$ on $|M|=\mu$; $\mathrm{SO}(3)$ quotient \\
+Poincar\'e section & 4-dimensional & 6-dimensional \\
+Multiplier pairs & 2 & 3 \\
+Cubic Birkhoff torsion & $2\times2$ matrix $D$ & $3\times3$ matrix $D$; 84 section monomials \\
+Non-resonance vectors ($1\le|k|_1\le4$) & 40 & 128 \\
+Degree-3 jets & section: 35 monomials (4 variables) & section: 84 monomials (6 variables); spatial step: 165 monomials (8 variables) \\
+Polynomial extended field & 9 variables (6 + $i,r,v$) & 17 variables (8 + 9); adds $\sqrt{\mu^2-Z^2}$, $\sin\phi$, $\cos\phi$ \\
+Spatial polydisc radius $s$ & $2\times10^{-4}$ & $2\times10^{-5}$ \\
+Krawczyk box $r$ & $10^{-35}$ & $10^{-33}$ (pilot), $10^{-29}$ (C engine) \\
+Chain width $w$ & $10^{-29}$ (standard batch) & $10^{-27}$ (pilot), $10^{-22}$ (C engine) \\
+Per-step tail tolerance & $10^{-34}$ & $10^{-30}$; $10^{-34}$ for $O_4(2.0)$, $O_2(0.4)$, $O_7(1.9)$, $O_{21}(0.7)$, $O_{36}(0.9)$ \\
+Chain steps in archive & $2{,}135{,}594$ over 113 rows & $22{,}599$ over 10 orbits (655--4,694 each) \\
+Engine speedup & \texttt{fast\_engine} $1.82\times$ (row 1) & \texttt{\_fast8d} $1.89\times$ per step; series 3.1$\times$; jet deg 3 2.67$\times$ \\
+\bottomrule
+\end{tabular}
+\caption{The planar and spatial certificate chains side by side. Planar values are from
+the companion papers \citep{Lee2026,LeePlanarUnequal} (the chain width is the standard
+batch value; the rescue rows use tighter widths); spatial values are from
+Tables~\ref{tab:stage1}, \ref{tab:params} and Sections~\ref{sec:engine}--\ref{sec:indep-plan}.}
+\label{tab:barrier}
+\end{table}
+
+\paragraph{What is new.}
+\begin{enumerate}[label=(\roman*)]
+\item An 8-dimensional canonical $\mathrm{SO}(3)$-reduced chart
+  $(a,b,c,p_a,p_b,p_c,Z,\phi)$ on the leaf $\abs{M}=\mu$ (Section~\ref{sec:setting}),
+  with a 17-variable polynomial extended field and a validated fixed-step Taylor chain
+  with Cauchy--Gronwall time tails and degree-3 spatial jets
+  (Sections~\ref{sec:tail}--\ref{sec:krawczyk}). The reduced chart is cross-checked
+  against the full 12-dimensional Cartesian problem in double precision
+  (relative residual $\le \XcheckRhs$) and at 400 bits ($\le \XcheckHpRel$;
+  Section~\ref{sec:xcheck}).
+\item A 6D Krawczyk enclosure of a fixed point of the reduced return map with a
+  reversor and a half-period $S$-fixed box, three elliptic multiplier pairs,
+  order-$\le4$ non-resonance over the 128 integer vectors $1\le\abs{k}_1\le4$, and a
+  non-degenerate $3\times3$ cubic Birkhoff twist matrix $D$ on the validated jet
+  (Sections~\ref{sec:krawczyk}--\ref{sec:kam}).
+\item A C extension engine \texttt{\_fast8d} for the 17D time-Taylor series and the
+  8-variable degree-3 spatial jets, with the Python operation order transcribed
+  expression by expression, a \SpeedupStep$\times$ mean speedup per chain step, and a
+  full 2,868-step regression against the pilot cache in which all \RegDisplay{} jet
+  intervals agree to their displayed digits (Section~\ref{sec:engine}).
+\item \CntCertified{} spatial orbits of the \citet{LiLiao2026} catalogue ---
+  $O_9(1.0)$ from the pilot pipeline and $O_2(0.6)$, $O_2(1.4)$, $O_2(1.6)$, $O_4(2.0)$,
+  $O_2(0.4)$, $O_1(1.5)$, $O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$ from the C engine --- are four-stage
+  \texttt{CERTIFIED} and all \CntIndepPass{} pass an independent 235-bit fixed-point
+  stage-1 verifier (Sections~\ref{sec:catalogue} and~\ref{sec:independent}).
+\item The Cauchy-tail escalations of $O_4(2.0)$ and $O_2(0.4)$: a tail tolerance
+  $10^{-30}$ leaves the cubic jet radius of $O_4(2.0)$ at $\OfourAtTolThirtyJet$ with
+  $\det D$ straddling zero, and breaks the reversor inclusion of $O_2(0.4)$; re-planning
+  at $10^{-34}$ closes both stages (Sections~\ref{sec:tol} and~\ref{sec:o2m04}); the
+  $O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$ are $10^{-34}$ throughout and their independent verifiers
+  use the local tube tolerance $2\times10^{-24}$ (Section~\ref{sec:indep-plan}). The failed plans and
+  certificates are preserved in the archive.
+\item A screening of the \CatShort{} short-period linearly stable rows ($T<15$) of the
+  catalogue, leaving \CntCandidates{} candidates of which \CntCandCert{} are certified
+  here and \CntCandOut{} fail the screening thresholds, together with an extended screen
+  of the \ExtRows{} stable rows with $15\le T<40$ (\ExtHalfHits{} half-period hits,
+  \ExtScreened{} screened), from which $O_1(1.5)$, $O_{21}(0.7)$ and $O_{36}(0.9)$ are certified (Section~\ref{sec:screen}).
+  All tables and macros are generated from the archived certificates by
+  \texttt{scripts/build\_tables.py}.
+\item A measured closure boundary: Proposition~\ref{prop:screen} accounts for the
+  \ExclTotal{} excluded candidates by cause, Proposition~\ref{prop:margins} gives the
+  margins of the \CntCertified{} certificates, and Proposition~\ref{prop:tol} records
+  the $O_4(2.0)$ tail-tolerance escalation; a one-command audit
+  (\path{reproduce_and_audit.py}) re-hashes the archived certificates and re-checks
+  every printed number (Section~\ref{sec:repro}).
+\end{enumerate}
+
+Table~\ref{tab:prior} places these results against the computer-assisted literature. The
+cited works before this paper treat the planar problem (or the restricted problem): the
+figure-eight and choreographies \citep{CM2000,KZ2003,KapelaSimo2007,KS2017}, two
+figure-eight satellites \citep{NguyenZenodo}, the restricted problem
+\citep{CKM2023,CW2022}, numerical linear stability and catalogues
+\citep{DSHS2018,HHT2026,LiLiao2021}, and the planar certificates of this series
+\citep{Lee2026,LeePlanarUnequal}. The spatial catalogue of \citet{LiLiao2026} is the
+only spatial data set among them, and none of the cited works encloses an existence or
+KAM statement for a spatial orbit; the present paper adds the four-stage enclosure for
+ten of its rows.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\toprule
+Work & Orbit(s) & What is established \\
+\midrule
+\citet{CM2000} & planar figure-eight & existence (analytic proof) \\
+\citet{KZ2003}, \citet{KapelaSimo2007} & planar choreographies, figure-eight & existence by computer-assisted proof; enclosed linear stability of the figure-eight \\
+\citet{KS2017} & planar figure-eight & rigorous KAM criterion around arbitrary periodic orbits; the torsion determinant of the figure-eight \\
+\citet{NguyenZenodo} & two planar figure-eight satellites & computer-assisted KAM stability proofs \\
+\citet{CKM2023}, \citet{CW2022} & restricted three-body problem & validated existence for collision and near-collision orbits; interval validation of a twist condition along a normally hyperbolic manifold \\
+\citet{DSHS2018}, \citet{HHT2026} & planar equal-mass, zero angular momentum: 21 orbits, 971-row catalogue & numerical linear stability; high-precision initial conditions and stability angles; the twist condition is left open \\
+\citet{LiLiao2021} & planar unequal-mass, 135,445 orbits & numerical catalogue \\
+\citet{Lee2026} & planar equal-mass, 113 rows & four-stage interval certificates (existence, two elliptic pairs, order-4 non-resonance, $2\times2$ twist); independent 235-bit stage-1 verifier \\
+\citet{LeePlanarUnequal} & planar unequal-mass, 20 catalogue + 6 new orbits & four-stage interval certificates \\
+\citet{LiLiao2026} & spatial (3D), 10,059 orbits, $L\neq0$ & numerical catalogue with 15-digit data and linear-stability flags; no enclosure \\
+\addlinespace
+\textbf{This paper} & spatial (3D), 10 orbits & four-stage interval certificates in the $\mathrm{SO}(3)$-reduced 8D chart: 6D Krawczyk, three elliptic pairs, 128-vector order-4 non-resonance, $3\times3$ cubic twist; independent 235-bit stage-1 verifier 10/10; audited C engine; measured closure boundary \\
+\bottomrule
+\end{tabular}
+\caption{Computer-assisted and catalogue results for three-body periodic orbits before this
+work and in it. ``Planar'' is the coplanar problem; ``spatial'' is the three-dimensional
+problem with non-zero total angular momentum. No entry is a Lyapunov-stability statement.}
+\label{tab:prior}
+\end{table}
+
+\paragraph{What is not claimed.} The four-stage certificate concerns a fixed point of the
+6D return map of the \emph{reduced} 8D flow at fixed energy $E$ and angular momentum
+$\abs{M}=\mu$, i.e.\ a periodic orbit of the reduced flow. The closure of the orbit in
+the full inertial 12-dimensional frame is verified numerically on the 400-bit refined
+orbit and is not enclosed in the interval certificate; the same limitation is stated and
+discussed in Section~\ref{sec:limits}. No Lyapunov-stability claim is made, and the paper
+is a preprint, not peer reviewed.
+
+Table~\ref{tab:orbits} summarizes the certified orbits. Section~\ref{sec:setting} sets
+up the problem and the chart, Section~\ref{sec:certificate} the four certificate stages,
+Section~\ref{sec:engine} the C engine and its regression, Section~\ref{sec:catalogue}
+the screening and the certified numbers, Section~\ref{sec:independent} the independent
+verifier, and Sections~\ref{sec:repro}--\ref{sec:limits} the reproduction, the
+limitations and the conclusion.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\input{tables/tab_orbits.tex}
+\caption{The certified spatial orbits of the \citet{LiLiao2026} catalogue
+($m_1=m_2=1$). $\mu=\abs{L}$ is the total angular momentum, $T$ the certified period
+(interval midpoint; the interval contains the 400-bit refined period), $E$ the energy,
+crossings the number of crossings of the section $b=0$ per period (total/interior as
+counted by the chain), and ind.\ \textcircled{1} the verdict of the independent
+stage-1 verifier. Every orbit is four-stage \texttt{CERTIFIED}.}
+\label{tab:orbits}
+\end{table}
+
+% ======================================================================
+\section{Setting: the spatial problem and the \texorpdfstring{$\mathrm{SO}(3)$}{SO(3)}-reduced 8D chart}\label{sec:setting}
+% ======================================================================
+
+\subsection{The spatial three-body problem and the catalogue convention}\label{sec:problem}
+
+We consider three point masses $m_1,m_2,m_3>0$ with Newtonian potential
+\begin{equation}\label{eq:U}
+  U(r_1,r_2,r_3)=\frac{m_1m_2}{\abs{r_1-r_2}}+\frac{m_1m_3}{\abs{r_1-r_3}}
+  +\frac{m_2m_3}{\abs{r_2-r_3}},\qquad
+  m_i\ddot r_i=\frac{\partial U}{\partial r_i},\quad i=1,2,3 ,
+\end{equation}
+with centre of mass at the origin. The catalogue of \citet{LiLiao2026} uses
+$m_1=m_2=1$, $m_3=0.1,0.2,\dots,2.0$ and the initial-condition family
+\begin{equation}\label{eq:catalog}
+  r_1=(-1,0,0),\quad r_2=(1,0,0),\quad r_3=(0,0,z_0),\qquad
+  v_1=(v_x,v_y,v_z),\quad v_2=(v_x,v_y,-v_z),
+\end{equation}
+\begin{equation}\label{eq:catalogv}
+  v_3=\Bigl(-\frac{(m_1+m_2)v_x}{m_3},\;-\frac{(m_1+m_2)v_y}{m_3},\;0\Bigr),
+\end{equation}
+which satisfies the half-period symmetry $y(T/2)=S\,y(0)$ of the reversor $S$ of
+Section~\ref{sec:reversor}. Each catalogue row is printed to 15 significant digits in
+$(z_0,v_x,v_y,v_z,T)$ together with a linear-stability flag S (stable) or U (unstable).
+
+We introduce the Jacobi coordinates (with $M=m_1+m_2+m_3$)
+\begin{equation}\label{eq:jacobi}
+  x=r_1-r_2,\qquad y=r_3-\frac{m_1r_1+m_2r_2}{m_1+m_2},
+\end{equation}
+so that
+\begin{equation}\label{eq:jacobi2}
+  r_1=c_{13}x-\frac{m_3}{M}y,\quad r_2=-c_{23}x-\frac{m_3}{M}y,\quad
+  r_3=\frac{m_1+m_2}{M}y ,
+\end{equation}
+and set $\mu_{12}=m_1m_2/(m_1+m_2)$, $\mu_3=m_3(m_1+m_2)/M$, $c_{13}=m_2/(m_1+m_2)$,
+$c_{23}=m_1/(m_1+m_2)$. For $m_1=m_2=1$ one has $\mu_{12}=c_{13}=c_{23}=\tfrac12$ and
+$\mu_3=2m_3/(2+m_3)$. For the certified orbits $m_3$ is the exact rational
+$2/5,3/5,7/10,7/5,3/2,8/5,19/10,2$ (and $1$ for $O_9(1.0)$).
+
+\subsection{The body frame and the reduced Hamiltonian}\label{sec:reduction}
+
+Write the two Jacobi vectors in terms of the shape coordinates $(a,b,c)$ and a rotation
+matrix $R=[e_1\,e_2\,e_3]\in\mathrm{SO}(3)$:
+\begin{equation}\label{eq:shape}
+  a=\abs{x},\quad b=\frac{x\cdot y}{a},\quad c=\Bigl\lvert y-\frac{x\cdot y}{a^2}x\Bigr\rvert,\quad
+  e_1=\frac{x}{a},\quad e_2=\frac{y-b\,e_1}{c},\quad e_3=e_1\times e_2,
+\end{equation}
+\begin{equation}\label{eq:R}
+  x=R(a,0,0),\qquad y=R(b,c,0).
+\end{equation}
+This body frame (a QR decomposition of $(x,y)$) is smooth wherever $a>0$ and $c>0$, i.e.\
+at every non-collinear configuration, and needs no Euler angles. Let $\omega$ be the body
+angular velocity, $\dot R=R\hat\omega$. The kinetic energy in $(q,p)=((a,b,c),(p_a,p_b,p_c))$
+and the body-frame angular momentum $M$ is
+\begin{equation}\label{eq:T}
+  T=\tfrac12\omega^{\mathsf T}I(q)\omega+\omega^{\mathsf T}B\dot q+\tfrac12\dot q^{\mathsf T}g\dot q ,
+\end{equation}
+\begin{equation}\label{eq:Ig}
+  I(q)=\begin{pmatrix}
+    \mu_3 c^2 & -\mu_3bc & 0\\
+    -\mu_3bc & \mu_{12}a^2+\mu_3b^2 & 0\\
+    0 & 0 & \mu_{12}a^2+\mu_3(b^2+c^2)
+  \end{pmatrix},
+\end{equation}
+\begin{equation}\label{eq:Bbg}
+  B=e_3\beta^{\mathsf T},\qquad
+  \beta=(0,-\mu_3c,\mu_3b)^{\mathsf T},\qquad
+  g=\diag(\mu_{12},\mu_3,\mu_3).
+\end{equation}
+The reduced phase space is the 9-dimensional Poisson manifold $(q,p,M)$ with brackets
+$\{q_i,p_j\}=\delta_{ij}$, $\{M_i,M_j\}=-\varepsilon_{ijk}M_k$ and all cross brackets zero;
+its Casimir is $M_1^2+M_2^2+M_3^2=\mu^2$, so a level $\abs{M}=\mu$ is an 8-dimensional
+symplectic leaf. With
+\begin{equation}\label{eq:H}
+  u=I^{-1}M,\qquad \pi=p-\beta u_3,\qquad G=g-\frac{\beta\beta^{\mathsf T}}{I_{33}},\qquad
+  H(q,p,M)=\tfrac12M^{\mathsf T}I^{-1}M+\tfrac12\pi^{\mathsf T}G^{-1}\pi-U(a,b,c),
+\end{equation}
+where $U=m_1m_2/a+m_1m_3/d_{13}+m_2m_3/d_{23}$,
+$d_{13}=\sqrt{(c_{13}a-b)^2+c^2}$, $d_{23}=\sqrt{(c_{23}a+b)^2+c^2}$, the equations of
+motion are
+\begin{equation}\label{eq:field}
+  \dot q=\frac{\partial H}{\partial p}=G^{-1}\pi,\qquad
+  \dot p=-\frac{\partial H}{\partial q}\Big|_{p,M},\qquad
+  \dot M=M\times\frac{\partial H}{\partial M},\qquad
+  \frac{\partial H}{\partial M}=u-\frac{e_3(\beta\cdot\dot q)}{I_{33}} .
+\end{equation}
+The matrix $G$ is positive definite wherever $c>0$, and $I_{33}>0$ wherever $a>0$.
+
+\subsection{The 8D canonical chart and the momentum sphere}\label{sec:chart}
+
+On the leaf $\abs{M}=\mu$ the body-frame angular momentum $M\in S^2_\mu$ is parameterised
+by the sphere coordinates $(Z,\phi)$ in a fixed orthonormal body frame
+$(f_1,f_2,f_3)$, chosen once per orbit:
+\begin{equation}\label{eq:Msphere}
+  M(Z,\phi)=\sqrt{\mu^2-Z^2}\,\bigl(\cos\phi\,f_1+\sin\phi\,f_2\bigr)+Z\,f_3 .
+\end{equation}
+With the canonical pairs $(a,p_a)$, $(b,p_b)$, $(c,p_c)$, $(Z,\phi)$ (so $\{Z,\phi\}=1$)
+the 8-dimensional chart is
+\begin{equation}\label{eq:chart}
+  y=(a,b,c,p_a,p_b,p_c,Z,\phi),\qquad H_8(y)=H\bigl(q,p,M(Z,\phi)\bigr),\qquad
+  \dot y=J_8\nabla H_8(y),
+\end{equation}
+where $J_8$ is the standard symplectic matrix. Explicitly, with
+$\dot M=M\times\partial H/\partial M$ from~\eqref{eq:field},
+$e_\phi(\phi)=\cos\phi\,f_2-\sin\phi\,f_1$ and $r=\sqrt{\mu^2-Z^2}$,
+\begin{equation}\label{eq:chartfield}
+  \dot Z=\dot M\cdot f_3,\qquad \dot\phi=\frac{\dot M\cdot e_\phi}{r},\qquad
+  \dot a=\frac{\partial H}{\partial p_a},\ \ \dot b=\frac{\partial H}{\partial p_b},\ \
+  \dot c=\frac{\partial H}{\partial p_c},\ \
+  \dot p_a=-\frac{\partial H}{\partial a},\ \dots
+\end{equation}
+The chart is regular wherever $a>0$, $c>0$ and $\abs{Z}<\mu$. For a numerical orbit the
+frame vector $f_3$ is chosen per orbit by a numerical minimisation of the cap
+\begin{equation}\label{eq:cap}
+  \kappa(f_3)=\max_{0\le t\le T}\frac{\abs{M(t)\cdot f_3}}{\mu}<1,
+\end{equation}
+which guarantees $\abs{Z(t)}\le\kappa\mu<\mu$ on the whole orbit; the stored vectors
+$f_1,f_2,f_3$ lie in \texttt{frame.json} of each orbit (the optimised raw $f_3$ is in
+\texttt{registry.json}). The search is a small linear optimisation over $f_3\in S^2$ on
+the sampled orbit. The values of $\kappa$ of the screened candidates are listed in
+Table~\ref{tab:cands}.
+
+\subsection{The section, the return map and the period}\label{sec:section}
+
+Let $\Sigma=\{y:\ b=0\}$ be the hyperplane $x\cdot y=0$ with orientation $\dot b>0$. On
+$\Sigma$ the energy $H(y)=E$ eliminates $p_b$ (on the branch carrying the orbit):
+the section coordinates are
+\begin{equation}\label{eq:section}
+  x_6=(a,c,Z,p_a,p_c,\phi)\in\R^6,
+\end{equation}
+and the embedding $E:x_6\mapsto y\in\R^8$ with $b=0$ and $H(y)=E$ is algebraic; the
+projection $\pi_6$ returns $x_6=(y_a,y_c,y_Z,y_{p_a},y_{p_c},y_\phi)$. Every step
+encloses whether $b$ can vanish on the step tube; when it can, the step tube carries a
+definite sign of $\dot b$ and opposite endpoint signs, which encloses exactly one
+crossing and its time. Over one period the chains of the ten orbits count $4,8,12,16,20,28$
+crossings of $b=0$ ($3,7,11,15,19,27$ interior; Table~\ref{tab:stage1}).
+
+Let $\mathcal P$ be the return map of the reduced flow~\eqref{eq:chartfield} to the
+section $\Sigma$ at the landing crossing near the catalogue period $T$ (the last crossing
+of the chain), expressed in the coordinates~\eqref{eq:section} at fixed $E$ and fixed
+$\abs{M}=\mu$. Its fixed point is the zero of $F(x_6)=\mathcal P(x_6)-x_6$. The catalogue initial condition \eqref{eq:catalog}
+lies on $\Sigma$ with
+\begin{equation}\label{eq:x6star}
+  x_6^\ast=(2,\,\abs{z_0},\,Z^\ast,\,0,\,0,\,0),\qquad
+  Z^\ast=M(0)\cdot f_3 ,
+\end{equation}
+where $Z^\ast$ is the component of the initial body-frame angular momentum along $f_3$
+(stored in \texttt{frame.json}). The refined initial data \eqref{eq:catalog} and the
+period are re-refined at 400 bits by Gauss--Newton on the half-period conditions
+$r_1(\tau)-R_zr_2(0)=0$, $v_1(\tau)+R_zv_2(0)=0$ ($\tau=T/2$, $12$ cartesian equations
+for $(z_0,v_x,v_y,v_z,\tau)$); the final Newton residuals are between
+\MinRefinedRes{} and \MaxRefinedRes{} (Table~\ref{tab:params} of the appendix lists the
+refined coordinates). The time $\tau$ of the return near $T$ is enclosed by the return
+map of the certificate; the period interval contains the 400-bit refined period to
+within \MaxTShift.
+
+\subsection{The reversor \texorpdfstring{$S$}{S} and the half-period box}\label{sec:reversor}
+
+Let $R_z$ be the rotation by $\pi$ about the $z$-axis. The catalogue family~\eqref{eq:catalog}
+is invariant under the reversor
+\begin{equation}\label{eq:S}
+  S(r_1,r_2,r_3,v_1,v_2,v_3)=\bigl(R_zr_2,\ R_zr_1,\ R_zr_3;\ -R_zv_2,\ -R_zv_1,\ -R_zv_3\bigr),
+\end{equation}
+which conjugates the flow to its inverse ($S\circ\varphi_t=\varphi_{-t}\circ S$),
+$S^2=\mathrm{id}$. The initial condition~\eqref{eq:catalog} lies in $\operatorname{Fix}(S)$:
+the first six coordinates satisfy $r_1=R_zr_2$, $v_1=-R_zv_2$, and the rest follow from
+the centre-of-mass condition. On the section $\Sigma$ near $x_6^\ast$ the induced
+reversor is
+\begin{equation}\label{eq:S6}
+  S_6(x_6)=(a,c,Z,-p_a,-p_c,-\phi),\qquad x_6^\ast\in\operatorname{Fix}(S_6).
+\end{equation}
+The certificate checks the full-period Krawczyk box $X\ni x_6^\ast$ with the inclusion
+$S_6(K)\subset X$, and a companion Krawczyk box on the return to the section at $T/2$
+(the $S$-fixed crossing), again with $S_6(K)\subset X$. By uniqueness the fixed point is
+identified with its reversal, so $p_a=p_c=\phi=0$ at the fixed point together with the
+corresponding relations for its mid-point. For a reversor-symmetric orbit whose endpoints
+at $t=0$ and $t=\tau$ both lie in $\operatorname{Fix}(S)$, the reversibility identity
+identifies the second half-period with the reversed first one; the numerical closure of
+the refined orbit in the full 12-dimensional Cartesian frame is recorded by the final
+Newton residual (and, where stored, the half-period residual and closure bound) in
+\texttt{refined.json}.
+
+\subsection{Cross-check of the reduced chart against the Cartesian flow}\label{sec:xcheck}
+
+The chart~\eqref{eq:chart}--\eqref{eq:chartfield} is a reduction of the Cartesian
+problem~\eqref{eq:U}: given a 12-dimensional state, $(a,b,c)$ are the shape invariants
+\eqref{eq:shape}, $(p_a,p_b,p_c)$ the conjugate momenta and $M$ the body-frame angular
+momentum. Two independent cross-checks were run on random spatial states with
+$\mu\neq0$ and masses $(1,1,1)$, $(1,1,0.5)$, $(1,1,1.3)$. In double precision
+(\texttt{xcheck8d.py}, nine states), the time derivative of the chart state compared with
+the reduced field ~\eqref{eq:field} has maximal relative error \XcheckRhs; over a
+trajectory to $T=0.5$ (DOP853) the maximal position deviation is \XcheckDr\ and the
+maximal velocity deviation \XcheckDv, while energy and angular momentum along the
+trajectory agree to $\XcheckTrajL$.
+At 400 bits (\texttt{xcheck\_hp.py}, four states, times $0,0.7,1.6,3.1$), the identity
+$d/dt\,\mathrm{Chart}(y_{\mathrm{cart}}(t))=\mathrm{vecfield}(\mathrm{Chart}(y_{\mathrm{cart}}(t)))$
+holds with maximal relative residual \XcheckHpRel, while $\abs{H-E}\le\XcheckHpD$ and
+$\bigl\lvert\abs{M}-\abs{L}\bigr\rvert\le\XcheckHpM$. On the $O_9(1.0)$ orbit, the
+8-dimensional chart flow reproduces the orbit of the refined 400-bit shooting, and the
+pilot $6\times6$ finite-difference monodromy has symplectic residual \FloquetSymp\ and
+$\abs{\det-1}\le\FloquetDet$.
+
+% ======================================================================
+\section{The four-stage certificate}\label{sec:certificate}
+% ======================================================================
+
+\subsection{Summary of the stages}\label{sec:stages}
+
+For every certified orbit the pipeline (a) plans a validated fixed-step time-Taylor
+integration of the 8D chart on the section box, (b) builds the step cache with the C
+engine, (c) verifies the 8D chain with the 6D Krawczyk test and produces a validated
+degree-3 jet of the 6D return map, and (d) evaluates the 6D Birkhoff normal form on that
+jet. The certificate JSON has the four stages
+\begin{enumerate}[label=(S\arabic*),start=1]
+\item \emph{existence and uniqueness} of a fixed point of $\mathcal P$ on the box
+  $X=x_6^\ast\pm r$ (validated chain, 6D Krawczyk, $K\subset X$, $S_6(K)\subset X$,
+  companion box at $T/2$, period enclosure, crossing enclosure);
+\item \emph{linear stability}: three simple multiplier pairs on the unit circle;
+\item \emph{non-resonance} through order four: no product of multipliers of order
+  $1\le\abs{k}_1\le4$ equals $1$;
+\item \emph{cubic twist}: the determinant of the $3\times3$ torsion matrix $D$ of the
+  cubic Birkhoff normal form of $\mathcal P$ is bounded away from zero.
+\end{enumerate}
+The verdict is \texttt{CERTIFIED} if all four stages pass. The archived certificate
+carries the exact rational endpoints of the box, the period interval, the energy
+interval, the Krawczyk images, the elliptic data, the determinant interval, the stage
+verdicts and SHA-256 hashes of the plan, jet, frame, refined data and independent
+verifier files.
+
+\subsection{A validated time step: the 17D polynomial extended field}\label{sec:tail}
+
+The chart field~\eqref{eq:chartfield} is not polynomial: it divides by $a$, $c$, $I_{33}$,
+$d_{13}$, $d_{23}$ and $R=\sqrt{\mu^2-Z^2}$, and evaluates $\sin\phi,\cos\phi$. We
+therefore transport it to the polynomial extended system of 17 variables
+\begin{equation}\label{eq:ext}
+  Y=(a,b,c,p_a,p_b,p_c,Z,\phi,\ w_a,w_c,w_I,G_{13},G_{23},R,W_R,S_N,C_S)
+\end{equation}
+with $w_a=1/a$, $w_c=1/c$, $w_I=1/I_{33}$, $G_{13}=1/d_{13}$, $G_{23}=1/d_{23}$,
+$R=\sqrt{\mu^2-Z^2}$, $W_R=1/R$, $S_N=\sin\phi$, $C_S=\cos\phi$. Each extra variable
+obeys its induced ODE (e.g.\ $\dot w_a=-w_a^2\dot a$, $\dot R=-Z\dot Z/R$, $\dot S_N=C_S\dot\phi$);
+the algebraic relations are invariants of the extended system and hold along the flow
+that starts on the chart (Section~\ref{sec:chart}). The chart flow is the restriction of
+the polynomial extended field to that invariant 8-dimensional manifold.
+
+For a box of initial data, let $P(t)=\sum_{n<N}c_nt^n$ be the Taylor polynomial produced
+by Picard iteration of $Y(t)=Y_0+\int_0^t F(Y(s))\,ds$ in Arb/Acb series arithmetic, of
+order $N$ (\emph{time terms}), and let $M>N$ be the order through which the coefficients
+are enclosed. The defect and the Gronwall bound are
+\begin{equation}\label{eq:defect}
+  H=\sup_{\abs t\le R}\abs{F(P(t))-P'(t)}
+   \le\sum_{n<M}\bigl\lvert[F(P)]_n-(n+1)c_{n+1}\bigr\rvert R^n,
+\end{equation}
+\begin{equation}\label{eq:gronwall}
+  E=\frac{R}{M}\bigl(H+LE\bigr),\qquad L_{ij}=\sup_{\text{tube}}\abs{\frac{\partial F_i}{\partial Y_j}}
+\end{equation}
+with $E$ evaluated by monotone interval iteration from $E=0$. Then for every step
+$0<h\le R$
+\begin{equation}\label{eq:tail}
+  \sum_{n\ge N}\abs{c_n}h^n\ \le\ \sum_{N\le n<M}\abs{c_n}h^n+E\Bigl(\frac{h}{R}\Bigr)^M,
+\end{equation}
+and, for $n\ge M$, $\abs{c_n}\le E R^{-n}$ (Appendix~\ref{app:tail}). The same $E$ bounds
+the coefficients of the tail on every complex polydisc of radius $s$ about a real base
+point; this is the Cauchy inflation
+\begin{equation}\label{eq:cauchy}
+  \bigl\lvert[y^\beta]\operatorname{tail}_j\bigr\rvert\le \frac{T_j}{s^{\abs\beta}},
+  \qquad \abs\beta\le3,
+\end{equation}
+used to make the degree-3 spatial jet an enclosure.
+
+The parameter plan of the \CntCertified{} orbits is given in Table~\ref{tab:params} (working
+precision \PlanPrec{} bits, time terms $N=\PlanTerms$, tail terms $M=\PlanTailTerms$
+(the pilot plan of $O_9(1.0)$ uses $M=34$), complex time-disc radius $R_{\mathrm{disc}}=0.01$,
+spatial polydisc radius $s=\PlanSpace$, largest time step $1/128$, series box radius
+$10^{-80}$, and step tail limit $\mathrm{tol}=10^{-30}$ except for $O_4(2.0)$,
+$O_2(0.4)$, $O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$, which use $10^{-34}$; Section~\ref{sec:tol}). The step length is dyadic and bisected until the
+bound~\eqref{eq:tail} is below $\mathrm{tol}$; the sample times and the step lengths are
+exact rationals. At the 200-bit working precision the truncation and rounding bounds
+leave more than 15 decimal digits of headroom above the smallest enclosure scale.
+
+\subsection{Fixed steps, degree-3 spatial jets and the chain}\label{sec:chain}
+
+On each step the pipeline encloses the 8-variable degree-3 spatial jet of the time
+$h$ map about the step centre: $1+8+36+120=165$ monomials, with coefficients inflated by
+the Cauchy bound~\eqref{eq:cauchy}. The jet of the 6D section return map has
+$1+6+21+56=84$ monomials in $x_6-x_6^\ast$. The chain of step maps is composed in the
+6D ring jet while the 8D state and its first derivative travel along with it; each link
+deviation is bounded by the chain width $w$ ($10^{-22}$ for the C-engine orbits, $10^{-27}$
+for $O_9(1.0)$). Table~\ref{tab:stage1} lists, per orbit, the number of steps, the box
+radius $r$, the chain width $w$, the Krawczyk ratio $K/r$ at the full period and at the
+$T/2$ box, the largest verified chain link and the largest time tail. All
+\CntStagePass{} orbits satisfy every stage-1 inclusion.
+
+\subsection{Existence and uniqueness: the 6D Krawczyk test}\label{sec:krawczyk}
+
+\begin{theorem}[Krawczyk]\label{thm:krawczyk}
+On an analytic chart and a convex box $X\ni z_c$, let $f_c\ni F(z_c)$ and
+$\mathcal A\supset DF(X)$, and take any point matrix $C$. If
+\[
+  K=z_c-Cf_c+\bigl(I-C\mathcal A\bigr)(X-z_c)\subset\operatorname{int}X,
+  \qquad \norm{I-C\mathcal A}_\infty<1,
+\]
+then $z\mapsto z-CF(z)$ maps $X$ into itself and is a contraction; $CDF$ is invertible,
+hence $C$ is invertible; $F$ has exactly one zero in $X$, it lies in $K$, and its
+derivative there is non-singular.
+\end{theorem}
+
+Here $F=\mathcal P-\mathrm{id}$ in the six section coordinates, $DF=D\Phi-I$ is enclosed
+on the box with the same validated jet transport that carries the flow derivative, and
+$C$ is a point preconditioner obtained from the centre. The fixed point is certified in
+the box $X=x_6^\ast\pm r$ with $r=10^{-29}$ for the C-engine orbits and $r=10^{-33}$ for
+$O_9(1.0)$; the Krawczyk ratio is $K/r\in[\MinKr,\MaxKr]$ over the \CntCertified{} orbits, and the
+companion $T/2$ box passes with $K/r\in[\MinHalfKr,\MaxHalfKr]$. The defect
+$\norm{D\Phi-I}$ ranges from \MinDefect{} to \MaxDefect; the largest verified chain link
+is \MaxLink{} and the largest enclosed time tail is $\MaxTail$ (above the per-step
+limit only by the rounding of the printed bound). The period is enclosed by
+$\tau=\sum_jh_j+h\,z_{\mathrm{land}}$, $z_{\mathrm{land}}$ being the interval Newton
+enclosure of the landing time on the last step; the resulting period interval width is
+between \MinTWidth{} and \MaxTWidth. The certified period interval contains the 400-bit
+refined period; the midpoint difference is at most \MaxTShift.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_stage1.tex}
+\caption{Stage 1 per orbit: validated chain and 6D Krawczyk data. $r$ is the box radius
+of $X=x_6^\ast\pm r$, $w$ the chain width limit, $K/r$ the Krawczyk inclusion ratio at
+the full period and at the companion $T/2$ $S$-fixed box, ``max chain link'' the largest
+link deviation of the chain (certified upper bound), ``time tail'' the largest enclosed
+time tail over the steps, and crossings the count of crossings of $b=0$ per period
+(total/interior).}
+\label{tab:stage1}
+\end{table}
+
+\subsection{Linear stability and non-resonance}\label{sec:linear}
+
+The return derivative $L=D\mathcal P$ is a real symplectic $6\times6$ matrix. Its
+characteristic polynomial is reciprocal, $\det(\lambda I-L)=\lambda^6p(\lambda+\lambda^{-1})$
+with the cubic
+\begin{equation}\label{eq:charpoly}
+  p(s)=s^3+c_1s^2+(c_2-3)s+(c_3-2c_1)=0,
+\end{equation}
+whose three simple roots $s_j\in(-2,2)$ are enclosed by interval Newton iteration. Each
+root in $(-2,2)$ corresponds to a complex conjugate multiplier pair
+$\lambda_j=e^{\pm2\pi i\alpha_j}$ on the unit circle with
+$\alpha_j=\arccos(s_j/2)/(2\pi)\in(0,\tfrac12)$. The Krein sign $\sigma_j=\pm1$ is fixed
+by $\sigma_j\operatorname{sign}\operatorname{Im}\omega(v_j,\bar v_j)$ for the normalised
+eigenvector after the Rump eigen-decomposition; it determines the signature of the
+quadratic normal form and enters the torsion matrix~\eqref{eq:D}. All \CntCertified{} orbits have
+three distinct simple roots in $(-2,2)$ (Table~\ref{tab:stage23}), hence linear stability.
+
+The Kapela--Sim\'o criterion needs $\lambda_1^{k_1}\lambda_2^{k_2}\lambda_3^{k_3}\neq1$
+for every integer vector $k$ with $1\le\abs{k}_1=\abs{k_1}+\abs{k_2}+\abs{k_3}\le4$;
+in frequency form this is $\abs{k\cdot\alpha-m}\neq0$ for those $k$ and every $m\in\Z$,
+equivalently the multiplier gap $\bigl\lvert\prod_j\mu_{0,j}^{k_j}-1\bigr\rvert\neq0$.
+There are 128 such $k$; all are tested. The minimum multiplier gap ranges from
+\MinMultGap{} to \MaxMultGap, the minimum angle gap from \MinAngleGap{} to \MaxAngleGap,
+and the minimum quadratic divisor of the normal form from \MinQuad{} to \MaxQuad.
+Table~\ref{tab:stage23} gives the enclosures of $s_j$, $\alpha_j$ (in ascending
+$\alpha$ order) and the Krein signs in the same order.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/tab_stage23.tex}
+\caption{Stages 2--3 per orbit. $\alpha_1<\alpha_2<\alpha_3$ (cycles per return) are the
+three rotation frequencies of the elliptic multiplier pairs,
+$\alpha_j=\arccos(s_j/2)/(2\pi)$; the $s_j$ are listed in the same (descending) order and
+$\sigma$ gives the Krein signs in that ascending-$\alpha$ order. ``mult.\ gap'' is the
+minimum of $\abs{\prod_j\mu_{0,j}^{k_j}-1}$ over the 128 integer vectors
+$1\le\abs k_1\le4$; ``angle gap'' the minimum of $\abs{k\cdot\alpha-m}$; ``quad.\ min''
+the minimum quadratic divisor of the cubic normal form. All quantities are certified
+lower bounds rounded down except ``quad.\ min'' (midpoint).}
+\label{tab:stage23}
+\end{table}
+
+\subsection{The cubic 6D Birkhoff normal form and the twist}\label{sec:twist}
+
+In the complex eigenbasis of the multipliers write the return map as
+$G(u)=\Lambda u+G_2(u)+G_3(u)+\cdots$ and seek $\Psi(u)=u+Q_2(u)$ with
+$G\circ\Psi=\Psi\circ(\Lambda+H_3)$ through degree three. The solution is
+\begin{equation}\label{eq:conj}
+  (Q_2)_{i,m}=\frac{(G_2)_{i,m}}{\mu_0^{m}-\mu_{0,i}},\qquad
+  H_3=G_3+DG_2(u)\,Q_2(u),
+\end{equation}
+where $\mu_0$ denotes the eigenvalues of $\Lambda$ (the letter $\mu$ alone is kept for
+$\abs{L}$ throughout) and $DG_2$ is evaluated at $u$. For $p=e_j+e_k+e_{k+3}$ put
+\begin{equation}\label{eq:D}
+  c_{jk}=[u^p](H_3)_j,\qquad d_{jk}=\frac{c_{jk}}{2\pi i\,\lambda_j},\qquad
+  D_{jk}=\sigma_j\,\Rea\,d_{jk}.
+\end{equation}
+The determinant is computed from the three distinct enclosed columns,
+never from a symmetrised matrix; the antisymmetric gaps $D_{ij}-D_{ji}$ are checked to
+contain zero (the symmetry gap is at most $\MaxSymGap$ in absolute value on all
+\CntCertified{} orbits) and the uniform cubic radius at the origin of the chain is at most
+$\MaxUniformRadius$. Zero is excluded from every $\det D$ enclosure: all \CntCertified{} enclosures lie in
+$[-86{,}091.1,\,-7.105]$, with the largest relative width $\MaxDetDRel$ of the centre
+(Table~\ref{tab:stage4}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\input{tables/tab_stage4.tex}
+\caption{Stage 4 per orbit: the outward enclosure of $\det D$ of the $3\times3$ cubic
+Birkhoff torsion matrix, its width and its width relative to the centre. The twist
+column is ``yes'' when the interval excludes zero.}
+\label{tab:stage4}
+\end{table}
+
+\subsection{The KAM conclusion}\label{sec:kam}
+
+\begin{theorem}[Kapela--Sim\'o criterion; see \citet{KS2017}]\label{thm:criterion}
+Let a real-analytic symplectic map on a six-dimensional symplectic manifold have a fixed
+point with simple multipliers $\lambda_j,\bar\lambda_j$ on the unit circle, $j=1,2,3$.
+Suppose $\lambda_1^{k_1}\lambda_2^{k_2}\lambda_3^{k_3}\neq1$ for every integer vector
+$k$ with $1\le\abs{k_1}+\abs{k_2}+\abs{k_3}\le4$, and suppose the torsion matrix of its
+cubic Birkhoff normal form has non-zero determinant. Then every neighbourhood of the
+fixed point contains invariant three-dimensional tori whose union has positive measure.
+\end{theorem}
+
+\begin{corollary}\label{cor:kam}
+For the spatial Newtonian three-body problem~\eqref{eq:U} at fixed energy $E$ and fixed
+angular momentum $\abs{M}=\mu$, the reduced return map $\mathcal P$ of
+Section~\ref{sec:section} has, for each of the \CntCertified{} orbits of
+Table~\ref{tab:orbits}, a fixed point $x_6^\ast$ which is the unique zero of
+$F=\mathcal P-\mathrm{id}$ in the archived box $X$, with three simple multiplier pairs on
+the unit circle, no resonance of order $\le4$, and cubic Birkhoff torsion determinant
+bounded away from zero by the listed interval. Consequently every neighbourhood of
+$x_6^\ast$ contains invariant three-dimensional tori whose union has positive measure;
+in the reduced flow on this energy level the periodic orbit is accumulated by invariant
+four-tori. This is the main statement of the paper; the closure of the orbit in the full
+12-dimensional frame is verified numerically on the refined orbit
+(Section~\ref{sec:limits}).
+\end{corollary}
+
+The invariant three-tori do not separate the six-dimensional section, so
+Corollary~\ref{cor:kam} is not a confinement statement for the flow at a distance from
+the orbit, and it is not Lyapunov stability.
+
+% ======================================================================
+\section{The C Taylor engine \texttt{\_fast8d}}\label{sec:engine}
+% ======================================================================
+
+\subsection{Design}\label{sec:engine-design}
+
+The validated step of Section~\ref{sec:tail} consists of two interval operations per
+step: the 17-variable time-Taylor series (\texttt{series\_ext}) and the 8-variable
+degree-3 spatial jet (\texttt{fixed8}), plus the polynomial vector field evaluated as a
+series or as a jet. The C extension \texttt{\_fast8d.c} implements both.
+\texttt{build\_fast8d.py} compiles it with \texttt{zig cc} (ziglang 0.17.1) against the
+FLINT, GMP and MPFR headers of \texttt{fast\_engine/\_toolchain/} and links the
+\texttt{libflint} bundled in \texttt{python-flint}; the result
+\texttt{\_fast8d.cpython-312-x86\_64-linux-gnu.so} exposes packed-arb/acb conversion, the
+mass-frame constant block \texttt{Fr} (17 constants), the 17D Picard series
+\texttt{series\_ext\_arb}/\texttt{series\_ext\_acb} built on \texttt{arb\_poly} and
+\texttt{acb\_poly}, and the 8-variable degree-3 jet recursion \texttt{fixed8} over the
+165 monomials. The vector field is transcribed expression by expression from the Python
+chart into \texttt{vf8\_ext.inc} (two instantiations, arb and acb), and the jet
+arithmetic and field into \texttt{jet8.inc}; \texttt{fast8d.py} is the Python wrapper
+and \texttt{local8d\_fast.py} is a drop-in replacement for \texttt{local8d.piece8}.
+
+The correspondence is at the level of the arithmetic operation order, including the
+left-association order. Four transcription discrepancies were found and corrected during
+the comparison: (1) the double negation in the argument $r=\sqrt{\mu^2-z^2}$ of the
+reciprocal (the Python $\_\_rsub\_\_=-self+o$ had been transcribed with a second sign
+flip); (2) in $dU/db$ a scalar product result had been written to \texttt{t2} while the
+zero polynomial \texttt{t} was multiplied instead; (3) the products $\mu_3bb$ and
+$\mu_3cc$ are evaluated by Python as $(\mu_3b)b$ whereas C formed $\mu_3(b^2)$, which
+changes the radius by a few ULP; (4) the jet pool limit exceeded the pool (NEWP 400
+against 120, raised to 600). After these corrections the C engine reproduces the Python
+pilot cache to the displayed digits (Section~\ref{sec:regress}).
+
+\subsection{Benchmarks}\label{sec:bench}
+
+Table~\ref{tab:bench-ops} compares single operations at 200 bits on one core; the
+biggest gain is the 17D arb series \texttt{series\_ext} ($\SpeedupSeries\times$) and the
+degree-3 spatial jet \texttt{fixed8} ($2.67\times$, 6.320\,s $\to$ 2.360\,s). The C
+degree-3 breakdown is $0.017$\,s (degree 1), $0.26$\,s (degree 2) and $1.68$\,s
+(degree 3, of which \MullowCalls{} calls of \texttt{arb\_poly\_mullow} take $1.35$\,s),
+plus about $0.4$\,s for the time-matrix recursion. A FLINT microbenchmark gives
+6.0--9.6\,$\mu$s for one \texttt{arb\_poly\_mullow} of length 40 at 200 bits and
+14.8\,$\mu$s for the corresponding \texttt{acb\_poly\_mullow}; the remaining C cost is
+therefore dominated by the FLINT low-level multiplication and, in our estimate, by
+cache misses on the scattered coefficient arrays of the jet pool.
+
+Table~\ref{tab:bench-step} gives the complete chain step \texttt{piece8} (C series and
+C jet plus the Python tail bound, chart-tube test and evaluation) on the first four
+steps of $O_9(1.0)$. The mean is \MeanTC\,s against \MeanTPy\,s in Python
+($\SpeedupStep\times$; the single-step speedup is up to $\MaxStepSpeedup\times$ at step~0). The C
+time of ten steps is \MeanTCten\,s on average (\TenMin--\TenMax\,s). All runs use two
+workers at most.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\input{tables/tab_bench_ops.tex}
+\caption{Single-operation benchmark at 200 bits, one core: Python (\texttt{three\_d\_pilot})
+against the C extension \texttt{\_fast8d}. \texttt{series\_ext} is the 17D time-Taylor
+series of the extended field ($N=40$ for arb, $M=44$ for acb complex-box tails);
+\texttt{fixed8} is the 8-variable degree-3 spatial jet. The speedup is the ratio of the
+measured times (reported to the precision of the source snapshot).}
+\label{tab:bench-ops}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\input{tables/tab_bench_step.tex}
+\caption{Chain-step benchmark (\texttt{piece8}) on the first four steps of $O_9(1.0)$:
+Python \texttt{local8d.piece8} against the C drop-in \texttt{local8d\_fast.piece8}
+(seconds; mean and speedup as recorded in the benchmark JSON).}
+\label{tab:bench-step}
+\end{table}
+
+\subsection{Full regression on \texorpdfstring{$O_9(1.0)$}{O9(1.0)}}\label{sec:regress}
+
+The C engine was regression-tested on the whole pilot orbit $O_9(1.0)$: all 2,868 steps
+of the validated plan were rebuilt with the C engine and compared line by line with the
+pilot cache of \texttt{three\_d\_pilot}. Table~\ref{tab:regression} summarizes the
+comparison. The $D$ jet has \RegIntervals{} intervals over the 2,868 steps; \RegBitExact{}
+are bit identical and all \RegDisplay{} agree to their displayed digits, the centre
+values being bit identical (the maximal radius difference is \RegMaxRad). The endpoint
+encodings (yenc, \RegYenc{} intervals) and the minimal-distance records
+(\RegDist) are identical. The diagonal block (tube bound, derivative, endpoint and tail
+bound) has \RegDiag{} intervals, of which \RegDiagExact{} are bit identical; the only
+difference is in the last displayed digits of the tail bound $b$ (maximal centre
+difference $5.78\times10^{-48}$, relative \RegTailRel). On the first ten steps the
+relative midpoint difference of the $D$ jet is at most \RegTenStepRel, the interval
+representatives agree completely, and the tail bound agrees to nine digits. Running the
+verification and normal-form pipeline on the C cache reproduces the certified numbers of
+the pilot certificate (Krawczyk ratio, $\alpha$, jet radii, $\det D$).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_regression.tex}
+\caption{Full regression of the C engine on the 2,868 steps of $O_9(1.0)$ against the
+pilot cache: intervals, bit-identical count, count agreeing to the displayed digits,
+maximal centre difference and maximal radius difference. ``---'' marks a quantity not
+defined for the minimal-distance record.}
+\label{tab:regression}
+\end{table}
+
+% ======================================================================
+\section{Screening the catalogue and the certified orbits}\label{sec:catalogue}
+% ======================================================================
+
+\subsection{The catalogue and the screening}\label{sec:screen}
+
+The catalogue of \citet{LiLiao2026} has \CatRows{} rows $O_{\mathrm{index}}(m_3)$ with
+$m_3=0.1,\dots,2.0$; \CatStable{} are flagged linearly stable (S) and \CatUnstable{}
+unstable (U). We restrict the screening to the stable rows with catalogue period
+$T<15$: there are \CatShort{} of them. Each was checked by a $12\times12$ Jacobi
+monodromy (analytic variational equations, DOP853) for the three elliptic multiplier
+pairs, the non-resonance gap over $1\le\abs k_1\le4$, the minimum pair distance
+$r_{\min}$ and the transversality $\dot b(0)>0$ at the section; \CatHalf{} of them also
+pass the half-period return condition of the reduced chart (the half-period state on
+the section has the chart coordinates of $x_6^\ast$ up to the energy elimination). For
+each surviving orbit the sphere-frame vector $f_3$ is optimised on the sampled orbit to
+minimise the cap $\kappa$ of~\eqref{eq:cap}; all \CntCandidates{} candidates have
+$\kappa<1$ (maximal value \MaxCmin). Table~\ref{tab:cands} lists the \CntCandidates{}
+candidates with their printed period, cap, non-resonance gap, minimum pair distance and
+$\dot b(0)$.
+
+An extended screen covers the stable rows with $15\le T<40$: of the \ExtRows{} such rows
+\ExtHalfHits{} pass the same half-period probe, and all \ExtScreened{} were screened with
+the same monodromy, gap, $r_{\min}$ and cap tests. \ExtThresholdPass{} of them pass both
+the gap and the distance thresholds: the pilot orbit $O_9(1.0)$ (which lies in this
+band), $O_1(1.5)$ and $O_{21}(0.7)$ (gap \ExtTwoOneGap, $r_{\min}$ \ExtTwoOneRmin,
+$\kappa$ \ExtTwoOneCap), and $O_{36}(0.9)$ (gap \ExtThreeSixGap, $r_{\min}$
+\ExtThreeSixRmin, $\kappa$ \ExtThreeSixCap); all four are certified here.
+$O_{13}(0.9)$ has gap \ExtOneThreeGap, below the gap threshold.
+
+The \CntCertified{} certified orbits are the pilot orbit $O_9(1.0)$ (the first orbit
+processed, not in the candidate list), $O_1(1.5)$, $O_{21}(0.7)$ and $O_{36}(0.9)$ from the extended
+band, and \CntCandCert{} of the \CntCandidates{} short-period candidates. Over all \CntCertified{}
+certified orbits the gap is at least \MinGapCertified, $r_{\min}$ at least
+\MinRminCertified{} and the cap at least $\ExtTwoOneCap$ (attained by $O_{21}(0.7)$). Of the \CntCandCert{}
+certified candidates, \CntCandCertPass{} pass both screening thresholds (gap
+$\ge\MinGapCertPass$, $r_{\min}\ge\MinRminCertPass$,
+$\MinCminCertPass\le\kappa\le\MaxCminCertified$); the sixth, $O_7(1.9)$, has
+$r_{\min}=\OsevenRmin$ just below the $0.045$ distance filter (gap \OsevenGap, cap
+\OsevenCap), was re-selected from the excluded list and is certified here (Section~\ref{sec:neworbits}).
+The \CntCandOut{} remaining excluded candidates fail at least one of the two screening
+thresholds (gap below $0.004$, or $r_{\min}\le0.045$); all \CntCandidates{} candidates
+have $\kappa<1$. The candidate $O_2(0.4)$ (gap \MinGapCert, $r_{\min}$ 0.0662, $\kappa$
+0.182), with tag \texttt{o2\_m04}, was certified after re-planning its tail tolerance at
+$10^{-34}$ (Section~\ref{sec:o2m04}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\input{tables/tab_candidates.tex}
+\caption{The \CntCandidates{} candidates of the screening of the \CatShort{} stable rows
+with $T<15$ of the \citet{LiLiao2026} catalogue, ordered by $m_3$: printed catalogue
+period $T$, optimal momentum-sphere cap $\kappa=\max_t\abs{M(t)\cdot f_3}/\mu$, minimum
+non-resonance gap, minimum pair distance $r_{\min}$, $\dot b(0)$ at the section, and
+status (CERTIFIED: four-stage certified in this paper; out: excluded by the screening
+thresholds; the CERTIFIED row $O_7(1.9)$ lies just below the $r_{\min}$ filter and was
+re-selected).}
+\label{tab:cands}
+\end{table}
+
+\begin{proposition}[Screening exclusion boundary]\label{prop:screen}
+Among the \ExclTotal{} excluded candidates of Table~\ref{tab:cands}, \ExclGapCount{}
+violate the non-resonance threshold (gap $<0.004$), \ExclRminCount{} violate the
+minimum-pair-distance threshold ($r_{\min}\le0.045$), and \ExclBothCount{} violate both;
+the split is therefore \ExclGapOnlyCount{} excluded by the gap alone and
+\ExclRminOnlyCount{} by $r_{\min}$ alone (Table~\ref{tab:excl}). Over the excluded
+candidates the gap ranges from \ExclGapMin{} to \ExclGapMax{} and $r_{\min}$ from
+\ExclRminMin{} to \ExclRminMax; among those failing the gap threshold the largest gap is
+$\ExclGapBelowMax<0.004$, and among those failing the distance threshold the largest
+$r_{\min}$ is $\ExclRminBelowMax\le0.045$. Among the \CntCandCert{} certified
+candidates, \CntCandCertPass{} satisfy both thresholds
+($\text{gap}\ge\MinGapCertPass$, $r_{\min}\ge\MinRminCertPass$,
+$\MinCminCertPass\le\kappa\le\MaxCminCertified$); the sixth, $O_7(1.9)$, lies just
+below the distance filter at $r_{\min}=\OsevenRmin$ but has gap $\OsevenGap$ and was
+certified by re-selection. All \CntCandidates{} candidates have $\kappa<1$, with
+largest cap $\MaxCmin$.
+\end{proposition}
+
+\begin{proof}
+Direct evaluation of the screening table: a candidate has status \texttt{out} exactly when
+$\text{gap}<0.004$ or $r_{\min}\le0.045$, and the two sets overlap on the \ExclBothCount{}
+candidates that fail both. The \CntCandCert{} rows of Table~\ref{tab:cands} marked
+\texttt{CERTIFIED} give the stated bounds. The thresholds are screen filters fixed
+before any certificate was attempted, not impossibility statements: $O_7(1.9)$ lies
+below the distance filter and is certified here (Section~\ref{sec:limits}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\input{tables/tab_excl.tex}
+\caption{Exclusion accounting of the \ExclTotal{} candidates with status \texttt{out} in
+Table~\ref{tab:cands}. Each row gives the criterion, the number of candidates satisfying
+it, and the smallest and largest value of the failing quantity within that row (the gap
+of the first row, $r_{\min}$ of the second); ``---'' marks the overlap and single-cause
+rows for which no range is reported. Of the \CntCandCert{} certified candidates,
+\CntCandCertPass{} satisfy $\text{gap}\ge\MinGapCertPass$ and
+$r_{\min}\ge\MinRminCertPass$, while $O_7(1.9)$ lies just below the distance filter and
+was certified by re-selection (Proposition~\ref{prop:screen}).}
+\label{tab:excl}
+\end{table}
+
+\subsection{The certified numbers}\label{sec:results}
+
+The \CntCertified{} certified orbits cover $m_3\in\{0.4,0.6,0.7,1.0,1.4,1.5,1.6,1.9,2.0\}$,
+periods $T\in[\MinT,\MaxT]$ and angular momentum $\mu\in[\MinMu,\MaxMu]$
+(Table~\ref{tab:orbits}). The nine C-engine orbits were refined at 400 bits, framed,
+planned, built, verified and finished in the general pipeline; $O_9(1.0)$ is the pilot
+certificate. The total number of chain steps is \SumSteps{} over the \CntCertified{}
+orbits (\MinSteps{} to \MaxSteps{} per orbit), each with a 6D Krawczyk box, a companion
+$T/2$ box and a validated degree-3 jet. Across the \CntCertified{} orbits: $K/r$ is
+between \MinKr{} and \MaxKr; the $T/2$ ratio between \MinHalfKr{} and \MaxHalfKr; the
+largest chain link is $\MaxLink$ and the time tail is at most $\MaxTail$; the jet radii
+satisfy $\rho_1\le\MaxJetOne$, $\rho_2\le\MaxJetTwo$ and
+$\MinJetThree\le\rho_3\le\MaxJetThree$; the torsion determinant has
+$\MinDetDAbs\le\abs{\det D}\le\MaxDetDAbs$ with maximal relative width $\MaxDetDRel$;
+and the independent verifier passes \CntIndepPass/\CntCertified{}
+(Table~\ref{tab:indep}). All \CntCertified{} orbits are four-stage \texttt{CERTIFIED}.
+
+\begin{proposition}[Margins of the \CntCertified{} certificates]\label{prop:margins}
+Over the \CntCertified{} certified orbits all inclusions hold with the following margins:
+\begin{enumerate}[label=(\roman*)]
+\item $K/r\le\MaxKr$ at the full period and $K/r\le\MaxHalfKr$ at the $T/2$ $S$-fixed
+  box; the largest verified chain link is $\MaxLink$, at most one eighth of the
+  corresponding chain-width limit (the tightest ratio is $1.22\times10^{-28}$ against
+  $10^{-27}$ for $O_9(1.0)$); the largest time tail is $\MaxTail$;
+\item the jet radii satisfy $\rho_1\le\MaxJetOne$, $\rho_2\le\MaxJetTwo$ and
+  $\MinJetThree\le\rho_3\le\MaxJetThree$;
+\item $\abs{\det D}\ge\MinDetDAbs$, the largest relative width of the determinant
+  enclosure is $\MaxDetDRel$, the symmetry gap is at most $\MaxSymGap$ and the uniform
+  cubic radius at the origin of the chain is at most $\MaxUniformRadius$;
+\item the smallest multiplier gap is $\MinMultGap$, the smallest angle gap
+  $\MinAngleGap$ and the smallest quadratic divisor $\MinQuad$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Read off Tables~\ref{tab:stage1}, \ref{tab:stage23}, \ref{tab:stage4}, \ref{tab:tol}
+and \ref{tab:params} and the archived certificates; the summary values are those checked
+against the certificate JSON by \texttt{scripts/verify\_tables.py}
+(Proposition~\ref{prop:screen} uses the same summary).
+\end{proof}
+
+\subsection{The \texorpdfstring{$O_4(2.0)$}{O4(2.0)} Cauchy-tail escalation}\label{sec:tol}
+
+The orbit $O_4(2.0)$ is one of two for which the default tail tolerance
+$10^{-30}$ did not close stage~4 (the other is $O_2(0.4)$, Section~\ref{sec:o2m04}), and
+the reason is instructive. With the
+$\mathrm{tol}=10^{-30}$ plan (1751 steps) stage~1 passes with the worst Krawczyk ratio
+$\OfourAtTolThirtyKr$, but the cubic jet radius at the origin of the chain is
+$\rho_3=\OfourAtTolThirtyJet$ and the torsion determinant interval
+$[-27.911,\,+7.930]$ (width \OfourAtTolThirtyDetW) contains zero; stage~4 therefore
+fails and the verdict is \texttt{FAILED} (reason ``stage not closed''). The cause is the
+Cauchy inflation~\eqref{eq:cauchy}: every step's ball radius carries the tail bound
+$b\le\mathrm{tol}$, inflated as $b/s^3$ with $s=2\times10^{-5}$, and the chain
+amplifies the cubic radius by about $10^{14}$ over the 1,751 steps. Decreasing the box
+radius $r$ has no effect on the jet radius (observed identical), and $r\le10^{-32}$
+breaks the inclusion $S_6(K)\subset X$.
+
+Lowering the per-step tail tolerance to $10^{-34}$ shrinks the step length to about
+$0.79$ of the old one and raises the number of steps to \OfourAtTolThirtyFourSteps; the
+cubic jet radius drops to $\OfourAtTolThirtyFourJet$ (a factor \OfourJetDrop) and the
+determinant interval becomes $[-9.9928,\,-9.9890]$ with width
+\OfourAtTolThirtyFourDetW, excluding zero; stage~4 passes and the orbit is
+\texttt{CERTIFIED} (Table~\ref{tab:tol}). The failed $\mathrm{tol}=10^{-30}$ plan, cache
+and certificate are preserved unchanged in \texttt{orbits/o4\_m20/attic\_tol1e-30/}.
+The remaining C-engine orbits ($O_2(0.6)$, $O_2(1.4)$, $O_2(1.6)$, $O_1(1.5)$) pass
+stage~4 at $\mathrm{tol}=10^{-30}$ with cubic jet radii at most $2.7\times10^{-2}$;
+$O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$ are planned at $\mathrm{tol}=10^{-34}$ from the start and
+have cubic jet radii $4.71\times10^{-2}$, $6.18\times10^{-2}$ and $1.97\times10^{-3}$.
+
+\begin{proposition}[Tail-tolerance closure boundary for $O_4(2.0)$]\label{prop:tol}
+For $O_4(2.0)$ the stage-1 chain closes at both tail tolerances, but stage~4 closes at
+only one of them:
+\begin{enumerate}[label=(\roman*)]
+\item at $\mathrm{tol}=10^{-30}$ (\OfourAtTolThirtySteps{} steps) the 6D Krawczyk test
+  passes with $K/r=\OfourAtTolThirtyKr$, while the cubic jet radius is
+  $\rho_3=\OfourAtTolThirtyJet$ and the torsion interval
+  $[\OfourThirtyDetLo,\OfourThirtyDetHi]$ (width \OfourAtTolThirtyDetW) contains zero;
+\item at $\mathrm{tol}=10^{-34}$ (\OfourAtTolThirtyFourSteps{} steps) one has
+  $K/r=\OfourAtTolThirtyFourKr$, the cubic radius is
+  $\rho_3=\OfourAtTolThirtyFourJet$, smaller by a factor \OfourJetDrop, and the torsion
+  interval $[\OfourThirtyFourDetLo,\OfourThirtyFourDetHi]$ (width
+  \OfourAtTolThirtyFourDetW) excludes zero.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Both plans pass stage~1 (Table~\ref{tab:tol}); at $10^{-30}$ the failure is the sign of the
+determinant only. The per-step tail bound $b\le\mathrm{tol}$ enters the cubic jet
+coefficients inflated by Cauchy's estimate as $b/s^3$ with $s=2\times10^{-5}$, and the
+chain amplifies the cubic radius by about $10^{14}$ over the \OfourAtTolThirtySteps{}
+steps. Tightening the tolerance to $10^{-34}$ shortens the steps
+(\OfourAtTolThirtyFourSteps{} against \OfourAtTolThirtySteps{}) and reduces the cubic
+radius by the factor \OfourJetDrop. Reducing the box radius $r$ leaves the jet radius
+unchanged (observed identical), and $r\le10^{-32}$ breaks $S_6(K)\subset X$; the failed
+plan, cache and certificate are kept in \texttt{orbits/o4\_m20/attic\_tol1e-30/}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\input{tables/tab_tol.tex}
+\caption{The two plans of $O_4(2.0)$: the default tail tolerance $10^{-30}$ (stage 4
+fails, $\det D$ straddles zero) and the re-planned tolerance $10^{-34}$ (stage 4 passes).
+The first row is the archived failed certificate; the second is the certified orbit.}
+\label{tab:tol}
+\end{table}
+
+\subsection{The candidate \texorpdfstring{$O_2(0.4)$}{O2(0.4)}: tail-tolerance escalation}\label{sec:o2m04}
+
+The candidate $O_2(0.4)$ ($m_3=0.4$, $T=12.732332$ printed, $\kappa=0.182$, gap $0.00583$,
+$r_{\min}=0.0662$) was processed under the tag \texttt{o2\_m04} of the pipeline of
+Section~\ref{sec:certificate}. Like $O_4(2.0)$ it does not close with the default tail
+tolerance $10^{-30}$: at $\mathrm{tol}=10^{-30}$ (1987 steps) stages 2 and 3 pass and
+stage~1 passes the Krawczyk test ($K/r=4.59\times10^{-3}$ at the full period,
+$1.42\times10^{-3}$ at the $T/2$ box), but the cubic jet radius grows to $7075.8$ so that
+$S_6(K)\subset X$ fails, and stage~4 fails with $\det D$ straddling zero
+($[-2.341\times10^{8},\,2.340\times10^{8}]$). Re-planning at $\mathrm{tol}=10^{-34}$
+(2125 steps) gives the certified orbit: $K/r=6.45\times10^{-8}$ at the full period and
+$1.70\times10^{-8}$ at the $T/2$ box, jet radii
+$(2.03\times10^{-21},\,5.13\times10^{-11},\,8.44\times10^{-1})$, and determinant
+interval $[-86{,}091.0,\,-78{,}277.8]$ excluding zero. The independent verifier passes
+with 4473 refined steps ($K/r=1.32\times10^{-7}$, $T/2$ ratio $4.66\times10^{-8}$). The
+failed $\mathrm{tol}=10^{-30}$ plan, cache and certificate are preserved in
+\texttt{orbits/o2\_m04/attic\_tol1e-30/}.
+
+\subsection{The added orbits \texorpdfstring{$O_1(1.5)$}{O1(1.5)}, \texorpdfstring{$O_7(1.9)$}{O7(1.9)}, \texorpdfstring{$O_{21}(0.7)$}{O21(0.7)} and \texorpdfstring{$O_{36}(0.9)$}{O36(0.9)}}\label{sec:neworbits}
+
+$O_1(1.5)$ (tag \texttt{o1\_m15}, $m_3=1.5$, $T=\OoneT$, $\mu=\OoneMu$) is the first
+certified orbit of the family $O_1$ and the first certification from the extended
+screen $15\le T<40$ (the pilot $O_9(1.0)$ also lies in that band).
+It is planned at $\mathrm{tol}=10^{-30}$ (\OoneSteps{} steps, 16 crossings of $b=0$,
+15 interior) and closes stage~1 with $K/r=\OoneKr$ at the full period and $\OoneHalfKr$
+at the companion $T/2$ box; its jet radii are $(\OoneJetOne,\OoneJetTwo,\OoneJetThree)$
+and its torsion interval is $[\OoneDetLo,\OoneDetHi]$. The independent verifier passes
+with \OoneIndSteps{} steps ($K/r=\OoneIndKr$, $T/2$ ratio $\OoneIndHalf$).
+
+$O_7(1.9)$ (tag \texttt{o7\_m19}, $m_3=1.9$, $T=\OsevenT$, $\mu=\OsevenMu$) was among
+the \CatHalf{} short-period candidates but was excluded there only by the
+$r_{\min}\le0.045$ filter ($r_{\min}=\OsevenRmin$); it was re-selected and certified. It
+is planned at $\mathrm{tol}=10^{-34}$ (\OsevenSteps{} steps, 12 crossings, 11 interior)
+and closes stage~1 with $K/r=\OsevenKr$ and $\OsevenHalfKr$ at the $T/2$ box; its jet
+radii are $(\OsevenJetOne,\OsevenJetTwo,\OsevenJetThree)$ and
+$\det D\in[\OsevenDetLo,\OsevenDetHi]$. The independent verifier uses
+\OsevenIndSteps{} steps at the local Gronwall tube tolerance $2\times10^{-24}$ (chain
+width claim $10^{-22}$) and passes with $K/r=\OsevenIndKr$ and $T/2$ ratio
+$\OsevenIndHalf$; the measured peak chain deviation $\OsevenPeak$ exceeds $10^{-24}$ by
+44\%, which is why the $10^{-24}$ cache was discarded (kept in
+\path{orbits/o7_m19/attic_indep_eps1e-24/}) and the run repeated at $2\times10^{-24}$
+(Section~\ref{sec:indep-plan}).
+
+$O_{21}(0.7)$ (tag \texttt{o21\_m07}, $m_3=0.7$, $T=\OtwooneT$, $\mu=\OtwooneMu$) is
+the highest-gap row of the extended screen ($15\le T<40$) and the longest-period orbit
+certified here. It is planned at $\mathrm{tol}=10^{-34}$ (\OtwooneSteps{} steps, 20
+crossings, 19 interior) and closes stage~1 with $K/r=\OtwooneKr$ at the full period and
+$\OtwooneHalfKr$ at the $T/2$ box; its jet radii are
+$(\OtwooneJetOne,\OtwooneJetTwo,\OtwooneJetThree)$ and
+$\det D\in[\OtwooneDetLo,\OtwooneDetHi]$. Its independent plan has \OtwooneIndSteps{}
+refined steps and, cached from the start at the local Gronwall tube tolerance
+$2\times10^{-24}$ (chain width claim $10^{-22}$), passes with $K/r=\OtwooneIndKr$,
+$T/2$ ratio $\OtwooneIndHalf$ and measured peak chain deviation $\OtwoonePeak$ (below
+even $10^{-24}$; Section~\ref{sec:indep-plan}).
+
+$O_{36}(0.9)$ (tag \texttt{o36\_m09}, $m_3=0.9$, $T=\OthreesixT$, $\mu=\OthreesixMu$)
+is the longest-period orbit certified here and the last threshold-passing row of the
+extended screen (gap \ExtThreeSixGap, $r_{\min}$ \ExtThreeSixRmin, $\kappa$
+\ExtThreeSixCap) to be closed. It is planned at $\mathrm{tol}=10^{-34}$
+(\OthreesixSteps{} steps, 28 crossings, 27 interior) and closes stage~1 with
+$K/r=\OthreesixKr$ at the full period and $\OthreesixHalfKr$ at the $T/2$ box; its jet
+radii are $(\OthreesixJetOne,\OthreesixJetTwo,\OthreesixJetThree)$ and
+$\det D\in[\OthreesixDetLo,\OthreesixDetHi]$. Its independent plan has
+\OthreesixIndSteps{} refined steps and, at the local Gronwall tube tolerance
+$2\times10^{-24}$ (chain width claim $10^{-22}$), passes with
+$K/r=\OthreesixIndKr$, $T/2$ ratio $\OthreesixIndHalf$ and measured peak chain deviation
+$\OthreesixPeak$ (below even $10^{-24}$; Section~\ref{sec:indep-plan}).
+
+% ======================================================================
+\section{Independent verification}\label{sec:independent}
+% ======================================================================
+
+\subsection{A second program with a different arithmetic and field derivation}\label{sec:indep-program}
+
+The stage-1 certificate was checked again by a self-contained verifier: the pilot
+program \path{three_d_pilot/indep_3d.py} for $O_9(1.0)$, and its multi-orbit
+generalisation \path{three_d_c_engine/indep_3d_multi.py} for arbitrary rational
+$m_3$. It imports none of the producer modules \texttt{chart3d}, \texttt{chart8d},
+\texttt{local8d}, \texttt{valid8d}, \texttt{section8d}, \texttt{ring6d}. It
+re-derives the vector field from the reduced Hamiltonian~\eqref{eq:H} in its 9D Poisson
+formulation, transported to the sphere chart $M(Z,\phi)$ as the canonical gradient
+\begin{equation}\label{eq:indepfield}
+  f(y)=J_8\,\nabla_y H_8(y),\qquad
+  H_8(y)=H\bigl(q,p,M(Z,\phi)\bigr),
+\end{equation}
+so that the field value and its $8\times8$ Jacobian are obtained by automatic
+differentiation of one scalar function (second-order forward jets), rather than by the
+explicit Poisson expression~\eqref{eq:field} of the producer. The two field expressions
+agree on the orbit states to \IndepSelftestMax{} (selftest of the verifier), and the
+verifier's landing derivative $D\Phi$ agrees with the linear jet of the producer to
+double-precision rounding. The arithmetic is 235-bit fixed-point integer arithmetic with
+integer Taylor models of order \IndepOrder{} and tangent degree \IndepTangent, a
+Gronwall tube bound with the standard exponential factor, a re-centred 8D frame chain,
+6D Krawczyk with an exact rational inverse of the centre Jacobian, the reversor $S_6$
+checked from the independent 12D Cartesian embedding, the $T/2$ $S$-fixed box, and the
+period interval; all of them are computed from the independently planned steps. The
+order $\IndepOrder$ is chosen so that the per-step truncation of the compositions
+$\sqrt{\mu^2-Z^2}$ and $\sin\phi,\cos\phi$ sits far below the fixed-point grid
+($2^{-235}\approx1.8\times10^{-71}$); the largest independent step defect is
+\MaxIndepDefect{} and the largest time tail \MaxIndepTail.
+
+\subsection{Independently refined step plans}\label{sec:indep-plan}
+
+The production step plan has dyadic steps up to $1/128$. Near the close approaches the
+pointwise Lipschitz bound $h\norm{Df}_\infty$ of a single step reaches $33$--$47$ (the
+shape coordinate $c$ drops to $0.04$--$0.06$), and the conservative Gronwall factor
+$\exp(L)$ of the independent verifier inflates the step enclosures beyond what the
+certified box radius $r=10^{-29}$ can absorb. \texttt{make\_indep\_plan.py} therefore
+splits exactly the steps with $h\norm{Df}_\infty>4$ into $2^k$ equal dyadic substeps
+($n_{\mathrm{sub}}\le16$) and builds proposals with the verifier's own Taylor series;
+all other steps keep the production proposal state. The resulting independent plans have
+between \MinIndepSteps{} and \MaxIndepSteps{} steps (total \SumIndepSteps; Table~\ref{tab:indep}).
+The chain tolerance recorded by the verifier is $10^{-22}$ for $O_2(0.6)$, $O_2(1.4)$
+and $O_2(1.6)$, $10^{-24}$ for $O_4(2.0)$, $O_2(0.4)$ and $O_1(1.5)$, $2\times10^{-24}$
+for $O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$, and $10^{-27}$ for $O_9(1.0)$; the chain width claim
+is $10^{-22}$ for every multi-orbit run. The local Gronwall tube bound per step is
+$10^{-24}$ for the multi-orbit runs except $O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$, which record
+$2\times10^{-24}$ (a fiftieth of the chain width $10^{-22}$; certificate fields
+\texttt{chain\_tolerance} and \texttt{chain\_width\_claim}). The proof checks the
+measured deviation and the tube bound a posteriori. For $O_7(1.9)$ the measured peak
+chain deviation reaches $\OsevenPeak$ and an initial run at the usual $10^{-24}$ bound
+fails this check, so its $10^{-24}$ cache is preserved in
+\path{orbits/o7_m19/attic_indep_eps1e-24/} and the run was repeated at $2\times10^{-24}$;
+for $O_{21}(0.7)$ the measured peak $\OtwoonePeak$ and for $O_{36}(0.9)$ the measured
+peak $\OthreesixPeak$ lie below even $10^{-24}$, and their
+caches were built at $2\times10^{-24}$ from the start.
+
+\subsection{Results}\label{sec:indep-results}
+
+Table~\ref{tab:indep} shows the independent stage-1 verdict for all \CntCertified{}
+orbits: all \CntIndepPass{} pass. The contraction $\norm{I-C(D\Phi-I)}$ of the independent Krawczyk
+map ranges from \MinContraction{} to \MaxContraction; the peak chain deviation from
+\MinPeakDev{} to \MaxPeakDev; the independent $K/r$ from \MinIndepKr{} to \MaxIndepKr{}
+and the $T/2$ ratio from \MinIndepHalfKr{} to \MaxIndepHalfKr. The independent norm
+$\norm{D\Phi-I}$ is \MinIndepDPhi--\MaxIndepDPhi{} (the pilot $O_9(1.0)$ has the largest
+value, reflecting the larger tangent growth of its longer orbit). In every orbit the
+independent test establishes $K\subset X$, $S_6(K)\subset X$, the $T/2$ $S$-fixed box
+and the period claim; the proof itself takes at most \MaxProveSec\,s per orbit. For
+$O_9(1.0)$ the independent Krawczyk ratio ($6.31\times10^{-10}$) is larger than the
+producer's ($1.31\times10^{-13}$) because the fixed-point interval of the fixed-point
+arithmetic is wider, while its contraction is smaller; both are far below one.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_independent.tex}
+\caption{Independent stage-1 verifier (\texttt{indep\_3d\_multi.py}; pilot
+\texttt{indep\_3d.py} for $O_9(1.0)$): 235-bit fixed-point arithmetic, order $\IndepOrder$,
+tangent degree $\IndepTangent$, independently refined plan steps, section crossings,
+contraction $\norm{I-C(D\Phi-I)}$, peak chain deviation, independent $K/r$ at the full
+period and at the $T/2$ box, and verdict. All \CntCertified{} pass.}
+\label{tab:indep}
+\end{table}
+
+\subsection{What independence does and does not establish}\label{sec:indep-scope}
+
+The independent verifier covers stage~1 only: existence and local uniqueness of the
+fixed point of the reduced return map, crossings, reversor and $T/2$ box, and the period
+enclosure. Stages 2--4 (linear stability, non-resonance, cubic twist) are evaluated by
+the producer pipeline on the validated degree-3 jet; they are pure Arb interval
+evaluations of the 6D Birkhoff normal form (84 monomials) on that jet, but they are not
+re-run by the independent program. The independent program uses a different arithmetic
+(235-bit fixed point against 200-bit Arb), a different derivation of the field (canonical
+gradient of the single scalar $H_8$ against the explicit Poisson expression), a different
+step plan and its own event and embedding code; it shares with the producer only the
+mathematical problem statement. Both programs were written by the same author in the
+same environment, which limits the notion of independence in the usual sense. The
+certificate JSON records the SHA-256 hashes of the plan, jet, frame, refined data,
+independent result and independent plan files; \texttt{scripts/verify\_tables.py}
+re-checks them.
+
+% ======================================================================
+\section{Reproduction, data and cost}\label{sec:repro}
+% ======================================================================
+
+\paragraph{Computing environment.} Python 3.12.16 with \texttt{python-flint} 0.9.0
+(FLINT 3.6.0, Arb/Acb) on x86-64 Linux. The C extension is built once with
+\texttt{build\_fast8d.py} (ziglang 0.17.1, \texttt{zig cc}); no compiler is needed to
+replay the verification, which reads the archived plan and cache. No decision is taken
+on a floating-point midpoint: every inequality that decides a stage is evaluated
+outward, and the stage verdicts read the interval inclusions and the sign of the
+$\det D$ interval.
+
+\paragraph{Data and files.} \begin{sloppypar}The package of this paper is
+\texttt{three-body-kam/paper3\_3d\_unequal/}. It contains \texttt{main.tex},
+\texttt{references.bib}, the generated \texttt{tables/} and \texttt{data/}, and the
+scripts \texttt{scripts/build\_tables.py} (which regenerates every table and macro from
+the archived JSON), \texttt{scripts/verify\_tables.py} and
+\texttt{reproduce\_and\_audit.py} (the one-command audit below). The archived read-only inputs
+are
+\begin{itemize}[before=\raggedright]
+\item \path{expansion_3d_unequal/three_d_pilot/}: the pilot certificate
+  \path{o9_certified_certificate.json}, its independent verifier result
+  \path{indep_o9_results.json}, \path{frame8d.json}, \path{plan8d.json},
+  \path{jet8d.json}, \path{birkhoff8d_results.json}, \path{o9_refined.json}, and the
+  cross-check records \path{xcheck8d_results.json} and \path{xcheck_hp_results.json};
+\item \path{expansion_3d_unequal/three_d_c_engine/orbits/<tag>/} for the nine C-engine
+  orbits: the certificate \path{cert_<tag>.json}, \path{independent1.json},
+  \path{refined.json}, \path{frame.json}, \path{plan.json}, \path{plan8d.json},
+  \path{jet_<tag>.json}, \path{birkhoff8d_results.json}, \path{plan_indep.json} and the
+  step cache \path{cache.p*.jsonl} / \path{indep3d.p*.jsonl};
+\item \path{expansion_3d_unequal/three_d_c_engine/}: \path{orbits/registry.json},
+  \path{candidates.json}, \path{half_hits.json}, \path{screen15.json},
+  \path{screen_ext_probe_15_40.json}, \path{screen_ext_candidates.json},
+  \path{bench_4steps_py.json}, \path{bench_10steps_fast.json}, the engine source
+  \path{_fast8d.c}, \path{vf8_ext.inc}, \path{jet8.inc}, \path{build_fast8d.py},
+  \path{fast8d.py}, \path{local8d_fast.py}, the pipeline
+  \path{multi_pipeline.py}, \path{verify_multi.py}, \path{finish_multi.py},
+  \path{indep_3d_multi.py}, \path{make_indep_plan.py}, the archived failed plan
+  \path{orbits/o4_m20/attic_tol1e-30/} and the superseded independent cache
+  \path{orbits/o7_m19/attic_indep_eps1e-24/};
+\item \path{expansion_3d_unequal/data/initial-condition-of-3D-periodic-orbits.txt}
+  (the \citet{LiLiao2026} 3D catalogue).
+\end{itemize}
+The parsed summaries are written to \path{data/summary_orbits.json},
+\path{data/summary_candidates.json}, \path{data/summary_catalog.json},
+\path{data/summary_extended.json}, \path{data/summary_bench.json},
+\path{data/summary_tol.json} and \path{data/summary_xcheck.json}. No file outside
+\path{three-body-kam/paper3_3d_unequal/} was modified in the preparation of this paper.
+\end{sloppypar}
+
+\paragraph{One-command audit.} The package also ships \path{reproduce_and_audit.py}, which
+replays, without modifying any archived input, (A) the inventory of the
+\CntCertified{} certified certificates, (B) the SHA-256 of every
+file recorded in the certificate hash blocks (5 pilot files and 9 orbits with 7 files
+each, 68 files) together with the byte-identical alias copies and the package manifest
+\path{data/SHA256SUMS}, (C) the \CntIndepPass{} independent
+stage-1 results, (D) the certificate intervals and the numbers printed in the tables, macros
+and Propositions against the archived JSON, and (E) the compile hygiene of
+\path{main.log} and \path{main.pdf} (page count, table captions, abstract length,
+absence of unresolved references). It delegates the cell-by-cell table and macro checks to
+\path{scripts/verify_tables.py}; on success it prints \texttt{PASS} and exits with
+status 0.
+
+\paragraph{Cost.} The chain has \SumSteps{} steps over the \CntCertified{} orbits (\MinSteps{} to \MaxSteps{} per
+orbit); with the C engine a chain step takes about \MeanTC\,s. Planning and
+building the nine C-engine orbits scales with the step count; the independent
+verification uses between \MinIndepSteps{} and \MaxIndepSteps{} independently planned
+steps per orbit and proves stage~1 in at most \MaxProveSec\,s once the cache is built.
+The memory footprint is that of one step's jet pool.
+
+% ======================================================================
+\section{Limitations and what is not claimed}\label{sec:limits}
+% ======================================================================
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Closure in the full inertial frame is not enclosed.} The certificate
+  encloses a fixed point of the 6D return map of the reduced 8D flow at fixed $E$ and
+  $\abs{M}=\mu$, i.e.\ a periodic orbit of the reduced flow. The closure of the orbit
+  in the full 12-dimensional Cartesian frame --- the lift of the reduced orbit to the
+  inertial configuration --- was verified numerically at 400 bits on the refined orbit
+  (\texttt{refined.json}: final Newton residual $\le\MaxRefinedRes$, and the
+  half-period $\operatorname{Fix}(S)$ conditions and the period agree with the
+  certificate), and the certified period interval contains the refined period; but the
+  interval certificate does not contain an enclosure of the accumulated rotation about
+  the space-frame angular momentum (the analogue of the planar lift angle of
+  \citet{LeePlanarUnequal}). A fully validated closure would need an interval enclosure
+  of the orientation integral along the certified box; that is the main open step.
+\item \textbf{Independence covers stage 1 only.} Stages 2--4 are verified by the
+  producer pipeline only (though by pure Arb interval evaluation on the validated jet).
+  Both the producer and the independent verifier were written by the same author.
+\item \textbf{Not Lyapunov stability.} The invariant three-tori do not separate the
+  six-dimensional section; nothing is said about asymptotic stability, confinement of all
+  nearby trajectories, the distance from the orbit to the boundary of the KAM region, or
+  stability under changes of mass or angular momentum. Linear stability is a hypothesis
+  of the criterion, not the conclusion.
+\item \textbf{The \CntCertified{} orbits are not new.} They are numerical orbits published by
+  \citet{LiLiao2026} (15-digit data); the certificates confirm them and add the KAM
+  (twist) step for these \CntCertified{} rows, not for the whole catalogue. Only the
+  \CatShort{} linearly stable rows with $T<15$ and the \ExtRows{} stable rows with
+  $15\le T<40$ were screened; the remaining \CatStable{} stable rows (and the unstable
+  rows) were not processed.
+\item \textbf{The \CntCandOut{} excluded short-period candidates are not certified.} Of the \CntCandidates{}
+  screened candidates, \CntCandCert{} are certified and the
+  \CntCandOut{} excluded ones fail the screening thresholds (gap, $r_{\min}$ or cap).
+  All \ExtThresholdPass{} threshold-passing rows of the extended band are certified here.
+  No claim is made that larger boxes or tighter tail tolerances could not
+  certify some of them.
+\item \textbf{The $O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$ independent runs use a $2\times10^{-24}$ tube tolerance.}
+  For $O_7(1.9)$ the measured peak chain deviation ($\OsevenPeak$) exceeds the
+  $10^{-24}$ bound used for the other multi-orbit runs, so the $10^{-24}$ cache is
+  archived in \path{orbits/o7_m19/attic_indep_eps1e-24/} and the recorded certificate
+  fields are \texttt{chain\_tolerance} $=2\times10^{-24}$ and
+  \texttt{chain\_width\_claim} $=10^{-22}$. $O_{21}(0.7)$ and $O_{36}(0.9)$ record the same fields
+  ($\texttt{chain\_tolerance}=2\times10^{-24}$, $\texttt{chain\_width\_claim}=10^{-22}$);
+  their measured peaks ($\OtwoonePeak$ and $\OthreesixPeak$) lie below even $10^{-24}$, and their caches were built
+  at the $2\times10^{-24}$ bound from the start. The producer certificates of all three
+  orbits use $\mathrm{tol}=10^{-34}$.
+\item \textbf{The $O_4(2.0)$ failed certificate is reported as failed.} Its
+  $\mathrm{tol}=10^{-30}$ stage 4 leaves $\det D$ straddling zero and the verdict is
+  \texttt{FAILED}; the certified statement uses the $\mathrm{tol}=10^{-34}$ plan. The
+  failed plan and cache are kept in the attic folder and are not deleted.
+\item \textbf{The $T/2$ box is a reduced-chart statement.} The reversor and the
+  half-period box are checked in the 6D section chart ($S_6$); the 12-dimensional
+  reduction of $S_6$ is verified separately in the independent verifier's embedding.
+\item \textbf{Not peer reviewed.} This is a computer-assisted preprint; the capsules of
+  Section~\ref{sec:certificate} are only as reliable as the archived code and JSON,
+  which are open for inspection.
+\end{enumerate}
+
+% ======================================================================
+\section{Conclusion}\label{sec:conclusion}
+% ======================================================================
+
+For the spatial Newtonian three-body problem with masses $(1,1,m_3)$ and non-zero total
+angular momentum, we constructed an $\mathrm{SO}(3)$-reduced 8-dimensional canonical
+chart with the momentum-sphere coordinates $(Z,\phi)$ and a 17-variable polynomial
+extended field, and ran a four-stage validated Taylor pipeline on it with a C extension
+engine. \CntCertified{} orbits of the \citet{LiLiao2026} catalogue --- the pilot
+$O_9(1.0)$ and $O_2(0.6)$, $O_2(1.4)$, $O_2(1.6)$, $O_4(2.0)$, $O_2(0.4)$, $O_1(1.5)$,
+$O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$ --- are
+certified in all four stages: the 6D Krawczyk test with reversor and $T/2$ box, three elliptic multiplier
+pairs, order-$\le4$ non-resonance, and the $3\times3$ cubic Birkhoff twist determinant
+bounded away from zero. All \CntIndepPass{} pass an independent 235-bit fixed-point
+stage-1 verifier ($O_7(1.9)$, $O_{21}(0.7)$ and $O_{36}(0.9)$ at the local tube tolerance $2\times10^{-24}$). The C
+engine reproduces the pilot cache to the displayed digits on all
+\RegDisplay{} jet intervals at a \SpeedupStep$\times$ mean speedup per step, and a tail
+tolerance of $10^{-34}$ closes the stage-4 obstruction of $O_4(2.0)$ that $10^{-30}$
+leaves open (cubic jet radius reduced by a factor \OfourJetDrop, $\det D$ interval
+$[-9.993,-9.989]$) and closes the candidate $O_2(0.4)$. The
+\CntCandidates{}-candidate screen of the 40 short-period stable rows is accounted for:
+\CntCandCert{} candidates are certified (including $O_7(1.9)$, re-selected after the
+$r_{\min}$ filter) and \CntCandOut{} fail the screening thresholds, and the extended
+screen of the \ExtRows{} stable rows with $15\le T<40$ yields $O_1(1.5)$, $O_{21}(0.7)$ and $O_{36}(0.9)$.
+The principal open point is the interval enclosure of the inertial
+closure (lift) of the reduced periodic orbits.
+
+% ======================================================================
+\section*{Statements and Declarations}
+% ======================================================================
+
+\paragraph{Competing interests.} The author declares that he has no competing interests.
+
+\paragraph{Funding.} No funding was received for this work.
+
+\paragraph{Author contributions.} Dongkeun Lee is the sole author. He conceived the study,
+wrote the code, performed the computations and wrote the manuscript.
+
+\paragraph{Data availability.} {\raggedright The certificate and verifier JSON files,
+the plans and the caches are in \path{three-body-kam/expansion_3d_unequal/three_d_pilot/}
+and \path{three-body-kam/expansion_3d_unequal/three_d_c_engine/} (file names in
+Appendix~\ref{app:repro}); the 3D catalogue is in
+\path{three-body-kam/expansion_3d_unequal/data/}. The equal-mass companion paper and its
+archive are \citet{Lee2026}; the unequal-mass planar companion is
+\citet{LeePlanarUnequal}. The tables and summary data of this paper are generated by
+\path{scripts/build_tables.py} in \path{three-body-kam/paper3_3d_unequal/}.\par}
+
+\paragraph{Acknowledgements.} The computations were carried out with Arb/FLINT
+\citep{Arb,FLINT}. The 3D catalogue of \citet{LiLiao2026} was used as printed; the
+Kapela--Sim\'o criterion is applied as an external theorem.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ======================================================================
+\appendix
+% ======================================================================
+
+\section{Proof sketch of the time-tail theorem}\label{app:tail}
+% ======================================================================
+
+We sketch the coefficient induction behind~\eqref{eq:defect}--\eqref{eq:tail}; the
+17-dimensional field is polynomial, so the argument is the one of
+\citet[Appendix~A]{Lee2026} with the chart variables added.
+
+\emph{Induction modulo $t^{k+1}$.} Work with the submultiplicative truncated coefficient
+norm and suppose the true solution's tail through degree $k$ is bounded by a trial $E$,
+with $k\ge M-1$. The formal polynomial $P(t)=\sum_{n<M}c_nt^n$ agrees with the true
+solution through degree $M-1$ (Picard iteration in interval series arithmetic), so
+beyond that degree the difference is exactly the tail.
+
+\emph{The defect.} In the polynomial extended field every nonlinearity is a product of
+the 17 variables; evaluating $F(P)$ in the series ring and comparing with $P'$ gives
+the coefficientwise bound $H\le\sum_{n<M}\lvert[F(P)]_n-(n+1)c_{n+1}\rvert R^n$ on
+$\abs t\le R$. The extra variables obey their induced ODEs, and the relations
+$a w_a=1$, $c w_c=1$, $I_{33}w_I=1$, $d_{13}G_{13}=1$, $d_{23}G_{23}=1$, $RW_R=1$,
+$S_N^2+C_S^2=1$ are invariants of the extended system: along any solution starting on
+the 8-dimensional chart they hold identically, so the extended flow restricted to this
+invariant manifold is the chart flow.
+
+\emph{Gronwall.} With $L$ a bound for $\norm{DF}$ on the tube around the box and the
+series, the integral form $Y(t)-P(t)=\int_0^t(F(Y)-F(P))\,ds-\int_0^t(F(P)-P')\,ds$
+gives $\abs{Y(t)-P(t)}\le RH+RE/M+LE\cdot R/M$, and the monotone iteration
+$E\leftarrow\frac{R}{M}(H+LE)$ converges to a bound of the error on $\abs t\le R$.
+Since $h\le R$, the tail bound~\eqref{eq:tail} follows by splitting the sum at $M$ and
+bounding the coefficients $n\ge M$ by $\abs{c_n}\le ER^{-n}$.
+
+\emph{Spatial tails.} If the bound holds on every complex initial polydisc of radius
+$s$ about every real base in the step box, Cauchy's estimate gives
+$\lvert[y^\beta]\operatorname{tail}_j\rvert\le T_j/s^{\abs\beta}$ for ordinary
+coefficients; the run computes the coefficients at the real base points and uses this
+bound through degree three ($\abs\beta\le3$), which makes the jet transport of
+Section~\ref{sec:chain} an enclosure rather than an estimate.
+
+\clearpage
+\section{Numerical parameters}\label{app:params}
+% ======================================================================
+
+Table~\ref{tab:params} lists for every orbit the Krawczyk box radius $r$, the chain
+width $w$, the producer precision in bits, the time terms $N$ and the tail terms $M$ of
+the chain, the per-step tail tolerance $\mathrm{tol}$, and the three jet radii
+$(\rho_1,\rho_2,\rho_3)$ at the origin of the chain (certified upper bounds). The
+spatial polydisc radius is $s=\PlanSpace$ and the largest time step $1/128$ for all
+orbits; the working precision \PlanPrec{} bits and time terms \PlanTerms{} are the same.
+The pilot plan of $O_9(1.0)$ uses $M=34$ and the tighter box $r=10^{-33}$ and chain
+width $10^{-27}$; the nine C-engine orbits use $M=44$, $r=10^{-29}$ and $w=10^{-22}$.
+The refined initial conditions $(z_0,v_x,v_y,v_z,T)$ are stored to 110 digits in the
+\texttt{refined.json} of each orbit (110-digit values of the first orbit are printed in
+the source data; our pipeline reads them from the JSON).
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_params.tex}
+\caption{Parameter appendix for the \CntCertified{} certified orbits: Krawczyk box radius,
+chain width limit, producer precision (bits), time terms $N$, tail terms $M$, per-step
+tail tolerance, and the three jet radii $(\rho_1,\rho_2,\rho_3)$ at the origin of the
+chain.}
+\label{tab:params}
+\end{table}
+
+% ======================================================================
+\clearpage
+\section{Reproducibility manifest and commands}\label{app:repro}
+% ======================================================================
+
+\paragraph{Regenerating the tables and the PDF.} From the package root
+\path{three-body-kam/paper3_3d_unequal/}:
+\begin{verbatim}
+python3 scripts/build_tables.py    # reads the archived JSON; rewrites
+                                   # tables/*.tex and data/summary_*.json
+tectonic -X compile main.tex --keep-logs --keep-intermediates
+python3 scripts/verify_tables.py   # re-checks every printed number against
+                                   # the JSON and the PDF text
+python3 reproduce_and_audit.py     # SHA-256 hashes + data/SHA256SUMS manifest,
+                                   # independent 10/10, tables, PDF: prints PASS
+# (python3 reproduce_and_audit.py --write-manifest rewrites data/SHA256SUMS)
+\end{verbatim}
+
+\paragraph{Replaying an orbit.} The pipeline commands are those of
+\path{expansion_3d_unequal/three_d_c_engine/}:
+\begin{verbatim}
+cd ../expansion_3d_unequal/three_d_c_engine
+python3 build_fast8d.py                  # build the C extension
+python3 multi_pipeline.py refine o2_m06  # 400-bit Gauss-Newton
+python3 multi_pipeline.py frame  o2_m06  # 8D frame, x6*, y8*
+python3 multi_pipeline.py plan   o2_m06  # repeat until complete
+python3 multi_pipeline.py build  o2_m06  # repeat until complete
+python3 verify_multi.py o2_m06 1e-29 1e-22   # chain, Krawczyk, jet
+python3 finish_multi.py o2_m06               # normal form + certificate
+python3 make_indep_plan.py o4_m20 4.0        # independent plan
+python3 indep_3d_multi.py 1 --dir orbits/o4_m20 \
+    --plan orbits/o4_m20/plan_indep.json \
+    --width 1e-22 --eps 1e-24               # repeat until complete
+MULTI_PLAN_TOL=1e-34 python3 multi_pipeline.py plan o4_m20
+# O7(1.9) at the recorded local tube tolerance 2e-24:
+python3 indep_3d_multi.py 1 --dir orbits/o7_m19 \
+    --plan orbits/o7_m19/plan_indep.json \
+    --width 1e-22 --eps 2e-24
+# O21(0.7), planned at tol=1e-34, at the recorded local tube tolerance 2e-24:
+python3 indep_3d_multi.py 1 --dir orbits/o21_m07 \
+    --plan orbits/o21_m07/plan_indep.json \
+    --width 1e-22 --eps 2e-24
+# O36(0.9), planned at tol=1e-34, at the recorded local tube tolerance 2e-24:
+python3 indep_3d_multi.py 1 --dir orbits/o36_m09 \
+    --plan orbits/o36_m09/plan_indep.json \
+    --width 1e-22 --eps 2e-24
+# pilot O9(1.0): three_d_pilot/{build8d,verify8d,finish8d,indep_3d}.py
+\end{verbatim}
+
+\paragraph{Archived layout.} Each \texttt{cert\_<tag>.json} contains the orbit block
+(name, masses, $\mu$, energy), the four stage blocks (box, period, energy, Krawczyk
+images, elliptic data, determinant interval), the stage verdicts, the cost block and
+SHA-256 hashes of the plan, jet, frame, refined data, independent result and independent
+plan. The pilot certificate \path{o9_certified_certificate.json} has the same layout with
+its pilot file names and without the embedded independent block (the independent result
+is \path{indep_o9_results.json}). The independent files contain the verifier's own box,
+contraction, peak deviation, $K$ distance, half-period box, period interval and timing.
+The summary JSON files \path{data/summary_*.json} hold the parsed values used by every
+table. The archived failed plan and certificate of $O_4(2.0)$ are in
+\path{orbits/o4_m20/attic_tol1e-30/}, and the superseded $10^{-24}$ independent cache of
+$O_7(1.9)$ is in \path{orbits/o7_m19/attic_indep_eps1e-24/}.
+
+\end{document}

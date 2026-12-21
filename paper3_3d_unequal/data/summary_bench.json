@@ -1,0 +1,116 @@
+{
+ "ops": [
+  {
+   "label": "series\\_ext arb, $N=40$",
+   "python": 227.0,
+   "c": 73.0,
+   "unit": "ms",
+   "speedup": 3.1
+  },
+  {
+   "label": "series\\_ext acb, $M=44$",
+   "python": 153.0,
+   "c": 141.0,
+   "unit": "ms",
+   "speedup": 1.1
+  },
+  {
+   "label": "fixed8, degree 1",
+   "python": 0.054,
+   "c": 0.034,
+   "unit": "s",
+   "speedup": 1.61
+  },
+  {
+   "label": "fixed8, degree 2",
+   "python": 0.899,
+   "c": 0.373,
+   "unit": "s",
+   "speedup": 2.41
+  },
+  {
+   "label": "fixed8, degree 3",
+   "python": 6.32,
+   "c": 2.36,
+   "unit": "s",
+   "speedup": 2.67
+  }
+ ],
+ "steps": [
+  {
+   "step": 0,
+   "t_c": 3.084737285999836,
+   "t_py": 7.22180471899992,
+   "speedup": 2.341140930145422
+  },
+  {
+   "step": 1,
+   "t_c": 3.263047894999545,
+   "t_py": 5.669602801999645,
+   "speedup": 1.7375174942077998
+  },
+  {
+   "step": 2,
+   "t_c": 3.236477926999214,
+   "t_py": 5.582145227000183,
+   "speedup": 1.7247592453614586
+  },
+  {
+   "step": 3,
+   "t_c": 3.226756187999854,
+   "t_py": 5.698893861000215,
+   "speedup": 1.7661371138588402
+  }
+ ],
+ "mean_t_c": 3.202754823999612,
+ "mean_t_py": 6.043111652249991,
+ "speedup_mean": 1.8868480368732472,
+ "ten_step_c_mean": 3.2071123278999947,
+ "ten_step_c_min": 3.1204184420003003,
+ "ten_step_c_max": 3.374083454000356,
+ "regression": [
+  {
+   "part": "$D$ jet (3 layers)",
+   "intervals": 3762816,
+   "bit_exact": 3760358,
+   "display": 3762816,
+   "max_centre": 0.0,
+   "max_radius": 2.47e-32
+  },
+  {
+   "part": "yenc (8 endpoints)",
+   "intervals": 22944,
+   "bit_exact": 22944,
+   "display": 22944,
+   "max_centre": 0.0,
+   "max_radius": 0.0
+  },
+  {
+   "part": "diag (tube, deriv., end, tail)",
+   "intervals": 11472,
+   "bit_exact": 9947,
+   "display": 9947,
+   "max_centre": 5.78e-48,
+   "max_radius": 0.0
+  },
+  {
+   "part": "dist (min distance)",
+   "intervals": 2868,
+   "bit_exact": 2868,
+   "display": 2868,
+   "max_centre": null,
+   "max_radius": null
+  }
+ ],
+ "regression_notes": {
+  "steps": 2868,
+  "reg_ten_step_rel_midpoint": 2.1e-57,
+  "reg_tail_relative": 1.5e-08,
+  "mullow_calls": 69033,
+  "d1_s": 0.017,
+  "d2_s": 0.26,
+  "d3_s": 1.68,
+  "mullow_s": 1.35,
+  "tmat_s": 0.4
+ }
+}

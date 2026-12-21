@@ -15,6 +15,37 @@ This release (v1.4.0, 19 December 2026): version DOI on the Zenodo record
 
 ---
 
+## Spatial (3D) three-body extension — paper 3 (21 December 2026)
+
+`paper3_3d_unequal/` is a companion draft (29 pages, 14 tables) with four-stage
+interval-arithmetic KAM certificates for **ten periodic orbits of the Li–Liao (2026)
+spatial catalogue** (10,059 rows, m1 = m2 = 1), in an SO(3)-reduced 8D canonical chart:
+the pilot `O9(1.0)` and nine C-engine orbits `O2(0.6)`, `O2(1.4)`, `O2(1.6)`, `O4(2.0)`,
+`O2(0.4)`, `O1(1.5)`, `O7(1.9)`, `O21(0.7)` and `O36(0.9)` (the last closed on
+21 December 2026). Every orbit closes all four stages — 6D Krawczyk with reversor and
+half-period boxes, three elliptic multiplier pairs, order-4 non-resonance over 128 integer
+vectors, and a 3×3 cubic Birkhoff twist `det D` excluding 0 — and passes the separate
+235-bit stage-1 verifier (10/10, 43,435 steps). The 15 short-period screened candidates
+give 6 certified / 9 out; the T ∈ [15, 40) extended screen (143 stable rows) yields four
+threshold-pass rows (`O1(1.5)`, `O9(1.0)`, `O21(0.7)`, `O36(0.9)`), all certified.
+
+* `paper3_3d_unequal/` — `main.tex`, `main.pdf`, tables, `data/`, `scripts/`,
+  `SUBMISSION_KIT.md`, `reproduce_and_audit.py` (one-command audit: **AUDIT PASS**,
+  26/26 checks, 68 hashed certificate files, verify_tables 2,391 checks).
+* `expansion_3d_unequal/three_d_c_engine/` — C Taylor engine (`_fast8d.c`, `vf8_ext.inc`,
+  `jet8.inc`), `multi_pipeline.py`, `verify_multi.py`, `finish_multi.py`,
+  `indep_3d_multi.py`, `RESULTS_3D_MULTI.md`, and `orbits/<tag>/` (certificates, jets,
+  frames, plans, independent-verifier records; the multi-hundred-MB step caches are
+  excluded and regenerated locally).
+* `expansion_3d_unequal/three_d_pilot/` — the `O9(1.0)` pilot (8D chart, verifier,
+  `RESULTS_3D.md`); `expansion_3d_unequal/data/initial-condition-of-3D-periodic-orbits.txt`
+  — the catalogue used for the counts.
+
+The same caveats apply as for the planar results: not peer reviewed, no priority claim,
+and closure in the full inertial frame is verified numerically, not enclosed.
+
+---
+
 ## Status, 19 December 2026
 
 * **v1.0.0–v1.0.2 (Zenodo DOI):** row 6 certificate with the figure-eight regression, two
