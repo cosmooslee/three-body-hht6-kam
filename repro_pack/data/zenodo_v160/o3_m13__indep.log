@@ -1,0 +1,145 @@
+step 25 2772 19.7
+step 50 2772 39.9
+step 75 2772 61.7
+step 100 2772 82.6
+step 125 2772 103.3
+step 150 2772 124.4
+step 175 2772 144.7
+step 200 2772 166.0
+step 225 2772 187.6
+step 250 2772 210.1
+step 275 2772 232.6
+step 300 2772 255.0
+step 325 2772 276.4
+budget reached at step 330
+generate chunk done
+incomplete: 330 / 2772
+resume after 330 cached steps (shard 0, 330 lines)
+step 350 2772 16.4
+step 375 2772 37.4
+step 400 2772 59.3
+step 425 2772 82.3
+step 450 2772 104.1
+step 475 2772 126.4
+step 500 2772 148.5
+step 525 2772 170.8
+step 550 2772 193.0
+step 575 2772 214.6
+step 600 2772 237.2
+step 625 2772 260.2
+step 650 2772 283.7
+budget reached at step 652
+generate chunk done
+incomplete: 652 / 2772
+resume after 652 cached steps (shard 0, 652 lines)
+resume after 653 cached steps (shard 0, 653 lines)
+step 675 2772 18.8
+step 700 2772 39.3
+step 725 2772 60.1
+step 750 2772 82.1
+step 775 2772 105.9
+step 800 2772 128.4
+step 825 2772 151.2
+step 850 2772 173.9
+step 875 2772 196.0
+step 900 2772 218.4
+step 925 2772 240.5
+step 950 2772 262.7
+step 975 2772 286.0
+budget reached at step 975
+generate chunk done
+incomplete: 975 / 2772
+resume after 975 cached steps (shard 0, 975 lines)
+step 1000 2772 22.8
+step 1025 2772 44.5
+step 1050 2772 64.9
+step 1075 2772 86.1
+step 1100 2772 109.0
+step 1125 2772 132.5
+step 1150 2772 155.0
+step 1175 2772 177.8
+step 1200 2772 199.8
+step 1225 2772 221.9
+step 1250 2772 244.7
+step 1275 2772 267.3
+budget reached at step 1296
+generate chunk done
+incomplete: 1296 / 2772
+resume after 1296 cached steps (shard 1, 296 lines)
+step 1300 2772 3.4
+step 1325 2772 26.0
+step 1350 2772 48.0
+step 1375 2772 68.9
+step 1400 2772 89.8
+step 1425 2772 111.3
+step 1450 2772 133.9
+step 1475 2772 157.0
+step 1500 2772 179.0
+step 1525 2772 201.5
+step 1550 2772 224.3
+step 1575 2772 247.3
+step 1600 2772 269.5
+budget reached at step 1618
+generate chunk done
+incomplete: 1618 / 2772
+resume after 1618 cached steps (shard 1, 618 lines)
+step 1625 2772 6.1
+step 1650 2772 27.1
+step 1675 2772 50.2
+step 1700 2772 72.8
+step 1725 2772 94.5
+step 1750 2772 115.1
+step 1775 2772 136.6
+step 1800 2772 160.3
+step 1825 2772 183.0
+step 1850 2772 205.4
+step 1875 2772 228.0
+step 1900 2772 250.4
+step 1925 2772 272.8
+budget reached at step 1939
+generate chunk done
+incomplete: 1939 / 2772
+resume after 1939 cached steps (shard 1, 939 lines)
+step 1950 2772 9.5
+step 1975 2772 31.5
+step 2000 2772 53.2
+step 2025 2772 76.4
+step 2050 2772 99.4
+step 2075 2772 121.1
+step 2100 2772 141.5
+step 2125 2772 163.0
+step 2150 2772 186.2
+step 2175 2772 209.1
+step 2200 2772 231.1
+step 2225 2772 253.4
+step 2250 2772 275.7
+budget reached at step 2262
+generate chunk done
+incomplete: 2262 / 2772
+resume after 2262 cached steps (shard 2, 262 lines)
+step 2275 2772 11.1
+step 2300 2772 32.3
+step 2325 2772 53.7
+step 2350 2772 75.7
+step 2375 2772 98.7
+step 2400 2772 120.3
+step 2425 2772 140.7
+step 2450 2772 161.3
+step 2475 2772 182.9
+step 2500 2772 206.3
+step 2525 2772 229.0
+step 2550 2772 251.0
+step 2575 2772 273.4
+budget reached at step 2589
+generate chunk done
+incomplete: 2589 / 2772
+resume after 2589 cached steps (shard 2, 589 lines)
+step 2600 2772 9.2
+step 2625 2772 30.2
+step 2650 2772 51.2
+step 2675 2772 72.2
+step 2700 2772 93.5
+step 2725 2772 116.4
+step 2750 2772 137.7
+generate chunk done
+Independent 3D O3(1.3) stage-1 check passed: 2772 steps, 8 crossings, K/r 9.557387311549984e-07 DPhi-I 3.30128452791764 half K/r 5.657079882130832e-07 peak 2.5937016320845934e-25 seconds 164.9

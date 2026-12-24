@@ -1,0 +1,247 @@
+{
+ "status": "PASS",
+ "checks_total": 29,
+ "failures": 0,
+ "n_candidates": 22,
+ "n_certified": 3,
+ "certified": [
+  {
+   "tag": "o6_m17",
+   "name": "O_6(1.7)",
+   "m3": 1.7,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "K_ratio_float": 3.6675888046283344e-06,
+   "half_K_ratio_float": 4.733204130946703e-07,
+   "independent_steps": 1503,
+   "independent_K_ratio_float": 3.402746675052036e-09,
+   "independent_verdict": "PASS"
+  },
+  {
+   "tag": "o3_m13",
+   "name": "O_3(1.3)",
+   "m3": 1.3,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "K_ratio_float": 0.00016278294184712667,
+   "half_K_ratio_float": 7.691714058564376e-05,
+   "independent_steps": 2772,
+   "independent_K_ratio_float": 9.557387311549984e-07,
+   "independent_verdict": "PASS"
+  },
+  {
+   "tag": "o2_m05",
+   "name": "O_2(0.5)",
+   "m3": 0.5,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "K_ratio_float": 4.191197734507307e-08,
+   "half_K_ratio_float": 1.7625827758253521e-09,
+   "independent_steps": 2036,
+   "independent_K_ratio_float": 4.3064996353541595e-11,
+   "independent_verdict": "PASS"
+  }
+ ],
+ "checks": [
+  {
+   "name": "candidate_count_20_30",
+   "ok": true,
+   "detail": 22
+  },
+  {
+   "name": "duplicate_log_all_candidates_m3_ne_1_so_zero_overlap_with_equal_mass_opb185",
+   "ok": true,
+   "detail": {
+    "name": "all_candidates_m3_ne_1_so_zero_overlap_with_equal_mass_opb185",
+    "ok": true,
+    "n": 22
+   }
+  },
+  {
+   "name": "duplicate_log_no_pair_in_existing10",
+   "ok": true,
+   "detail": {
+    "name": "no_pair_in_existing10",
+    "ok": true,
+    "n": 22
+   }
+  },
+  {
+   "name": "duplicate_log_no_duplicate_candidate_pairs",
+   "ok": true,
+   "detail": {
+    "name": "no_duplicate_candidate_pairs",
+    "ok": true,
+    "n": 22
+   }
+  },
+  {
+   "name": "duplicate_log_all_candidates_catalogue_S",
+   "ok": true,
+   "detail": {
+    "name": "all_candidates_catalogue_S",
+    "ok": true,
+    "n": 22
+   }
+  },
+  {
+   "name": "catalogue_sha256",
+   "ok": true,
+   "detail": "a52eb43ec9dc2ef52e931f0e3cdc7708401093ad12c1088345be918b01164eda"
+  },
+  {
+   "name": "opb_rows_sha256",
+   "ok": true,
+   "detail": "7a6e967ebdf4db21ce108cc98539997f815461f2cb6ab877d4c300146d7f040d"
+  },
+  {
+   "name": "opb_185_all_equal_mass",
+   "ok": true,
+   "detail": 185
+  },
+  {
+   "name": "candidates_all_m3_ne_1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "no_candidate_in_opb185",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "no_candidate_in_existing10",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "candidate_pairs_unique",
+   "ok": true,
+   "detail": 22
+  },
+  {
+   "name": "all_candidates_catalogue_S",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "o6_m17_candidate_listed",
+   "ok": true,
+   "detail": "o6_m17"
+  },
+  {
+   "name": "o6_m17_verdict_CERTIFIED",
+   "ok": true,
+   "detail": "CERTIFIED"
+  },
+  {
+   "name": "o6_m17_four_stages_PASS",
+   "ok": true,
+   "detail": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   }
+  },
+  {
+   "name": "o6_m17_independent_PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "o6_m17_certificate_hashes_match",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "o3_m13_candidate_listed",
+   "ok": true,
+   "detail": "o3_m13"
+  },
+  {
+   "name": "o3_m13_verdict_CERTIFIED",
+   "ok": true,
+   "detail": "CERTIFIED"
+  },
+  {
+   "name": "o3_m13_four_stages_PASS",
+   "ok": true,
+   "detail": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   }
+  },
+  {
+   "name": "o3_m13_independent_PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "o3_m13_certificate_hashes_match",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "o2_m05_candidate_listed",
+   "ok": true,
+   "detail": "o2_m05"
+  },
+  {
+   "name": "o2_m05_verdict_CERTIFIED",
+   "ok": true,
+   "detail": "CERTIFIED"
+  },
+  {
+   "name": "o2_m05_four_stages_PASS",
+   "ok": true,
+   "detail": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   }
+  },
+  {
+   "name": "o2_m05_independent_PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "o2_m05_certificate_hashes_match",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "certified_tags_unique",
+   "ok": true,
+   "detail": [
+    "o6_m17",
+    "o3_m13",
+    "o2_m05"
+   ]
+  }
+ ],
+ "package_sha256": {
+  "candidate_list_disjoint.json": "c03af40ead382a08e2e05d23fe16f36bc27680e251690aa5b6ae0d0ea25568b9",
+  "duplicate_zero_assert_log.json": "9e8a940c962d53600818d23538778de2f1118fb19b0cf5df7ba56e1bb3da38a1",
+  "FIXED256_M4_PLAN.md": "6129b1338c7219f09df2e30755dda415b6418368dd06794cd118c25f5269ae75"
+ }
+}

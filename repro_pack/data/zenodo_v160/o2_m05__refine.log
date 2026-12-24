@@ -1,0 +1,32 @@
+[o2_m05] iter 0 part 1/6 (base) 12.2s
+[o2_m05] iter 0 part 2/6 (col 0) 12.1s
+[o2_m05] iter 0 part 3/6 (col 1) 12.0s
+[o2_m05] iter 0 part 4/6 (col 2) 12.0s
+[o2_m05] iter 0 part 5/6 (col 3) 12.0s
+[o2_m05] iter 0 part 6/6 (col 4) 12.0s
+[o2_m05] iter 0: |F|=2.151e-15 t=73s
+[o2_m05] iter 1 part 1/6 (base) 12.1s
+[o2_m05] iter 1 part 2/6 (col 0) 12.0s
+[o2_m05] iter 1 part 3/6 (col 1) 12.1s
+[o2_m05] iter 1 part 4/6 (col 2) 12.2s
+[o2_m05] iter 1 part 5/6 (col 3) 12.1s
+[o2_m05] iter 1 part 6/6 (col 4) 12.1s
+[o2_m05] iter 1: |F|=9.318e-30 t=145s
+[o2_m05] iter 2 part 1/6 (base) 12.1s
+[o2_m05] iter 2 part 2/6 (col 0) 12.1s
+[o2_m05] iter 2 part 3/6 (col 1) 12.1s
+[o2_m05] iter 2 part 4/6 (col 2) 12.1s
+[o2_m05] iter 2 part 5/6 (col 3) 12.0s
+[o2_m05] iter 2 part 6/6 (col 4) 12.0s
+[o2_m05] iter 2: |F|=3.025e-57 t=217s
+[o2_m05] saved mid-iter 3, parts=0/6
+[o2_m05] resume: iter 3, hist=['2.151e-15', '9.318e-30', '3.025e-57'], parts=0/6
+[o2_m05] iter 3 part 1/6 (base) 12.1s
+[o2_m05] iter 3 part 2/6 (col 0) 12.3s
+[o2_m05] iter 3 part 3/6 (col 1) 12.1s
+[o2_m05] iter 3 part 4/6 (col 2) 12.4s
+[o2_m05] iter 3 part 5/6 (col 3) 12.8s
+[o2_m05] iter 3 part 6/6 (col 4) 12.4s
+[o2_m05] iter 3: |F|=6.349e-77 t=74s
+[o2_m05] refined z0=0.286883101605943021202984644718 T=4.05918789977158437726777776358
+[o2_m05] wrote /workspace/three-body-kam/spatial_3d_disjoint_v16/engine/three_d_c_engine/orbits/o2_m05/refined.json

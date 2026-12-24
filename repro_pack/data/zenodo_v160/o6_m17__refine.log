@@ -1,0 +1,6 @@
+[o6_m17] iter 0: |F|=1.814e-14 steps=471 t=49s
+[o6_m17] iter 1: |F|=5.123e-28 steps=471 t=90s
+[o6_m17] iter 2: |F|=3.528e-55 steps=471 t=128s
+[o6_m17] iter 3: |F|=5.375e-78 steps=471 t=165s
+[o6_m17] refined z0=0.631201691160297248414567052886 T=9.77304720046027123913452885151
+[o6_m17] wrote /Users/yido/threebody/three_d_c_engine/orbits/o6_m17/refined.json

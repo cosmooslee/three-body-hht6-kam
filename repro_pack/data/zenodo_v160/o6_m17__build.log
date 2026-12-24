@@ -1,0 +1,63 @@
+[o6_m17] step 25 / 1268  24.2s
+[o6_m17] step 50 / 1268  46.4s
+[o6_m17] step 75 / 1268  69.7s
+[o6_m17] step 100 / 1268  93.8s
+[o6_m17] step 125 / 1268  114.1s
+[o6_m17] step 150 / 1268  133.9s
+[o6_m17] step 175 / 1268  156.9s
+[o6_m17] step 200 / 1268  177.6s
+[o6_m17] step 225 / 1268  197.8s
+[o6_m17] step 250 / 1268  224.7s
+[o6_m17] step 275 / 1268  250.4s
+[o6_m17] budget reached at step 283
+[o6_m17] built +283; cache now 283/1268 in 260.5s
+[o6_m17] resume after 283 cached steps (shard 0, 283 lines)
+[o6_m17] step 300 / 1268  14.1s
+[o6_m17] step 325 / 1268  32.7s
+[o6_m17] step 350 / 1268  53.0s
+[o6_m17] step 375 / 1268  72.5s
+[o6_m17] step 400 / 1268  91.6s
+[o6_m17] step 425 / 1268  113.1s
+[o6_m17] step 450 / 1268  134.2s
+[o6_m17] step 475 / 1268  156.2s
+[o6_m17] step 500 / 1268  180.4s
+[o6_m17] step 525 / 1268  200.1s
+[o6_m17] step 550 / 1268  219.7s
+[o6_m17] step 575 / 1268  243.0s
+[o6_m17] budget reached at step 599
+[o6_m17] built +316; cache now 599/1268 in 262.1s
+[o6_m17] resume after 599 cached steps (shard 0, 599 lines)
+[o6_m17] step 600 / 1268  5.3s
+[o6_m17] step 625 / 1268  42.5s
+[o6_m17] step 650 / 1268  79.9s
+[o6_m17] step 675 / 1268  121.9s
+[o6_m17] step 700 / 1268  162.3s
+[o6_m17] step 725 / 1268  189.0s
+[o6_m17] step 750 / 1268  221.0s
+[o6_m17] step 775 / 1268  255.4s
+[o6_m17] budget reached at step 777
+[o6_m17] built +178; cache now 777/1268 in 261.3s
+[o6_m17] resume after 777 cached steps (shard 0, 777 lines)
+[o6_m17] step 800 / 1268  15.4s
+[o6_m17] step 825 / 1268  29.5s
+[o6_m17] step 850 / 1268  47.9s
+[o6_m17] step 875 / 1268  64.9s
+[o6_m17] step 900 / 1268  79.6s
+[o6_m17] step 925 / 1268  95.2s
+[o6_m17] step 950 / 1268  110.4s
+[o6_m17] step 975 / 1268  123.1s
+[o6_m17] step 1000 / 1268  138.2s
+[o6_m17] step 1025 / 1268  152.9s
+[o6_m17] step 1050 / 1268  168.2s
+[o6_m17] step 1075 / 1268  183.5s
+[o6_m17] step 1100 / 1268  197.5s
+[o6_m17] step 1125 / 1268  211.7s
+[o6_m17] step 1150 / 1268  227.3s
+[o6_m17] step 1175 / 1268  241.8s
+[o6_m17] step 1200 / 1268  256.9s
+[o6_m17] budget reached at step 1206
+[o6_m17] built +429; cache now 1206/1268 in 262.3s
+[o6_m17] resume after 1206 cached steps (shard 1, 206 lines)
+[o6_m17] step 1225 / 1268  12.3s
+[o6_m17] step 1250 / 1268  24.8s
+[o6_m17] built +62; cache now 1268/1268 in 35.0s
