@@ -1,0 +1,38 @@
+[o2_m05] step 25 t=0.1953 h=0.00781 elapsed 11.8s
+[o2_m05] step 50 t=0.3906 h=0.00781 elapsed 23.7s
+[o2_m05] step 75 t=0.5014 h=0.00100 elapsed 47.4s
+[o2_m05] step 100 t=0.5091 h=0.00026 elapsed 183.3s
+[o2_m05] step 125 t=0.5474 h=0.00417 elapsed 244.5s
+[o2_m05] step 150 t=0.7335 h=0.00781 elapsed 256.9s
+[o2_m05] budget reached at step 157 t=0.7882
+[o2_m05] resumed at step 157 t=0.7882
+[o2_m05] step 175 t=0.9288 h=0.00781 elapsed 9.3s
+[o2_m05] step 200 t=1.1241 h=0.00781 elapsed 21.8s
+[o2_m05] step 225 t=1.3195 h=0.00781 elapsed 33.9s
+[o2_m05] step 250 t=1.4963 h=0.00339 elapsed 46.6s
+[o2_m05] step 275 t=1.5219 h=0.00017 elapsed 135.3s
+[o2_m05] step 300 t=1.5339 h=0.00134 elapsed 261.2s
+[o2_m05] budget reached at step 300 t=1.5339
+[o2_m05] resumed at step 300 t=1.5339
+[o2_m05] step 325 t=1.6625 h=0.00781 elapsed 19.2s
+[o2_m05] step 350 t=1.8579 h=0.00781 elapsed 32.1s
+[o2_m05] step 375 t=2.0532 h=0.00781 elapsed 44.7s
+[o2_m05] step 400 t=2.2485 h=0.00781 elapsed 57.1s
+[o2_m05] step 425 t=2.4438 h=0.00781 elapsed 69.6s
+[o2_m05] step 450 t=2.5333 h=0.00066 elapsed 102.8s
+[o2_m05] step 475 t=2.5397 h=0.00036 elapsed 244.9s
+[o2_m05] budget reached at step 479 t=2.5417
+[o2_m05] resumed at step 479 t=2.5417
+[o2_m05] step 500 t=2.5929 h=0.00591 elapsed 32.0s
+[o2_m05] step 525 t=2.7867 h=0.00781 elapsed 44.5s
+[o2_m05] step 550 t=2.9820 h=0.00781 elapsed 57.1s
+[o2_m05] step 575 t=3.1774 h=0.00781 elapsed 69.6s
+[o2_m05] step 600 t=3.3727 h=0.00781 elapsed 81.8s
+[o2_m05] step 625 t=3.5339 h=0.00235 elapsed 94.2s
+[o2_m05] step 650 t=3.5520 h=0.00016 elapsed 196.4s
+[o2_m05] budget reached at step 661 t=3.5545
+[o2_m05] resumed at step 661 t=3.5545
+[o2_m05] step 675 t=3.5685 h=0.00178 elapsed 42.4s
+[o2_m05] step 700 t=3.7158 h=0.00781 elapsed 57.3s
+[o2_m05] step 725 t=3.9111 h=0.00781 elapsed 70.0s
+[o2_m05] plan written: 744 steps

@@ -1,0 +1,70 @@
+step 25 1503 9.5
+step 50 1503 18.8
+step 75 1503 28.7
+step 100 1503 38.4
+step 125 1503 48.5
+step 150 1503 58.2
+step 175 1503 67.6
+step 200 1503 77.1
+step 225 1503 86.2
+step 250 1503 95.9
+step 275 1503 105.9
+step 300 1503 115.7
+step 325 1503 125.8
+step 350 1503 135.4
+step 375 1503 144.8
+step 400 1503 154.0
+step 425 1503 163.4
+step 450 1503 173.4
+step 475 1503 183.2
+step 500 1503 193.2
+step 525 1503 203.0
+step 550 1503 212.7
+step 575 1503 222.1
+step 600 1503 231.6
+step 625 1503 241.3
+step 650 1503 251.3
+step 675 1503 261.1
+step 700 1503 271.2
+budget reached at step 723
+generate chunk done
+incomplete: 723 / 1503
+resume after 723 cached steps (shard 0, 723 lines)
+step 725 1503 1.0
+step 750 1503 11.3
+step 775 1503 21.0
+step 800 1503 30.9
+step 825 1503 42.4
+step 850 1503 53.3
+step 875 1503 63.7
+step 900 1503 74.2
+step 925 1503 84.2
+step 950 1503 93.8
+step 975 1503 103.5
+step 1000 1503 113.5
+step 1025 1503 124.3
+step 1050 1503 134.4
+step 1075 1503 145.1
+step 1100 1503 155.4
+step 1125 1503 166.9
+step 1150 1503 180.8
+step 1175 1503 192.7
+step 1200 1503 207.4
+step 1225 1503 221.2
+step 1250 1503 234.1
+step 1275 1503 246.6
+step 1300 1503 258.2
+step 1325 1503 269.5
+budget reached at step 1347
+generate chunk done
+incomplete: 1347 / 1503
+resume after 1347 cached steps (shard 1, 347 lines)
+step 1350 1503 2.0
+step 1375 1503 19.5
+step 1400 1503 37.0
+step 1425 1503 53.3
+step 1450 1503 70.9
+step 1475 1503 88.4
+step 1500 1503 105.2
+generate chunk done
+Independent 3D O6(1.7) stage-1 check passed: 1503 steps, 8 crossings, K/r 3.402746675052036e-09 DPhi-I 12.755556333676099 half K/r 1.347533922058955e-10 peak 3.344916866675201e-26 seconds 111.9

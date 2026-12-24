@@ -1,0 +1,3 @@
+# exact pins — python-flint 0.9.0 bundles FLINT 3.6.x (arb/acb arbitrary-precision arithmetic)
+python-flint==0.9.0
+mpmath==1.3.0

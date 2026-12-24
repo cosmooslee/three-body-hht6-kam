@@ -1,0 +1,10 @@
+[o6_m17] step 74: h=0.0077768 L=6.0 -> 2 substeps
+[o6_m17] step 75: h=0.0069051 L=8.3 -> 4 substeps
+[o6_m17] step 76: h=0.0062705 L=10.6 -> 4 substeps
+[o6_m17] step 77: h=0.0058348 L=12.7 -> 4 substeps
+[o6_m17] step 78: h=0.005644 L=14.2 -> 4 substeps
+[o6_m17] ... step 80/1268 out=100
+[o6_m17] ... step 240/1268 out=294
+[o6_m17] ... step 400/1268 out=488
+[o6_m17] ... step 560/1268 out=678
+[o6_m17] wrote plan_indep.json: 1503 steps (original 1268, split 97 steps)
