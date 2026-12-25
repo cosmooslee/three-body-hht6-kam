@@ -1,0 +1,13 @@
+building Poincare map jet ...
+event newton 0 g0 2.3258408294570522e-31 tau0 2.3290150510859017e-30 maxstep 8.428958752808352e+17
+event newton 1 g0 -1.4335139351573155e-61 tau0 2.3290150510859017e-30 maxstep 1.350781206968775e+19
+event newton 2 g0 -1.0795210693868056e-78 tau0 2.3290150510859017e-30 maxstep 5.0114978799284334e-11
+event newton 3 g0 0.0 tau0 2.3290150510859017e-30 maxstep 2.9367837488106427e-57
+event newton 4 g0 0.0 tau0 2.3290150510859017e-30 maxstep 2.5760627253641446e-57
+event newton 5 g0 0.0 tau0 2.3290150510859017e-30 maxstep 9.578420882514291e-58
+fixed point residual 3.460e-33, symplectic residual 1.056e-04, jet radii [7.36898766816596e-25, 1.303535394340692e-16, 1.5903399069872037e-08]
+sharp basis B rad 2.63e-67 Bi rad 6.84e-57; rump_in_stage2=True stage2_in_rump=False
+torsion done in 39.2 s: twist_ok(naive)=True lin_dev=3.947e-21
+det(D) naive: [-8.984e+26, -8.984e+26] width 6.150e+21 contains0=False
+det(D) sharp: [-8.9837e+26, -8.9837e+26] width/|det0| = 1.482e-07 contains0=False
+verdict: PASS (sharp det) seconds 43.8

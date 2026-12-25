@@ -1,0 +1,3 @@
+== m402: 19/19 checks pass
+   detD (3.623766) width 1.175e-41 | stage1 k/r 1.182e-12 | min gap 1.580431e-03 | tail E3 1.023e-57 | steps 480
+ALL CHECKS PASS

@@ -1,0 +1,61 @@
+  step=25 t=0.925 h=0.0250 Em=4.33e-32 Erel=3.27e-30 worst=1.5e-40 epsS=2.8e-36 rej=9 sec=7
+  step=50 t=1.818 h=0.0356 Em=1.04e-29 Erel=8.67e-29 worst=1.2e-31 epsS=1.2e-35 rej=14 sec=13
+  step=75 t=2.658 h=0.0316 Em=2.94e-28 Erel=2.24e-27 worst=1.2e-31 epsS=6.7e-35 rej=20 sec=20
+  step=100 t=3.505 h=0.0316 Em=5.65e-28 Erel=1.86e-26 worst=1.2e-31 epsS=7.5e-35 rej=26 sec=27
+  step=125 t=4.407 h=0.0500 Em=3.72e-28 Erel=2.83e-26 worst=1.3e-31 epsS=1.0e-34 rej=31 sec=33
+  step=150 t=5.657 h=0.0500 Em=1.91e-28 Erel=3.15e-26 worst=2.7e-34 epsS=1.2e-34 rej=31 sec=38
+  step=175 t=6.907 h=0.0500 Em=2.36e-29 Erel=3.29e-26 worst=1.3e-36 epsS=4.4e-35 rej=31 sec=44
+  step=200 t=8.157 h=0.0500 Em=3.22e-28 Erel=3.92e-26 worst=2.0e-36 epsS=1.0e-34 rej=31 sec=49
+  step=225 t=9.041 h=0.0316 Em=7.99e-27 Erel=1.60e-25 worst=1.2e-31 epsS=1.7e-34 rej=35 sec=55
+  step=250 t=9.831 h=0.0316 Em=6.66e-27 Erel=3.51e-25 worst=1.2e-31 epsS=1.6e-34 rej=43 sec=62
+  step=275 t=10.802 h=0.0250 Em=3.88e-29 Erel=4.30e-25 worst=1.5e-40 epsS=1.9e-35 rej=47 sec=69
+  step=300 t=11.714 h=0.0500 Em=4.70e-28 Erel=4.38e-25 worst=2.8e-34 epsS=9.5e-35 rej=53 sec=75
+  step=325 t=12.964 h=0.0500 Em=6.60e-26 Erel=6.53e-25 worst=1.3e-31 epsS=6.8e-34 rej=53 sec=80
+  step=350 t=13.739 h=0.0250 Em=6.47e-28 Erel=8.90e-25 worst=1.5e-40 epsS=4.8e-35 rej=66 sec=88
+  step=375 t=14.552 h=0.0375 Em=1.65e-26 Erel=9.60e-25 worst=2.6e-34 epsS=2.6e-34 rej=72 sec=94
+  step=400 t=15.324 h=0.0316 Em=6.53e-26 Erel=2.15e-24 worst=1.2e-31 epsS=2.8e-34 rej=79 sec=101
+  step=425 t=16.095 h=0.0316 Em=2.53e-26 Erel=3.02e-24 worst=1.2e-31 epsS=2.5e-34 rej=88 sec=108
+  step=450 t=17.076 h=0.0500 Em=7.85e-27 Erel=3.41e-24 worst=2.7e-40 epsS=2.0e-34 rej=91 sec=114
+  step=475 t=18.326 h=0.0500 Em=3.40e-28 Erel=3.46e-24 worst=1.3e-36 epsS=1.1e-34 rej=91 sec=119
+  step=500 t=19.576 h=0.0500 Em=2.69e-27 Erel=3.49e-24 worst=1.3e-36 epsS=2.2e-34 rej=91 sec=125
+  step=525 t=20.601 h=0.0375 Em=1.37e-27 Erel=3.51e-24 worst=2.6e-34 epsS=1.8e-34 rej=97 sec=131
+  step=550 t=21.465 h=0.0316 Em=1.63e-25 Erel=3.73e-24 worst=1.2e-31 epsS=4.4e-34 rej=104 sec=138
+  step=575 t=22.279 h=0.0281 Em=4.34e-26 Erel=5.69e-24 worst=2.4e-34 epsS=2.5e-34 rej=108 sec=144
+  step=600 t=23.190 h=0.0500 Em=3.50e-27 Erel=6.66e-24 worst=2.9e-34 epsS=2.1e-34 rej=112 sec=150
+  step=625 t=24.440 h=0.0500 Em=6.54e-27 Erel=6.75e-24 worst=1.3e-31 epsS=1.5e-34 rej=112 sec=155
+  step=650 t=25.628 h=0.0250 Em=2.64e-26 Erel=6.92e-24 worst=1.5e-40 epsS=2.0e-34 rej=114 sec=160
+  step=675 t=26.540 h=0.0375 Em=1.17e-26 Erel=9.60e-24 worst=1.2e-31 epsS=1.4e-34 rej=122 sec=167
+  step=700 t=27.391 h=0.0375 Em=2.07e-25 Erel=1.07e-23 worst=3.3e-34 epsS=5.0e-34 rej=128 sec=174
+  step=725 t=28.183 h=0.0500 Em=4.43e-25 Erel=1.61e-23 worst=3.8e-31 epsS=1.1e-33 rej=133 sec=180
+  step=750 t=29.010 h=0.0250 Em=4.26e-26 Erel=1.89e-23 worst=1.5e-40 epsS=1.8e-34 rej=139 sec=187
+  step=775 t=30.060 h=0.0500 Em=1.71e-26 Erel=1.94e-23 worst=1.3e-31 epsS=2.5e-34 rej=144 sec=193
+  step=800 t=31.047 h=0.0500 Em=2.19e-25 Erel=1.96e-23 worst=2.8e-34 epsS=7.9e-34 rej=151 sec=200
+  step=825 t=32.035 h=0.0500 Em=6.22e-26 Erel=2.02e-23 worst=1.3e-31 epsS=6.6e-34 rej=158 sec=206
+  step=850 t=33.285 h=0.0500 Em=4.02e-26 Erel=2.06e-23 worst=2.0e-36 epsS=3.6e-34 rej=158 sec=212
+  step=875 t=34.169 h=0.0316 Em=4.29e-25 Erel=2.71e-23 worst=1.2e-31 epsS=6.2e-34 rej=162 sec=218
+  step=900 t=34.959 h=0.0316 Em=2.19e-25 Erel=3.37e-23 worst=1.2e-31 epsS=5.1e-34 rej=170 sec=225
+  step=925 t=35.930 h=0.0250 Em=1.26e-27 Erel=3.64e-23 worst=1.5e-40 epsS=7.0e-35 rej=174 sec=231
+  step=950 t=36.842 h=0.0500 Em=1.28e-26 Erel=3.65e-23 worst=2.8e-34 epsS=2.9e-34 rej=180 sec=237
+  step=975 t=38.092 h=0.0500 Em=1.54e-24 Erel=3.76e-23 worst=1.3e-31 epsS=2.0e-33 rej=180 sec=243
+  step=1000 t=38.917 h=0.0500 Em=1.91e-25 Erel=4.46e-23 worst=1.3e-31 epsS=7.6e-34 rej=190 sec=250
+  step=1025 t=39.717 h=0.0250 Em=1.38e-26 Erel=4.53e-23 worst=1.5e-40 epsS=1.4e-34 rej=197 sec=256
+  step=1050 t=40.547 h=0.0316 Em=1.37e-24 Erel=6.16e-23 worst=3.3e-34 epsS=8.4e-34 rej=201 sec=263
+  step=1075 t=41.400 h=0.0316 Em=1.84e-25 Erel=7.14e-23 worst=1.2e-31 epsS=5.2e-34 rej=206 sec=269
+  step=1100 t=42.487 h=0.0500 Em=3.36e-26 Erel=7.35e-23 worst=1.4e-36 epsS=4.9e-34 rej=209 sec=275
+  step=1125 t=43.737 h=0.0500 Em=5.70e-27 Erel=7.39e-23 worst=1.3e-36 epsS=3.5e-34 rej=209 sec=280
+Traceback (most recent call last):
+  File "/workspace/three-body-kam/five_body_kam/cert_adapt_idx.py", line 180, in <module>
+    main()
+  File "/workspace/three-body-kam/five_body_kam/cert_adapt_idx.py", line 149, in main
+    prec = int(sys.argv[3]) if len(sys.argv) > 3 else 200
+           ^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '0.05'
+[resume] t=43.7374 steps=1125 Erel=7.40e-23
+  step=1150 t=44.987 h=0.0500 Em=3.84e-26 Erel=7.47e-23 worst=2.8e-34 epsS=5.1e-34 rej=209 sec=5
+  step=1175 t=45.900 h=0.0375 Em=5.21e-26 Erel=7.50e-23 worst=2.6e-34 epsS=4.7e-34 rej=218 sec=13
+  step=1200 t=46.791 h=0.0316 Em=6.61e-25 Erel=9.63e-23 worst=1.3e-31 epsS=7.4e-34 rej=221 sec=19
+  step=1225 t=47.591 h=0.0316 Em=6.73e-25 Erel=1.12e-22 worst=1.2e-31 epsS=6.8e-34 rej=226 sec=25
+  step=1250 t=48.410 h=0.0250 Em=1.14e-25 Erel=1.19e-22 worst=1.5e-40 epsS=3.1e-34 rej=235 sec=35
+  step=1275 t=49.610 h=0.0500 Em=3.94e-26 Erel=1.21e-22 worst=1.3e-31 epsS=3.4e-34 rej=236 sec=43
+done steps=1289 nfail=0 nrej=236 Erel_max=1.212e-22 sec=46
+saved integ_adapt_idx0.json

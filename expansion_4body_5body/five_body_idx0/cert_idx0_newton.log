@@ -1,0 +1,11 @@
+[newton 0] |E|mid=7.357e-11 width=3.05e-27 diag={'e_cent_max': 1.4939834193298056e-29, 'Erel_max': 8.428318656679885e-16, 'steps': 1006, 'nfail': 0, 'Fmax': 0.9774386368023595} sec=123
+   |du| 7.718821270850897e-09
+saved u_idx0_arb.json
+loaded u_idx0_arb.json
+[newton 0] |E|mid=1.459e-15 width=3.05e-27 diag={'e_cent_max': 1.493983406028488e-29, 'Erel_max': 8.428318499515568e-16, 'steps': 1006, 'nfail': 0, 'Fmax': 0.977438634302636} sec=123
+   |du| 2.073891106552521e-16
+saved u_idx0_arb.json
+loaded u_idx0_arb.json
+[newton 0] |E|mid=3.124e-30 width=3.05e-27 diag={'e_cent_max': 1.493983406028487e-29, 'Erel_max': 8.428315745004129e-16, 'steps': 1006, 'nfail': 0, 'Fmax': 0.9774386343026362} sec=122
+   |du| 3.4375310765758484e-27
+saved u_idx0_arb.json

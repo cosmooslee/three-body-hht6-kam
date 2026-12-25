@@ -1,0 +1,9 @@
+== m401: 19/19 checks pass
+   detD (3.586354) width 1.166e-41 | stage1 k/r 1.078e-12 | min gap 1.631748e-03 | tail E3 9.050e-58 | steps 480
+== hept_m420: 19/19 checks pass
+   detD (3.241635) width 4.531e-24 | stage1 k/r 1.969e-11 | min gap 2.218512e-03 | tail E3 6.263e-54 | steps 1120
+== dc_m409: 19/19 checks pass
+   detD (150.040408) width 1.611e-12 | stage1 k/r 3.566e-11 | min gap 7.170907e-03 | tail E3 2.736e-58 | steps 1760
+== m402: 19/19 checks pass
+   detD (3.623766) width 1.175e-41 | stage1 k/r 1.182e-12 | min gap 1.580431e-03 | tail E3 1.023e-57 | steps 480
+ALL CHECKS PASS

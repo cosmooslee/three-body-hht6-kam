@@ -1,0 +1,26 @@
+ckpt k=1048 bits=260 prec=260
+building Poincare map jet ...
+event newton 0 g0 2.3258408294570522e-31 tau0 2.3290150510859017e-30 maxstep 8.428958752808352e+17
+event newton 1 g0 -1.4335139351573155e-61 tau0 2.3290150510859017e-30 maxstep 1.350781206968775e+19
+event newton 2 g0 -1.0795210693868056e-78 tau0 2.3290150510859017e-30 maxstep 5.0114978799284334e-11
+event newton 3 g0 0.0 tau0 2.3290150510859017e-30 maxstep 2.9367837488106427e-57
+event newton 4 g0 0.0 tau0 2.3290150510859017e-30 maxstep 2.5760627253641446e-57
+event newton 5 g0 0.0 tau0 2.3290150510859017e-30 maxstep 9.578420882514291e-58
+Poincare jet radii: [7.36898766816596e-25, 1.303535394340692e-16, 1.5903399069872037e-08]
+Rump eig of interval L ...
+pair 0: rump rad=(3.78e-24,3.78e-24) stage2 λ rad=(2.05e-10,2.62e-08) center diff=2.67e-17 (alpha 3.93e-19) overlap=True s2⊂rump=False rump⊂s2=True
+pair 1: rump rad=(3.51e-23,3.51e-23) stage2 λ rad=(9.86e-10,3.67e-08) center diff=5.95e-16 (alpha 1.08e-19) overlap=True s2⊂rump=False rump⊂s2=True
+pair 2: rump rad=(1.57e-24,1.57e-24) stage2 λ rad=(1.03e-09,4.49e-08) center diff=9.54e-16 (alpha 2.71e-19) overlap=True s2⊂rump=False rump⊂s2=True
+pair 3: rump rad=(6.37e-24,6.37e-24) stage2 λ rad=(1.37e-06,4.03e-06) center diff=8.57e-12 (alpha 0.00e+00) overlap=True s2⊂rump=False rump⊂s2=True
+pair 4: rump rad=(8.61e-23,8.61e-23) stage2 λ rad=(1.70e-06,4.67e-06) center diff=1.16e-11 (alpha 2.08e-17) overlap=True s2⊂rump=False rump⊂s2=True
+pair 5: rump rad=(1.95e-21,1.95e-21) stage2 λ rad=(1.05e-06,2.15e-06) center diff=2.58e-12 (alpha 2.78e-17) overlap=True s2⊂rump=False rump⊂s2=True
+diag 0: Gdiag rad=(2.08e-24,3.16e-24) ∋mu_rump=True ∋mu_stage2=True dev_s2=2.62e-08 dev_rump=6.95e-24
+diag 1: Gdiag rad=(2.47e-23,2.48e-23) ∋mu_rump=True ∋mu_stage2=True dev_s2=3.67e-08 dev_rump=5.99e-23
+diag 2: Gdiag rad=(1.09e-24,1.12e-24) ∋mu_rump=True ∋mu_stage2=True dev_s2=4.49e-08 dev_rump=2.69e-24
+diag 3: Gdiag rad=(4.48e-24,4.53e-24) ∋mu_rump=True ∋mu_stage2=True dev_s2=4.03e-06 dev_rump=1.09e-23
+diag 4: Gdiag rad=(5.64e-23,6.50e-23) ∋mu_rump=True ∋mu_stage2=True dev_s2=4.67e-06 dev_rump=1.51e-22
+diag 5: Gdiag rad=(1.25e-21,1.49e-21) ∋mu_rump=True ∋mu_stage2=True dev_s2=2.15e-06 dev_rump=3.43e-21
+[trial A_rump_lambda] twist_ok=True lin_dev=3.947e-21 detD=[-8.983771e+26,-8.983648e+26] width=6.150e+21 contains0=False Dwidth_max=4.692e-02
+[trial B_stage2_lambda] INCONCLUSIVE: determinant includes zero
+[trial C_intersection] INCONCLUSIVE: determinant includes zero
+wrote /workspace/three-body-kam/five_body_kam/diag_alpha_idx0_v2.json in 124.7 s
