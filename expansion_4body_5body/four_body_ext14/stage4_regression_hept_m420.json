@@ -1,0 +1,40 @@
+{
+ "orbit": "hept_m420",
+ "masses": [
+  "1",
+  "21/5",
+  "1",
+  "21/5"
+ ],
+ "h": "1/20",
+ "M": 44,
+ "N": 44,
+ "prec": 200,
+ "a_identity_D1_vs_lin_step_max_mid_diff": 2.6136664167016795e-59,
+ "a_identity_D1_vs_lin_step_relative": 2.6114345031799013e-59,
+ "b_actual_Z0_D1_vs_W_Z0_1_max_mid_diff": 1.891796644469787e-58,
+ "b_actual_Z0_D1_vs_W_Z0_1_relative": 2.5739768381448895e-59,
+ "c_random_delta_scale": [
+  0.00020038067060440868,
+  -4.057576342887329e-05,
+  -4.6300818042172136e-05,
+  7.217506381329486e-05,
+  7.747093345901701e-05,
+  -0.00020228798053180866,
+  4.2130478044805027e-05,
+  0.00014527243439280864
+ ],
+ "c_cubic_residuals_at_scales": [
+  3.9513529744895513e-16,
+  2.4700346828093266e-17,
+  1.5439089170578551e-18
+ ],
+ "c_cubic_residual_halving_ratios": [
+  15.997155837485762,
+  15.998577736802893
+ ],
+ "c_expected_delta4_truncation": true,
+ "mention": "(a,b) D1 equals validated nb4u_arb variational propagation; (c) O(delta^4) residual shrinks by ~16 per halving (confirms all cubic coefficients)",
+ "verdict": "PASS",
+ "seconds": 2.036942958831787
+}

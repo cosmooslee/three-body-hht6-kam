@@ -65,6 +65,31 @@ and closure in the full inertial frame is verified numerically, not enclosed.
 
 ---
 
+## Planar unequal-mass four-body and five-body extensions (25–26 December 2026)
+
+`expansion_4body_5body/` is a public verification package (no engine source) for the two
+newest planar unequal-mass results, certified with the same four-stage KAM pipeline as the
+three-body track:
+
+* `expansion_4body_5body/four_body_ext14/` — **unequal-mass planar four-body orbits 53–55
+  plus backup `m402`** (extension 14, λ 3.80→4.20; masses `m=(1, λ, 1, λ)`): `m401`
+  (θ=5π/12, λ=4.01, T=24), `hept_m420` (θ=3π/7, λ=4.20, T=56), `dc_m409` (θ=9π/22, λ=4.09,
+  T=88) and backup `m402` (θ=5π/12, λ=4.02, T=24). All four pass stages 1–4 and the
+  independent 16D stage-1/3 re-check; `verify_ext_v2.py` gives **19/19 per tag, 76/76**.
+  Cumulative four-body catalogue: 55 orbits (56 certificates including the backup).
+* `expansion_4body_5body/five_body_idx0/` — **unequal-mass planar five-body (star + 4
+  planets) candidate `idx0`, `fv=(0.6,1,1,1.6)`, τ=16π**: v2 tail propagation to k=1048 and
+  stage 4 PASS with naive det D = −8.983709294×10²⁶ ± 6.1502×10²¹ and a sharp determinant
+  enclosure excluding 0; `verify_idx0_5body.py` gives **18/18**. Seventh certified unequal
+  five-body orbit.
+
+Both packs contain only certificate/stage JSON, the results note and the JSON audit scripts;
+the producer engine source is not included. `SHA256SUMS` and `MD5SUMS` in the folder cover
+every file. Same caveats as above: not peer reviewed, no priority claim, stage 4 is an
+interval certificate of the computed segment rather than a proof of the nonlinear KAM theorem.
+
+---
+
 ## Status, 19 December 2026
 
 * **v1.0.0–v1.0.2 (Zenodo DOI):** row 6 certificate with the figure-eight regression, two
@@ -904,6 +929,7 @@ tree) or at the repository root (this layout), and the catalogue at `data/ics_97
 | `verify_twist.py`, `test_verify_twist.py` | independent stage-④ verifier and tests |
 | `rows.json`, `run*.json`, `plan*.json`, `jet*.json`, `events*.json`, `torsion*.json`, `independent*.json`, `twist_independent*.json` | v1.0.0 inputs and certificates with rational endpoints |
 | `SHA256SUMS` | manifest of the v1.0.0 package (verify before running it) |
+| `expansion_4body_5body/` | public verification package: planar unequal-mass 4-body orbits 53–55 (+ backup `m402`) and 5-body `idx0` (25–26 December 2026; certificates/stage JSON, results notes, JSON audit scripts; no engine source) |
 
 ## Data and references
 
