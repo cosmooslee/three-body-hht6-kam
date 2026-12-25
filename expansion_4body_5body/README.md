@@ -9,7 +9,7 @@
 | 하위 폴더 | 내용 | 한 줄 결과 |
 |---|---|---|
 | `four_body_ext14/` | **4체 비등질량 53~55호 + 예비 m402** (extension 14, λ 3.80→4.20) | 4태그 × 19검사 = **76/76 PASS** (`verify_ext_v2.py`, rc=0) |
-| `five_body_idx0/` | **5체 비등질량 7번째 후보 idx0** (`fv=(0.6,1,1,1.6)`, τ=16π) | 1~4단계 **PASS** (naive·sharp det 0 배제), `verify_idx0_5body.py` **18/18 PASS** |
+| `five_body_idx0/` | **5체 비등질량 7번째 후보 idx0** (`fv=(0.6,1,1,1.6)`, τ=16π) | 1~4단계 **PASS** (naive·sharp det 0 배제) · 독립 20D/16D 1·2·3단계 **PASS** (§27), `verify_idx0_5body.py` **18/18 PASS** |
 
 두 결과는 이 저장소의 3체·3D 트랙과 같은 4단계 KAM 인증 설계(① Krawczyk 존재, ② 선형 안정,
 ③ 4차 비공명, ④ Birkhoff twist `det D ≠ 0`)를 평면 4체(16D)·평면 5체(항성 1 + 행성 4, 16D)로
@@ -65,7 +65,7 @@
 
 ## 2. `five_body_idx0/` — 5체 비등질량 7번째 후보 `idx0`
 
-보고서: `five_body_idx0/RESULTS_5BODY_UNEQUAL.md` **§26(15차)** · 감사: `verify_idx0_5body.py` → **18/18 PASS**.
+보고서: `five_body_idx0/RESULTS_5BODY_UNEQUAL.md` **§26(15차)·§27(16차)** · 감사: `verify_idx0_5body.py` → **18/18 PASS** · 독립 재검증: `indep5u_idx0_result.json` (`all_pass=true`).
 
 - 후보: **idx0** `fv=(0.6, 1, 1, 1.6)` (항성 1 + 행성 4 비대칭 상대주기궤도), τ = 16π = 50.265482, T = τ.
   1~3단계는 2026-12-24 인증 완료(`stage1_idx0.json` PASS·inside True, `stage23_idx0.json` stage2/3 PASS).
@@ -81,6 +81,14 @@
   Rump λ 선택(A) PASS, stage2 λ 볼 선택(B)·교집합(C)은 INCONCLUSIVE(idx1~3·idx5와 동일 양상).
 - 판정: 비등질량 5체 twist 비퇴화 **일곱 번째** 엄격 인증(idx6, C4, idx2, idx3, idx1, idx5에 이어).
 
+### 독립 20D/16D 재검증 (§27, 16차 — 2026-12-26 04:36–04:55 KST)
+`indep5u_idx0.py`(§16 idx6 검증기 복제, `IDX=0`·파일명만 변경, 생산 산출물 무수정)로 1·2·3단계를 다시 계산했다
+(독립 20D 데카르트 acb_series Picard, M=40, h=1/20, 235 bit; 1코어 `nice -n 19`, 16.5분, 1040 수용·46 기각).
+- **1단계 Krawczyk (r=5×10⁻²²): PASS** — ‖I−CJ‖ **3.007×10⁻⁹**(생산자 0.0330), 상한비 **1.144×10⁻⁶**(0.1388), inside=True, new_r **5.718×10⁻²⁸**(생산자 6.942×10⁻²³), cond(J) 9.089×10⁶, E 구간 18/18 겹침.
+- **2단계 스펙트럼 (r_box=1×10⁻³⁴): PASS** — M16 폭 3.92×10⁻¹⁵, 심플렉틱 결함 16×16 최대 2.20×10⁻¹⁷·12×12 1.10×10⁻¹⁶(0 포함), S≻0(최소 여유 0.9999999991), Gershgorin 원판 12개 서로소(분리비 6.18×10⁷) ⇒ 타원 6쌍, α 구간 생산자와 **6/6 겹침**(중점차 최대 2.08×10⁻¹⁷, 구간 반경 ~1.7×10⁴배 좁음).
+- **3단계 Z⁶ 4차 비공명: PASS** — 1288개 k 공명 0, 최소 간극 **1.33704×10⁻⁵** (k=(−1,−1,1,0,0,0), dist 1.3370355453×10⁻⁵ — 생산자 dist와 동일, 반경 9.87×10⁻¹³).
+- 비교 요약: `indep5u_idx0_result.json` (conclusion `all_pass = true`; 생산자 1·2·3단계 PASS와 일관).
+
 ### 파일
 - `stage1_idx0.json`, `stage23_idx0.json` — 1~3단계 판정(6 타원쌍, k-벡터 1288개 비공명).
 - `jet12_idx0_N98_v2_tail_steps.json` — 1048스텝 꼬리 봉쇄 전파 기록(E₃ max 7.85×10⁻³², k=975).
@@ -89,7 +97,10 @@
 - `stage4_idx0_n98_naive.log`, `stage4_idx0_n98_sharp.log`, `cert_*.log`, `run_jet12_idx0_N98_v2_session.log`.
 - `cert_setup_idx0.json`, `adapt_ckpt_idx0.json`, `u_idx0_arb.json`, `newton_idx0_best.json`,
   `kraw_idx0_iterations.json` — 후보 셋업·정제·1단계 기록.
-- `RESULTS_5BODY_UNEQUAL.md` — 비등질량 5체 트랙 전체 보고서(§26이 idx0).
+- `indep5u_idx0.py`, `indep5u_idx0_compare.py` — 독립 20D/16D 1·2·3단계 검증기와 생산자 대조 스크립트(§27).
+- `indep5u_idx0_stage1.json`, `indep5u_idx0_stage23.json`, `indep5u_idx0_result.json` — 독립 1·2·3단계 결과·비교 요약(PASS, PASS, PASS).
+- `indep5u_idx0_frame1.json`, `indep5u_idx0_frame23.json` — 독립 검증 체크포인트(1040스텝, nrej=46, Lb_max 7.833).
+- `RESULTS_5BODY_UNEQUAL.md` — 비등질량 5체 트랙 전체 보고서(§26이 idx0 인증, §27이 idx0 독립 재검증).
 - 재검증:
   ```bash
   cd expansion_4body_5body/five_body_idx0
@@ -99,7 +110,7 @@
 ### 한계 (§26.4)
 - det D 여유: naive 상대 반폭 6.85×10⁻⁶, sharp 1.482×10⁻⁷ — 0 배제는 명확하지만 idx5보다 여유가 작다.
 - λ 선택 의존(stage2 α 볼로는 INCONCLUSIVE)은 idx1~3·idx5와 동일. 정규형 대각화는 Rump λ에 의존.
-- **독립 20D/16D 재검증은 idx0에 대해 하지 않았다**(idx1~5 등 기존 인증도 미실시).
+- 독립 20D/16D 재검증(§27): 1·2·3단계 **PASS** (‖I−CJ‖ 3.007×10⁻⁹, α 6/6 겹침, 1288 k 비공명, 최소 간극 1.33704×10⁻⁵). 남은 한계: 4단계는 생산 C 엔진 산출물 그대로(독립 재구현 아님), idx6 회차의 (A) 4단계 재현성·(B) 고정 기저 B0 오차 전파·(C) symplectic 중점 잔차 점검은 idx0에 대해 하지 않았고, 2단계 M16 폭은 생산자(2.28×10⁻¹⁷)보다 ~170배 넓다(환원 후 Bblk 폭은 ~1.9×10⁴배 좁음). idx1~5·C4 등 기존 인증은 독립 재검증 미실시.
 - gf 표 = C4 L+12 모델(`gf_idx2_c4shift12.json`) 재사용; 모델 투영 대비 최종 반경 검증은 별도 기록 없음.
 - 4단계도 **계산 구간 인증**이며 비선형 KAM 정리 전체를 닫은 것은 아니다.
 
@@ -107,11 +118,11 @@
 
 ## 3. 공개 범위와 체크섬
 
-- **포함**: 인증서·단계 판정 JSON, 결과 보고서(MD), 감사 스크립트(`verify_ext_v2.py`, `verify_idx0_5body.py`),
+- **포함**: 인증서·단계 판정 JSON, 결과 보고서(MD), 감사 스크립트(`verify_ext_v2.py`, `verify_idx0_5body.py`, `indep5u_idx0.py`, `indep5u_idx0_compare.py`),
   감사 출력·요약 JSON, 연속변형 스캔 JSON.
 - **제외(비공개 유지)**: 생산 엔진·솔버 소스(`_fast4u8d.c/.so`, `fast4u8d.py`, `nb4u_arb.py`,
   `normalform8d.py`, `cert_*.py`, `run_*.py`, `drive_*.py` 등), 스텝 캐시(`cache/*.pkl`), `vericore`.
-- 체크섬: 이 폴더의 `SHA256SUMS`·`MD5SUMS`(하위 폴더 파일 전체, 자기 자신 제외).
+- 체크섬: 이 폴더의 `SHA256SUMS`·`MD5SUMS`(하위 폴더 파일 전체 90항목, 자기 자신 제외).
   ```bash
   cd expansion_4body_5body
   sha256sum -c SHA256SUMS && md5sum -c MD5SUMS
