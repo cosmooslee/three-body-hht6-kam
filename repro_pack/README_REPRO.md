@@ -25,6 +25,17 @@ about **1–2 minutes**.
 > `ZENODO_FILE_MAP_v1.7.0.tsv` + the record's `SHA256SUMS.txt` 54 entries). The layers 2-3
 > verifiers above still audit the v1.6.0 certificates only.
 
+> **v1.8.0 mirror added (2026-12-25).** `data/zenodo_v180/` is a byte-identical 45-file
+> mirror of the published Zenodo record **v1.8.0** (`10.5281/zenodo.25626519`,
+> <https://zenodo.org/records/25626519>, 45 files, 40.54 MB, CC-BY-4.0), batch 3 of disjoint
+> unequal-mass spatial orbits: `O_4(1.5)` (`o4_m15`), `O_17(1.6)` (`o17_m16`),
+> `O_20(1.7)` (`o20_m17`) — all four-stage PASS plus independent 235-bit stage-1 PASS, 32/32
+> package checks. Together with v1.7.0 this gives **6 certified orbits** of the 19-orbit
+> disjoint list (v1.6.0's three orbits are listed separately). Check the mirror with
+> `python3 verify/verify_mirror_v180.py` (90/90 checks: 44 rows of
+> `ZENODO_FILE_MAP_v1.8.0.tsv` + the record's `SHA256SUMS.txt` 43 entries). The layers 2-3
+> verifiers above still audit the v1.6.0 certificates only.
+
 
 ---
 
@@ -142,8 +153,10 @@ max |α diff| 2.0e-12 · |λ|−1 max 1.8e-11 · non-resonance gap 0.00382380506
 
 ## ④ Links
 
+- **Zenodo v1.8.0 (latest, 45 files):** DOI [`10.5281/zenodo.25626519`](https://doi.org/10.5281/zenodo.25626519) — https://zenodo.org/records/25626519
+- **Zenodo v1.7.0 (56 files):** DOI [`10.5281/zenodo.25618481`](https://doi.org/10.5281/zenodo.25618481) — https://zenodo.org/records/25618481
 - **Zenodo v1.6.0 (this data, 64 files):** DOI [`10.5281/zenodo.25607159`](https://doi.org/10.5281/zenodo.25607159) — https://zenodo.org/records/25607159
-- **Concept DOI (all versions):** `10.5281/zenodo.25593996` (v1.5.0 → v1.6.0)
+- **Concept DOI (all versions):** `10.5281/zenodo.25593996` (v1.5.0 → v1.8.0)
 - **GitHub:** https://github.com/cosmooslee/three-body-hht6-kam (this pack: `repro_pack/`)
 - **HuggingFace dataset (lightweight manifests):** https://huggingface.co/datasets/yidoedition/cosmospace-kam-stability-archive
 - **Prior work compared against:** Chen, Chen, Liang, Yuille, *Linear and KAM stability of spatial

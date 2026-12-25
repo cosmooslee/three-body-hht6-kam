@@ -1,0 +1,278 @@
+{
+ "status": "PASS",
+ "checks_total": 32,
+ "failures": 0,
+ "n_candidates": 19,
+ "n_certified": 3,
+ "certified": [
+  {
+   "tag": "o4_m15",
+   "name": "O_4(1.5)",
+   "m3": 1.5,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "K_ratio_float": 4.1861017926556084e-05,
+   "half_K_ratio_float": 1.5314821575483656e-05,
+   "radius": "1e-33",
+   "chain_width": "1e-27",
+   "independent_steps": 9324,
+   "independent_K_ratio_float": 1.4175317838931736e-05,
+   "independent_verdict": "PASS"
+  },
+  {
+   "tag": "o20_m17",
+   "name": "O_20(1.7)",
+   "m3": 1.7,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "K_ratio_float": 3.0364164299565824e-05,
+   "half_K_ratio_float": 1.632438658883159e-05,
+   "radius": "1e-33",
+   "chain_width": "1e-27",
+   "independent_steps": 6229,
+   "independent_K_ratio_float": 3.13409451223566e-08,
+   "independent_verdict": "PASS"
+  },
+  {
+   "tag": "o17_m16",
+   "name": "O_17(1.6)",
+   "m3": 1.6,
+   "verdict": "CERTIFIED",
+   "stages": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   },
+   "K_ratio_float": 0.0037489633308535643,
+   "half_K_ratio_float": 0.0020426209318108964,
+   "radius": "1e-33",
+   "chain_width": "1e-27",
+   "independent_steps": 7090,
+   "independent_K_ratio_float": 2.7107788076929715e-06,
+   "independent_verdict": "PASS"
+  }
+ ],
+ "checks": [
+  {
+   "name": "candidate_count_15_30",
+   "ok": true,
+   "detail": 19
+  },
+  {
+   "name": "duplicate_log_all_candidates_m3_ne_1_so_zero_overlap_with_equal_mass_opb185",
+   "ok": true,
+   "detail": {
+    "name": "all_candidates_m3_ne_1_so_zero_overlap_with_equal_mass_opb185",
+    "ok": true,
+    "detail": 19
+   }
+  },
+  {
+   "name": "duplicate_log_no_pair_in_opb185",
+   "ok": true,
+   "detail": {
+    "name": "no_pair_in_opb185",
+    "ok": true,
+    "detail": 0
+   }
+  },
+  {
+   "name": "duplicate_log_no_pair_in_existing10",
+   "ok": true,
+   "detail": {
+    "name": "no_pair_in_existing10",
+    "ok": true,
+    "detail": 0
+   }
+  },
+  {
+   "name": "duplicate_log_no_pair_in_v16_certified3",
+   "ok": true,
+   "detail": {
+    "name": "no_pair_in_v16_certified3",
+    "ok": true,
+    "detail": 0
+   }
+  },
+  {
+   "name": "duplicate_log_no_duplicate_candidate_pairs",
+   "ok": true,
+   "detail": {
+    "name": "no_duplicate_candidate_pairs",
+    "ok": true,
+    "detail": 19
+   }
+  },
+  {
+   "name": "duplicate_log_all_candidates_catalogue_S",
+   "ok": true,
+   "detail": {
+    "name": "all_candidates_catalogue_S",
+    "ok": true,
+    "detail": 19
+   }
+  },
+  {
+   "name": "catalogue_sha256",
+   "ok": true,
+   "detail": "a52eb43ec9dc2ef52e931f0e3cdc7708401093ad12c1088345be918b01164eda"
+  },
+  {
+   "name": "opb_rows_sha256",
+   "ok": true,
+   "detail": "7a6e967ebdf4db21ce108cc98539997f815461f2cb6ab877d4c300146d7f040d"
+  },
+  {
+   "name": "opb_185_all_equal_mass",
+   "ok": true,
+   "detail": 185
+  },
+  {
+   "name": "candidates_all_m3_ne_1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "no_candidate_in_opb185",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "no_candidate_in_existing10",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "no_candidate_in_v16_3",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "candidate_pairs_unique",
+   "ok": true,
+   "detail": 19
+  },
+  {
+   "name": "all_candidates_catalogue_S",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "o4_m15_candidate_listed",
+   "ok": true,
+   "detail": "o4_m15"
+  },
+  {
+   "name": "o4_m15_verdict_CERTIFIED",
+   "ok": true,
+   "detail": "CERTIFIED"
+  },
+  {
+   "name": "o4_m15_four_stages_PASS",
+   "ok": true,
+   "detail": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   }
+  },
+  {
+   "name": "o4_m15_independent_PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "o4_m15_certificate_hashes_match",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "o20_m17_candidate_listed",
+   "ok": true,
+   "detail": "o20_m17"
+  },
+  {
+   "name": "o20_m17_verdict_CERTIFIED",
+   "ok": true,
+   "detail": "CERTIFIED"
+  },
+  {
+   "name": "o20_m17_four_stages_PASS",
+   "ok": true,
+   "detail": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   }
+  },
+  {
+   "name": "o20_m17_independent_PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "o20_m17_certificate_hashes_match",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "o17_m16_candidate_listed",
+   "ok": true,
+   "detail": "o17_m16"
+  },
+  {
+   "name": "o17_m16_verdict_CERTIFIED",
+   "ok": true,
+   "detail": "CERTIFIED"
+  },
+  {
+   "name": "o17_m16_four_stages_PASS",
+   "ok": true,
+   "detail": {
+    "1_existence": "PASS",
+    "2_linear_stability": "PASS",
+    "3_nonresonance": "PASS",
+    "4_twist": "PASS"
+   }
+  },
+  {
+   "name": "o17_m16_independent_PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "o17_m16_certificate_hashes_match",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "certified_tags_unique",
+   "ok": true,
+   "detail": [
+    "o4_m15",
+    "o20_m17",
+    "o17_m16"
+   ]
+  }
+ ],
+ "package_sha256": {
+  "candidate_list_disjoint_v17.json": "bb48a488ea24387b63a76758acf60d48a0ccc5f141dbaf08989524af46d69293",
+  "duplicate_zero_assert_log.json": "66044b1c75b9c7618c2db4cfae9092b8b591007a19d158cc18e19e619cd42c3e",
+  "README.md": "2bb45d82a282227ead7808819ed99a723b3c0a9d3fd52ecab5e6fef34f111ff3",
+  "RELEASE_NOTES_v1.8.0.md": "3eacb181358dcc7fbfbc648a40cc996d80853a8c526bf4c3d47fac7dd66724cb",
+  "ZENODO_v1.8.0_DRAFT.md": "2f4e7ce805979a7ab27eacc6409002f2bd3e8dc02b83909c04c4350843bbd40d"
+ }
+}

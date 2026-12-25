@@ -1,0 +1,105 @@
+[11:03:12] === run_orbit o4_m15 start engine=/Users/yido/threebody/three_d_c_engine workers=2 indep_workers=2 tol=1e-34
+[11:03:12] refine: start
+[11:13:26] refine: rc=0 ok=True
+[11:13:26] frame: start
+[11:13:26] frame: rc=0 ok=True
+[11:13:26] plan: chunk 1
+[11:17:38] plan: chunk 2
+[11:21:49] plan: chunk 3
+[11:26:00] plan: chunk 4
+[11:30:11] plan: chunk 5
+[11:34:22] plan: chunk 6
+[11:38:33] plan: chunk 7
+[11:42:43] plan: chunk 8
+[11:46:54] plan: chunk 9
+[12:19:42] plan: chunk rc=124
+[12:19:42] plan: chunk 10
+[12:23:53] plan: chunk 11
+[12:28:04] plan: chunk 12
+[12:32:14] plan: chunk 13
+[12:36:26] plan: chunk 14
+[12:40:38] plan: chunk 15
+[12:43:18] plan: DONE steps=3467
+[12:43:18] build: chunk 1 (0/3467)
+[12:47:28] build: chunk 2 (144/3467)
+[12:51:40] build: chunk 3 (289/3467)
+[12:55:54] build: chunk 4 (441/3467)
+[13:00:05] build: chunk 5 (598/3467)
+[13:04:18] build: chunk 6 (745/3467)
+[13:08:30] build: chunk 7 (862/3467)
+[13:12:42] build: chunk 8 (977/3467)
+[13:16:57] build: chunk 9 (1124/3467)
+[13:21:10] build: chunk 10 (1263/3467)
+[13:25:22] build: chunk 11 (1387/3467)
+[13:29:34] build: chunk 12 (1517/3467)
+[13:33:49] build: chunk 13 (1658/3467)
+[13:38:03] build: chunk 14 (1815/3467)
+[13:42:16] build: chunk 15 (1960/3467)
+[13:46:30] build: chunk 16 (2073/3467)
+[13:50:44] build: chunk 17 (2188/3467)
+[13:55:01] build: chunk 18 (2336/3467)
+[13:59:14] build: chunk 19 (2471/3467)
+[14:03:28] build: chunk 20 (2584/3467)
+[14:07:45] build: chunk 21 (2703/3467)
+[14:12:00] build: chunk 22 (2852/3467)
+[14:16:16] build: chunk 23 (2981/3467)
+[14:20:31] build: chunk 24 (3100/3467)
+[14:24:45] build: chunk 25 (3219/3467)
+[14:29:00] build: chunk 26 (3368/3467)
+[14:32:42] build: DONE 3467/3467
+[14:32:42] verify: start
+[14:33:52] verify: rc=0 ok=True K/r=4.1861017926556084e-05 half_ok=True
+[14:33:52] finish: start
+[14:33:53] finish: rc=0 ok=True verdict=CERTIFIED
+[14:33:53] indep_plan: chunk 1
+[14:38:33] indep_plan: chunk rc=124
+[14:38:33] indep_plan: chunk 2
+[14:43:13] indep_plan: chunk rc=124
+[14:43:13] indep_plan: chunk 3
+[14:47:53] indep_plan: chunk rc=124
+[14:47:53] indep_plan: chunk 4
+[14:52:33] indep_plan: chunk rc=124
+[14:52:33] indep_plan: chunk 5
+[14:57:13] indep_plan: chunk rc=124
+[14:57:13] indep_plan: chunk 6
+[15:01:53] indep_plan: chunk rc=124
+[15:01:53] indep_plan: chunk 7
+[15:06:33] indep_plan: chunk rc=124
+[15:06:33] indep_plan: chunk 8
+[15:11:13] indep_plan: chunk rc=124
+[15:11:13] indep_plan: chunk 9
+[15:15:53] indep_plan: chunk rc=124
+[15:15:53] indep_plan: chunk 10
+[15:20:34] indep_plan: chunk rc=124
+[15:20:34] indep_plan: chunk 11
+[15:22:40] indep_plan: chunk rc=0
+[15:22:40] indep_plan: DONE steps=9324
+[15:22:40] indep: chunk 1
+[15:26:51] indep: chunk rc=3 complete=False
+[15:26:51] indep: chunk 2
+[15:31:03] indep: chunk rc=3 complete=False
+[15:31:03] indep: chunk 3
+[15:35:14] indep: chunk rc=3 complete=False
+[15:35:14] indep: chunk 4
+[15:39:26] indep: chunk rc=3 complete=False
+[15:39:26] indep: chunk 5
+[15:43:38] indep: chunk rc=3 complete=False
+[15:43:38] indep: chunk 6
+[15:47:50] indep: chunk rc=3 complete=False
+[15:47:50] indep: chunk 7
+[15:52:02] indep: chunk rc=3 complete=False
+[15:52:02] indep: chunk 8
+[15:56:14] indep: chunk rc=3 complete=False
+[15:56:14] indep: chunk 9
+[16:00:25] indep: chunk rc=3 complete=False
+[16:00:25] indep: chunk 10
+[16:04:37] indep: chunk rc=3 complete=False
+[16:04:37] === run_orbit o4_m15 STOPPED at indep
+[18:01:42] === run_orbit o4_m15 start engine=/Users/yido/threebody/three_d_c_engine workers=2 indep_workers=2 tol=1e-34
+[18:01:42] indep: chunk 1
+[18:05:55] indep: chunk rc=3 complete=False
+[18:05:55] indep: chunk 2
+[18:10:02] indep: chunk rc=0 complete=True
+[18:10:02] indep: DONE verdict=PASS steps=9324 K/r=1.4175317838931736e-05
+[18:10:02] record: rc=0 ok=True
+[18:10:02] === run_orbit o4_m15 ALL PHASES DONE in 500.4s
