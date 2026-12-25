@@ -1,0 +1,40 @@
+step 2350 3007 29.2
+step 2375 3007 33.9
+step 2400 3007 35.7
+step 2425 3007 37.9
+step 2450 3007 39.8
+step 2475 3007 42.0
+step 2500 3007 44.1
+step 2525 3007 48.4
+step 2550 3007 53.4
+step 2575 3007 57.1
+step 2600 3007 59.2
+step 2625 3007 61.3
+step 2650 3007 63.3
+step 2675 3007 65.5
+step 2700 3007 68.1
+step 2725 3007 73.4
+step 2750 3007 78.9
+step 2775 3007 81.2
+step 2800 3007 83.2
+step 2825 3007 85.2
+step 2850 3007 87.2
+step 2875 3007 89.4
+step 2900 3007 93.5
+step 2925 3007 98.3
+step 2950 3007 102.3
+step 2975 3007 104.4
+step 3000 3007 106.5
+generate chunk done
+Independent 3D O13(0.9) stage-1 check passed: 3007 steps, 16 crossings, K/r 0.0013259871358541264 DPhi-I 5.174786129831727 half K/r 0.000621771992330659 peak 1.5932586171480074e-22 seconds 111.9
+
+[rc=0]
+[09:25:37] indep: chunk rc=0 complete=True
+[09:25:37] indep: DONE verdict=PASS steps=3007 K/r=0.0013259871358541264
+
+$ /Users/yido/threebody/venv/bin/python -u -c import record_independent_multi as R; R.record('o13_m09')
+[o13_m09] recorded independent_verifier: steps=3007 K/r=0.00133 peak=1.59e-22 verdict=CERTIFIED
+
+[rc=0]
+[09:25:37] record: rc=0 ok=True
+[09:25:37] === run_orbit o13_m09 ALL PHASES DONE in 362.5s

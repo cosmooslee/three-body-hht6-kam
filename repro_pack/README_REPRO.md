@@ -16,6 +16,16 @@ about **1–2 minutes**.
 > (`verify/verify_integrate.py`), including the Floquet spectrum of the representative
 > orbit. See *Limits* below.
 
+> **v1.7.0 mirror added (2026-12-25).** `data/zenodo_v170/` is a byte-identical 56-file
+> mirror of the published Zenodo record **v1.7.0** (`10.5281/zenodo.25618481`,
+> <https://zenodo.org/records/25618481>, 56 files, 22.56 MB, CC-BY-4.0), batch 2 of disjoint
+> unequal-mass spatial orbits: `O_5(1.2)` (`o5_m12`), `O_13(0.9)` (`o13_m09`),
+> `O_2(1.8)` (`o2_m18`) — all four-stage PASS plus independent 235-bit stage-1 PASS.
+> Check the mirror with `python3 verify/verify_mirror_v170.py` (112/112 checks: 55 rows of
+> `ZENODO_FILE_MAP_v1.7.0.tsv` + the record's `SHA256SUMS.txt` 54 entries). The layers 2-3
+> verifiers above still audit the v1.6.0 certificates only.
+
+
 ---
 
 ## What is checked (4 layers)

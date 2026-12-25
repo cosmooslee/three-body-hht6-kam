@@ -1,0 +1,21 @@
+[o5_m12] step 71: h=0.0011827 L=8.7 -> 2 substeps
+[o5_m12] step 72: h=0.0010462 L=8.6 -> 2 substeps
+[o5_m12] step 73: h=0.00090784 L=11.9 -> 2 substeps
+[o5_m12] step 74: h=0.00071228 L=15.3 -> 2 substeps
+[o5_m12] step 75: h=0.00064631 L=20.5 -> 4 substeps
+[o5_m12] ... step 80/1376 out=127
+[o5_m12] ... step 260/1376 out=642
+[o5_m12] ... step 420/1376 out=861
+[o5_m12] resume plan build at step 421 out=861
+[o5_m12] ... step 440/1376 out=1083
+[o5_m12] ... step 600/1376 out=1352
+[o5_m12] ... step 760/1376 out=1623
+[o5_m12] resume plan build at step 761 out=1623
+[o5_m12] ... step 780/1376 out=1843
+[o5_m12] ... step 940/1376 out=2062
+[o5_m12] resume plan build at step 941 out=2062
+[o5_m12] ... step 1120/1376 out=2577
+[o5_m12] ... step 1280/1376 out=2796
+[o5_m12] resume plan build at step 1281 out=2796
+[o5_m12] ... step 1300/1376 out=3018
+[o5_m12] wrote plan_indep.json: 3096 steps (original 1376, split 232 steps)

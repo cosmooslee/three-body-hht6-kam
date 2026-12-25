@@ -1,0 +1,676 @@
+[09:30:22] === run_orbit o2_m18 start engine=/Users/yido/threebody/three_d_c_engine workers=4 indep_workers=4 tol=1e-34
+[09:30:22] plan: chunk 1
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py plan o2_m18 250.0
+[o2_m18] resumed at step 800 t=3.8892
+[o2_m18] step 825 t=3.8998 h=0.00109 elapsed 59.1s
+[o2_m18] step 850 t=4.0199 h=0.00781 elapsed 69.5s
+[o2_m18] step 875 t=4.2152 h=0.00781 elapsed 75.7s
+[o2_m18] step 900 t=4.4106 h=0.00781 elapsed 81.9s
+[o2_m18] step 925 t=4.6059 h=0.00781 elapsed 88.2s
+[o2_m18] step 950 t=4.7420 h=0.00139 elapsed 97.3s
+[o2_m18] step 975 t=4.7531 h=0.00012 elapsed 157.1s
+[o2_m18] step 1000 t=4.7610 h=0.00082 elapsed 223.1s
+[o2_m18] step 1025 t=4.8609 h=0.00781 elapsed 236.7s
+[o2_m18] step 1050 t=5.0563 h=0.00781 elapsed 243.2s
+[o2_m18] step 1075 t=5.2516 h=0.00781 elapsed 249.4s
+[o2_m18] budget reached at step 1078 t=5.2750
+
+[rc=0]
+[09:34:33] plan: chunk 2
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py plan o2_m18 250.0
+[o2_m18] resumed at step 1078 t=5.2750
+[o2_m18] step 1100 t=5.4469 h=0.00781 elapsed 5.5s
+[o2_m18] step 1125 t=5.6015 h=0.00199 elapsed 12.4s
+[o2_m18] step 1150 t=5.6169 h=0.00013 elapsed 65.3s
+[o2_m18] step 1175 t=5.6230 h=0.00063 elapsed 135.4s
+[o2_m18] step 1200 t=5.7017 h=0.00781 elapsed 153.4s
+[o2_m18] step 1225 t=5.8970 h=0.00781 elapsed 159.7s
+[o2_m18] step 1250 t=6.0923 h=0.00781 elapsed 165.9s
+[o2_m18] step 1275 t=6.2876 h=0.00781 elapsed 172.2s
+[o2_m18] step 1300 t=6.4589 h=0.00290 elapsed 178.7s
+[o2_m18] step 1325 t=6.4807 h=0.00017 elapsed 223.1s
+[o2_m18] budget reached at step 1334 t=6.4818
+
+[rc=0]
+[09:38:45] plan: chunk 3
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py plan o2_m18 250.0
+[o2_m18] resumed at step 1334 t=6.4818
+[o2_m18] step 1350 t=6.4855 h=0.00036 elapsed 45.4s
+[o2_m18] step 1375 t=6.5431 h=0.00657 elapsed 68.1s
+[o2_m18] step 1400 t=6.7380 h=0.00781 elapsed 74.4s
+[o2_m18] step 1425 t=6.9333 h=0.00781 elapsed 80.8s
+[o2_m18] step 1450 t=7.1286 h=0.00781 elapsed 87.1s
+[o2_m18] step 1475 t=7.3133 h=0.00427 elapsed 93.4s
+[o2_m18] step 1500 t=7.3443 h=0.00024 elapsed 129.9s
+[o2_m18] step 1525 t=7.3486 h=0.00031 elapsed 206.5s
+[o2_m18] step 1550 t=7.3897 h=0.00460 elapsed 236.0s
+[o2_m18] step 1575 t=7.5787 h=0.00781 elapsed 242.3s
+[o2_m18] step 1600 t=7.7741 h=0.00781 elapsed 248.7s
+[o2_m18] budget reached at step 1606 t=7.8209
+
+[rc=0]
+[09:42:55] plan: chunk 4
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py plan o2_m18 250.0
+[o2_m18] resumed at step 1606 t=7.8209
+[o2_m18] step 1625 t=7.9694 h=0.00781 elapsed 4.8s
+[o2_m18] step 1650 t=8.1628 h=0.00638 elapsed 11.1s
+[o2_m18] step 1675 t=8.2077 h=0.00030 elapsed 40.9s
+[o2_m18] step 1700 t=8.2120 h=0.00025 elapsed 117.6s
+[o2_m18] step 1725 t=8.2426 h=0.00336 elapsed 152.8s
+[o2_m18] step 1750 t=8.4218 h=0.00781 elapsed 159.2s
+[o2_m18] step 1775 t=8.6171 h=0.00781 elapsed 165.5s
+[o2_m18] step 1800 t=8.8124 h=0.00781 elapsed 171.7s
+[o2_m18] step 1825 t=9.0078 h=0.00781 elapsed 178.1s
+[o2_m18] step 1850 t=9.0711 h=0.00035 elapsed 201.8s
+[o2_m18] budget reached at step 1867 t=9.0744
+
+[rc=0]
+[09:47:08] plan: chunk 5
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py plan o2_m18 250.0
+[o2_m18] resumed at step 1867 t=9.0744
+[o2_m18] step 1875 t=9.0756 h=0.00020 elapsed 26.0s
+[o2_m18] step 1900 t=9.0985 h=0.00247 elapsed 67.7s
+[o2_m18] step 1925 t=9.2649 h=0.00781 elapsed 74.2s
+[o2_m18] step 1950 t=9.4602 h=0.00781 elapsed 80.4s
+[o2_m18] step 1975 t=9.6555 h=0.00781 elapsed 86.6s
+[o2_m18] step 2000 t=9.8508 h=0.00781 elapsed 92.9s
+[o2_m18] step 2025 t=9.9340 h=0.00062 elapsed 111.5s
+[o2_m18] step 2050 t=9.9393 h=0.00015 elapsed 184.8s
+[o2_m18] step 2075 t=9.9567 h=0.00184 elapsed 233.6s
+[o2_m18] step 2100 t=10.1081 h=0.00781 elapsed 240.3s
+[o2_m18] step 2125 t=10.3034 h=0.00781 elapsed 246.6s
+[o2_m18] plan written: 2134 steps
+
+[rc=0]
+[09:51:16] plan: DONE steps=2134
+[09:51:16] build: chunk 1 (0/2134)
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py build o2_m18 250.0 4
+[o2_m18] step 25 / 2134  11.0s
+[o2_m18] step 50 / 2134  20.7s
+[o2_m18] step 75 / 2134  38.1s
+[o2_m18] step 100 / 2134  66.9s
+[o2_m18] step 125 / 2134  84.1s
+[o2_m18] step 150 / 2134  94.1s
+[o2_m18] step 175 / 2134  104.3s
+[o2_m18] step 200 / 2134  114.3s
+[o2_m18] step 225 / 2134  124.3s
+[o2_m18] step 250 / 2134  139.4s
+[o2_m18] step 275 / 2134  169.4s
+[o2_m18] step 300 / 2134  186.5s
+[o2_m18] step 325 / 2134  197.1s
+[o2_m18] step 350 / 2134  206.6s
+[o2_m18] step 375 / 2134  216.6s
+[o2_m18] step 400 / 2134  226.0s
+[o2_m18] step 425 / 2134  241.1s
+[o2_m18] budget reached at step 435
+[o2_m18] built +435; cache now 435/2134 in 251.8s
+
+[rc=0]
+[09:55:28] build: chunk 2 (435/2134)
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py build o2_m18 250.0 4
+[o2_m18] resume after 435 cached steps (shard 0, 435 lines)
+[o2_m18] step 450 / 2134  19.8s
+[o2_m18] step 475 / 2134  39.7s
+[o2_m18] step 500 / 2134  50.8s
+[o2_m18] step 525 / 2134  60.4s
+[o2_m18] step 550 / 2134  69.7s
+[o2_m18] step 575 / 2134  79.2s
+[o2_m18] step 600 / 2134  93.4s
+[o2_m18] step 625 / 2134  121.0s
+[o2_m18] step 650 / 2134  142.2s
+[o2_m18] step 675 / 2134  152.0s
+[o2_m18] step 700 / 2134  162.9s
+[o2_m18] step 725 / 2134  172.3s
+[o2_m18] step 750 / 2134  181.7s
+[o2_m18] step 775 / 2134  193.6s
+[o2_m18] step 800 / 2134  221.3s
+[o2_m18] step 825 / 2134  243.9s
+[o2_m18] budget reached at step 838
+[o2_m18] built +403; cache now 838/2134 in 250.6s
+
+[rc=0]
+[09:59:39] build: chunk 3 (838/2134)
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py build o2_m18 250.0 4
+[o2_m18] resume after 838 cached steps (shard 0, 838 lines)
+[o2_m18] step 850 / 2134  5.8s
+[o2_m18] step 875 / 2134  17.0s
+[o2_m18] step 900 / 2134  26.3s
+[o2_m18] step 925 / 2134  36.0s
+[o2_m18] step 950 / 2134  46.3s
+[o2_m18] step 975 / 2134  72.2s
+[o2_m18] step 1000 / 2134  98.0s
+[o2_m18] step 1025 / 2134  108.7s
+[o2_m18] step 1050 / 2134  118.5s
+[o2_m18] step 1075 / 2134  128.5s
+[o2_m18] step 1100 / 2134  138.4s
+[o2_m18] step 1125 / 2134  148.6s
+[o2_m18] step 1150 / 2134  172.3s
+[o2_m18] step 1175 / 2134  198.7s
+[o2_m18] step 1200 / 2134  210.8s
+[o2_m18] step 1225 / 2134  220.6s
+[o2_m18] step 1250 / 2134  231.3s
+[o2_m18] step 1275 / 2134  241.0s
+[o2_m18] budget reached at step 1298
+[o2_m18] built +460; cache now 1298/2134 in 251.3s
+
+[rc=0]
+[10:03:51] build: chunk 4 (1298/2134)
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py build o2_m18 250.0 4
+[o2_m18] resume after 1298 cached steps (shard 1, 298 lines)
+[o2_m18] step 1300 / 2134  2.5s
+[o2_m18] step 1325 / 2134  23.2s
+[o2_m18] step 1350 / 2134  51.1s
+[o2_m18] step 1375 / 2134  65.6s
+[o2_m18] step 1400 / 2134  75.5s
+[o2_m18] step 1425 / 2134  85.0s
+[o2_m18] step 1450 / 2134  94.7s
+[o2_m18] step 1475 / 2134  105.3s
+[o2_m18] step 1500 / 2134  124.4s
+[o2_m18] step 1525 / 2134  152.5s
+[o2_m18] step 1550 / 2134  168.2s
+[o2_m18] step 1575 / 2134  178.6s
+[o2_m18] step 1600 / 2134  188.1s
+[o2_m18] step 1625 / 2134  197.5s
+[o2_m18] step 1650 / 2134  208.5s
+[o2_m18] step 1675 / 2134  225.1s
+[o2_m18] budget reached at step 1696
+[o2_m18] built +398; cache now 1696/2134 in 251.5s
+
+[rc=0]
+[10:08:02] build: chunk 5 (1696/2134)
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py build o2_m18 250.0 4
+[o2_m18] resume after 1696 cached steps (shard 1, 696 lines)
+[o2_m18] step 1700 / 2134  6.0s
+[o2_m18] step 1725 / 2134  24.3s
+[o2_m18] step 1750 / 2134  33.9s
+[o2_m18] step 1775 / 2134  43.4s
+[o2_m18] step 1800 / 2134  52.9s
+[o2_m18] step 1825 / 2134  64.0s
+[o2_m18] step 1850 / 2134  79.0s
+[o2_m18] step 1875 / 2134  107.7s
+[o2_m18] step 1900 / 2134  125.8s
+[o2_m18] step 1925 / 2134  136.7s
+[o2_m18] step 1950 / 2134  146.2s
+[o2_m18] step 1975 / 2134  155.8s
+[o2_m18] step 2000 / 2134  165.4s
+[o2_m18] step 2025 / 2134  179.9s
+[o2_m18] step 2050 / 2134  208.2s
+[o2_m18] step 2075 / 2134  228.8s
+[o2_m18] step 2100 / 2134  238.3s
+[o2_m18] step 2125 / 2134  248.4s
+[o2_m18] budget reached at step 2130
+[o2_m18] built +434; cache now 2130/2134 in 251.4s
+
+[rc=0]
+[10:12:14] build: chunk 6 (2130/2134)
+
+$ /Users/yido/threebody/venv/bin/python -u multi_pipeline.py build o2_m18 250.0 4
+[o2_m18] resume after 2130 cached steps (shard 2, 130 lines)
+[o2_m18] built +4; cache now 2134/2134 in 4.2s
+
+[rc=0]
+[10:12:19] build: DONE 2134/2134
+[10:12:19] verify: start
+
+$ /Users/yido/threebody/venv/bin/python -u verify_multi.py o2_m18
+crossing 1 at step 177 t 0.8586222505242435 dir -1
+link 250 max deviation 1.1312251963261223e-29 frame 3475.339999982959 layers rad [2.9273625834531138e-21, 3.8712390379517765e-13, 6.920568353052658e-05] val [1018.9502942293897, 341250.860217093, 115372442.08206604]
+crossing 2 at step 355 t 1.727343288317527 dir 1
+link 500 max deviation 1.1119380104523667e-28 frame 23.61542214476003 layers rad [3.496934758049179e-22, 8.459864507534619e-13, 0.0016038686280808179] val [9.325067028046146, 27.310366031764048, 173.78046350007375]
+crossing 3 at step 532 t 2.5859731806250386 dir -1
+crossing 4 at step 710 t 3.452646783896245 dir 1
+link 750 max deviation 1.1119380104523667e-28 frame 43.40897233582686 layers rad [6.852317829878438e-22, 1.8793857529258995e-12, 0.0041491615265840665] val [10.517168263376561, 30.45606099052694, 206.16698757968]
+crossing 5 at step 888 t 4.316812061639621 dir -1
+link 1000 max deviation 1.9736003186138182e-28 frame 3508.8936823967847 layers rad [1.596883192857357e-19, 1.807474161660827e-09, 15.154874563217163] val [471.7531364316084, 60153.64704246366, 6667325.459296199]
+crossing 6 at step 1066 t 5.181252605889495 dir 1
+T/2 crossing at step 1066 t 5.181252605889495 tau 0.0039691502513981005
+T/2 Krawczyk F [-1.8385390127700755e-42, -2.1901560549684796e-43, -1.2235068191425247e-45, -3.738674961235645e-43, -7.976917312476208e-44, -3.978296809079606e-43]
+T/2 Krawczyk K-z [-6.665558731628261e-43, -2.1768090563416095e-43, -6.201139536517348e-45, -9.277109004654627e-43, 8.578795875759427e-44, -2.1451070733834408e-43]
+T/2 Krawczyk rr 2.7774474494693532e-40 CFmax 2.7774474460482144e-40 Edboxmax 1.8941486160779973e-54 Cmax 11.84413868767858 Fmax 3.4510226507774623e-40
+T/2 Krawczyk K/r 2.7774474494693535e-07 norm(E) 1.8941485963572688e-21 K in X True S6(K) in X True OK True
+crossing 7 at step 1244 t 6.0454236994555375 dir -1
+link 1250 max deviation 2.1376568430351925e-28 frame 20.46940568532182 layers rad [6.888171045261144e-22, 7.083323016402864e-12, 0.06517811771482229] val [5.095272430407276, 22.978414759916333, 198.26565501896192]
+crossing 8 at step 1422 t 6.909874784212131 dir 1
+link 1500 max deviation 2.1376568430351925e-28 frame 20310.114954188226 layers rad [7.893061723442226e-19, 1.0157464258586657e-08, 119.12194049358368] val [1721.4084034581638, 1658304.8603634767, 1536802698.5326297]
+crossing 9 at step 1600 t 7.774052430966371 dir -1
+link 1750 max deviation 3.1778292325249983e-28 frame 39.91616690825974 layers rad [2.1075872858964344e-21, 4.847933648488914e-11, 0.7777419239282608] val [5.86617290219214, 35.25053655658608, 284.27050436291483]
+crossing 10 at step 1778 t 8.640569411084845 dir 1
+crossing 11 at step 1955 t 9.499255941073642 dir -1
+link 2000 max deviation 3.1778292325249983e-28 frame 168.34404492658356 layers rad [9.391327898915224e-21, 2.363889305655176e-10, 4.60546912997961] val [10.660588864062662, 63.70440339333664, 674.9799562677514]
+crossings 12 maxdev 3.4222227421898733e-28 tail 1.0000000015218204e-34 T 10.370443512281787
+final Krawczyk F [-1.5113787024095532e-42, -1.2415981840798828e-43, 1.0403890973937142e-44, -4.456057224090017e-43, 1.1620220192947523e-43, 2.3132165555349536e-43]
+final Krawczyk K-z [-7.704508559815288e-43, -6.720827229409431e-44, 6.5786395679713556e-43, -1.1354691350402298e-43, 1.0273149626722303e-43, -5.020863345320072e-43]
+final Krawczyk rr 4.869460392119069e-39 CFmax 4.869460386645247e-39 Edboxmax 3.0559354707508203e-53 Cmax 130.01161530294945 Fmax 1.479459508127357e-39
+final Krawczyk K/r 4.869460392119069e-06 norm(E) 3.055935436746171e-20 K in X True S6(K) in X True OK True
+jet radii [5.150329769752441e-21, 1.7550738336605254e-10, 4.681311339139938]
+verify o2_m18 OK K/r 4.869460392119069e-06 half ok True
+
+[rc=0]
+[10:12:46] verify: rc=0 ok=True K/r=4.869460392119069e-06 half_ok=True
+[10:12:46] finish: start
+
+$ /Users/yido/threebody/venv/bin/python -u finish_multi.py o2_m18
+s [[-1.9940808965625083611 +/- 3.66e-20], [1.76249028176312165 +/- 5.99e-18], [1.99351108978630101 +/- 5.98e-18]]
+alpha [[0.4877522795758879056 +/- 3.87e-20], [0.078352970261595689 +/- 5.99e-19], [0.01282399986437128 +/- 5.06e-18]]
+sigma [-1, -1, 1]
+nonres ([0.0072417251996898432568841838287621848281596458392849310384549120925077247685246486823427826 +/- 2.41e-92], (-2, 0, -2))
+nonres_alpha ([0.0011525588805183765721684763665189000217558603218455728911528979097056435421109199523925781 +/- 2.50e-92], (-2, 0, -2))
+divisor_min [0.073317395177674687656406399429062910569415316717409394578479680559100451144109270657646010 +/- 1.08e-91]
+D [[[1.2953 +/- 7.45e-5], [-1.45 +/- 5.64e-3], [4.00 +/- 9.28e-3]], [[-1.45 +/- 5.45e-3], [2.82 +/- 7.98e-3], [-0.2 +/- 0.0893]], [[4.0 +/- 0.0138], [+/- 0.277], [-6e+0 +/- 0.531]]]
+detD [-5e+1 +/- 5.48]
+symmetry_gap [[+/- 2.23e-3], [+/- 0.0204], [+/- 0.166]]
+cubic_sensitivity [[[14.872239210464940228357136627898441788172838625201249404342968955330014879738793757839729 +/- 3.50e-88], [4.5531166622837006396000766323437139328488998316739179646410653985512997349002286868283731 +/- 3.92e-89], [3.0503088333964218827084596442177889200641170638135978179073523237563773614662965229848394 +/- 2.26e-89]], [[5.4971493886556810976271499840703229132894632584428916291153136463113062756554324023498696 +/- 4.74e-90], [1.9483656918323769463545801621710144208307306242436060584311370683374423730244481941413134 +/- 5.07e-90], [1.3148326665848345811478807202686301737991555595916710758480396140391212877234238691201645 +/- 3.71e-90]], [[3.7548279628432346260105534157496871463870149165476319871375136754466648980965741246578851 +/- 9.65e-90], [1.2306889409593177330224901034789824512001567804761744749906399532920827804032182893968734 +/- 8.05e-90], [0.66524902022126064579708803787455190015142825399618516244815997774776204060156468601876607 +/- 2.45e-90]]]
+uniform_cubic_radius [0.098840032990093924360208893888332461664101033646233881774147839172073304325749631971120834 +/- 3.51e-91]
+normal form: ok
+[o2_m18] verdict: CERTIFIED {'1_existence': 'PASS', '2_linear_stability': 'PASS', '3_nonresonance': 'PASS', '4_twist': 'PASS'}
+
+[rc=0]
+[10:12:47] finish: rc=0 ok=True verdict=CERTIFIED
+[10:12:47] indep_plan: chunk 1
+
+$ /Users/yido/threebody/venv/bin/python -u make_indep_plan.py o2_m18
+[o2_m18] step 62: h=0.0011618 L=8.5 -> 2 substeps
+[o2_m18] step 63: h=0.0010395 L=9.4 -> 2 substeps
+[o2_m18] step 64: h=0.00093343 L=10.2 -> 2 substeps
+[o2_m18] step 65: h=0.00084147 L=10.8 -> 2 substeps
+[o2_m18] step 66: h=0.00076228 L=10.9 -> 2 substeps
+[o2_m18] ... step 80/2134 out=172
+[o2_m18] ... step 100/2134 out=456
+[o2_m18] ... step 240/2134 out=623
+[o2_m18] ... step 260/2134 out=771
+[o2_m18] ... step 280/2134 out=1031
+[o2_m18] ... step 420/2134 out=1194
+[o2_m18] ... step 440/2134 out=1376
+
+[timeout]
+[10:17:27] indep_plan: chunk rc=124
+[10:17:27] indep_plan: chunk 2
+
+$ /Users/yido/threebody/venv/bin/python -u make_indep_plan.py o2_m18
+[o2_m18] resume plan build at step 441 out=1376
+[o2_m18] ... step 460/2134 out=1608
+[o2_m18] ... step 600/2134 out=1765
+[o2_m18] ... step 620/2134 out=1983
+[o2_m18] ... step 640/2134 out=2181
+[o2_m18] ... step 780/2134 out=2340
+[o2_m18] ... step 800/2134 out=2584
+[o2_m18] ... step 820/2134 out=2754
+[o2_m18] ... step 960/2134 out=2917
+
+[timeout]
+[10:22:07] indep_plan: chunk rc=124
+[10:22:07] indep_plan: chunk 3
+
+$ /Users/yido/threebody/venv/bin/python -u make_indep_plan.py o2_m18
+[o2_m18] resume plan build at step 961 out=2917
+[o2_m18] ... step 980/2134 out=3185
+[o2_m18] ... step 1000/2134 out=3327
+[o2_m18] ... step 1140/2134 out=3494
+[o2_m18] ... step 1160/2134 out=3786
+[o2_m18] ... step 1180/2134 out=3900
+[o2_m18] ... step 1320/2134 out=4075
+
+[timeout]
+[10:26:47] indep_plan: chunk rc=124
+[10:26:47] indep_plan: chunk 4
+
+$ /Users/yido/threebody/venv/bin/python -u make_indep_plan.py o2_m18
+[o2_m18] resume plan build at step 1321 out=4075
+[o2_m18] ... step 1340/2134 out=4387
+[o2_m18] ... step 1500/2134 out=4669
+[o2_m18] ... step 1520/2134 out=4981
+[o2_m18] ... step 1680/2134 out=5270
+
+[timeout]
+[10:31:27] indep_plan: chunk rc=124
+[10:31:27] indep_plan: chunk 5
+
+$ /Users/yido/threebody/venv/bin/python -u make_indep_plan.py o2_m18
+[o2_m18] resume plan build at step 1681 out=5270
+[o2_m18] ... step 1700/2134 out=5566
+[o2_m18] ... step 1840/2134 out=5735
+[o2_m18] ... step 1860/2134 out=5875
+[o2_m18] ... step 1880/2134 out=6147
+[o2_m18] ... step 2020/2134 out=6310
+[o2_m18] ... step 2040/2134 out=6486
+
+[timeout]
+[10:36:07] indep_plan: chunk rc=124
+[10:36:07] indep_plan: chunk 6
+
+$ /Users/yido/threebody/venv/bin/python -u make_indep_plan.py o2_m18
+[o2_m18] resume plan build at step 2041 out=6486
+[o2_m18] ... step 2060/2134 out=6722
+[o2_m18] wrote plan_indep.json: 6809 steps (original 2134, split 635 steps)
+
+[rc=0]
+[10:37:08] indep_plan: chunk rc=0
+[10:37:08] indep_plan: DONE steps=6809
+[10:37:08] indep: chunk 1
+
+$ /Users/yido/threebody/venv/bin/python -u indep_3d_multi.py 4 --dir orbits/o2_m18 --plan orbits/o2_m18/plan_indep.json --budget 250.0
+step 25 6809 2.9
+step 50 6809 5.3
+step 75 6809 7.8
+step 100 6809 10.3
+step 125 6809 13.0
+step 150 6809 15.4
+step 175 6809 17.7
+step 200 6809 20.5
+step 225 6809 25.1
+step 250 6809 31.3
+step 275 6809 38.2
+step 300 6809 44.7
+step 325 6809 48.7
+step 350 6809 51.4
+step 375 6809 53.9
+step 400 6809 56.2
+step 425 6809 58.8
+step 450 6809 61.1
+step 475 6809 63.8
+step 500 6809 66.3
+step 525 6809 69.1
+step 550 6809 71.4
+step 575 6809 73.8
+step 600 6809 76.3
+step 625 6809 79.0
+step 650 6809 81.5
+step 675 6809 84.0
+step 700 6809 86.4
+step 725 6809 89.0
+step 750 6809 91.4
+step 775 6809 95.3
+step 800 6809 100.7
+step 825 6809 108.0
+step 850 6809 114.7
+step 875 6809 119.9
+step 900 6809 123.1
+step 925 6809 125.6
+step 950 6809 127.9
+step 975 6809 130.4
+step 1000 6809 132.9
+step 1025 6809 135.4
+step 1050 6809 137.8
+step 1075 6809 140.5
+step 1100 6809 143.1
+step 1125 6809 145.6
+step 1150 6809 147.9
+step 1175 6809 150.5
+step 1200 6809 153.1
+step 1225 6809 155.7
+step 1250 6809 158.1
+step 1275 6809 160.6
+step 1300 6809 163.2
+step 1325 6809 166.1
+step 1350 6809 170.6
+step 1375 6809 176.7
+step 1400 6809 183.7
+step 1425 6809 189.8
+step 1450 6809 194.2
+step 1475 6809 196.8
+step 1500 6809 199.2
+step 1525 6809 201.9
+step 1550 6809 204.3
+step 1575 6809 206.7
+step 1600 6809 209.1
+step 1625 6809 211.8
+step 1650 6809 214.6
+step 1675 6809 217.0
+step 1700 6809 219.3
+step 1725 6809 221.9
+step 1750 6809 224.6
+step 1775 6809 227.1
+step 1800 6809 229.7
+step 1825 6809 232.3
+step 1850 6809 234.8
+step 1875 6809 237.2
+step 1900 6809 240.1
+step 1925 6809 245.5
+budget reached at step 1943
+generate chunk done
+incomplete: 1943 / 6809
+
+[rc=3]
+[10:41:19] indep: chunk rc=3 complete=False
+[10:41:19] indep: chunk 2
+
+$ /Users/yido/threebody/venv/bin/python -u indep_3d_multi.py 4 --dir orbits/o2_m18 --plan orbits/o2_m18/plan_indep.json --budget 250.0
+resume after 1943 cached steps (shard 1, 943 lines)
+step 1950 6809 2.4
+step 1975 6809 9.0
+step 2000 6809 15.4
+step 2025 6809 19.0
+step 2050 6809 21.4
+step 2075 6809 23.8
+step 2100 6809 26.6
+step 2125 6809 28.9
+step 2150 6809 31.3
+step 2175 6809 33.7
+step 2200 6809 36.7
+step 2225 6809 39.2
+step 2250 6809 41.6
+step 2275 6809 43.9
+step 2300 6809 46.6
+step 2325 6809 49.1
+step 2350 6809 51.6
+step 2375 6809 54.2
+step 2400 6809 56.8
+step 2425 6809 59.3
+step 2450 6809 61.8
+step 2475 6809 65.3
+step 2500 6809 71.1
+step 2525 6809 77.6
+step 2550 6809 84.0
+step 2575 6809 89.3
+step 2600 6809 92.6
+step 2625 6809 95.0
+step 2650 6809 97.4
+step 2675 6809 100.0
+step 2700 6809 102.4
+step 2725 6809 104.8
+step 2750 6809 107.3
+step 2775 6809 110.1
+step 2800 6809 112.6
+step 2825 6809 115.1
+step 2850 6809 117.4
+step 2875 6809 120.1
+step 2900 6809 122.7
+step 2925 6809 125.3
+step 2950 6809 127.7
+step 2975 6809 130.4
+step 3000 6809 132.8
+step 3025 6809 135.3
+step 3050 6809 139.6
+step 3075 6809 145.6
+step 3100 6809 152.1
+step 3125 6809 159.0
+step 3150 6809 163.6
+step 3175 6809 166.5
+step 3200 6809 168.9
+step 3225 6809 171.5
+step 3250 6809 174.0
+step 3275 6809 176.4
+step 3300 6809 178.9
+step 3325 6809 181.5
+step 3350 6809 184.1
+step 3375 6809 186.7
+step 3400 6809 189.3
+step 3425 6809 191.7
+step 3450 6809 194.4
+step 3475 6809 196.9
+step 3500 6809 199.4
+step 3525 6809 201.9
+step 3550 6809 204.4
+step 3575 6809 207.2
+step 3600 6809 210.0
+step 3625 6809 214.7
+step 3650 6809 220.7
+step 3675 6809 227.5
+step 3700 6809 233.3
+step 3725 6809 237.8
+step 3750 6809 240.2
+step 3775 6809 242.8
+step 3800 6809 245.1
+step 3825 6809 247.6
+step 3850 6809 250.0
+budget reached at step 3850
+generate chunk done
+incomplete: 3850 / 6809
+
+[rc=3]
+[10:45:30] indep: chunk rc=3 complete=False
+[10:45:30] indep: chunk 3
+
+$ /Users/yido/threebody/venv/bin/python -u indep_3d_multi.py 4 --dir orbits/o2_m18 --plan orbits/o2_m18/plan_indep.json --budget 250.0
+resume after 3850 cached steps (shard 3, 850 lines)
+step 3875 6809 3.1
+step 3900 6809 5.6
+step 3925 6809 8.1
+step 3950 6809 10.6
+step 3975 6809 13.2
+step 4000 6809 15.7
+step 4025 6809 18.3
+step 4050 6809 20.7
+step 4075 6809 23.4
+step 4100 6809 26.2
+step 4125 6809 28.7
+step 4150 6809 31.2
+step 4175 6809 34.3
+step 4200 6809 39.1
+step 4225 6809 45.4
+step 4250 6809 52.7
+step 4275 6809 58.2
+step 4300 6809 62.0
+step 4325 6809 64.4
+step 4350 6809 67.1
+step 4375 6809 69.6
+step 4400 6809 72.0
+step 4425 6809 74.5
+step 4450 6809 77.3
+step 4475 6809 79.8
+step 4500 6809 82.3
+step 4525 6809 84.9
+step 4550 6809 87.4
+step 4575 6809 89.9
+step 4600 6809 92.4
+step 4625 6809 95.3
+step 4650 6809 97.9
+step 4675 6809 100.4
+step 4700 6809 102.9
+step 4725 6809 105.3
+step 4750 6809 108.7
+step 4775 6809 113.9
+step 4800 6809 120.7
+step 4825 6809 127.1
+step 4850 6809 132.2
+step 4875 6809 135.8
+step 4900 6809 138.4
+step 4925 6809 140.9
+step 4950 6809 143.2
+step 4975 6809 145.7
+step 5000 6809 148.4
+step 5025 6809 150.8
+step 5050 6809 153.4
+step 5075 6809 155.9
+step 5100 6809 158.6
+step 5125 6809 160.9
+step 5150 6809 163.8
+step 5175 6809 166.4
+step 5200 6809 169.1
+step 5225 6809 171.6
+step 5250 6809 173.9
+step 5275 6809 176.3
+step 5300 6809 179.1
+step 5325 6809 182.9
+step 5350 6809 188.7
+step 5375 6809 195.2
+step 5400 6809 201.9
+step 5425 6809 207.2
+step 5450 6809 210.1
+step 5475 6809 212.5
+step 5500 6809 214.9
+step 5525 6809 217.6
+step 5550 6809 219.9
+step 5575 6809 222.4
+step 5600 6809 224.9
+step 5625 6809 227.8
+step 5650 6809 230.2
+step 5675 6809 232.9
+step 5700 6809 235.3
+step 5725 6809 238.1
+step 5750 6809 240.7
+step 5775 6809 243.1
+step 5800 6809 245.6
+step 5825 6809 248.2
+budget reached at step 5845
+generate chunk done
+incomplete: 5845 / 6809
+
+[rc=3]
+[10:49:41] indep: chunk rc=3 complete=False
+[10:49:41] indep: chunk 4
+
+$ /Users/yido/threebody/venv/bin/python -u indep_3d_multi.py 4 --dir orbits/o2_m18 --plan orbits/o2_m18/plan_indep.json --budget 250.0
+resume after 5845 cached steps (shard 5, 845 lines)
+step 5850 6809 0.9
+step 5875 6809 3.7
+step 5900 6809 8.1
+step 5925 6809 14.4
+step 5950 6809 21.7
+step 5975 6809 27.9
+step 6000 6809 32.6
+step 6025 6809 35.8
+step 6050 6809 39.9
+step 6075 6809 43.4
+step 6100 6809 47.1
+step 6125 6809 51.0
+step 6150 6809 55.1
+step 6175 6809 59.0
+step 6200 6809 63.1
+step 6225 6809 66.9
+step 6250 6809 70.6
+step 6275 6809 74.3
+step 6300 6809 78.5
+step 6325 6809 82.7
+step 6350 6809 86.4
+step 6375 6809 90.0
+step 6400 6809 94.2
+step 6425 6809 97.8
+step 6450 6809 102.1
+step 6475 6809 109.4
+step 6500 6809 119.2
+step 6525 6809 130.0
+step 6550 6809 138.7
+step 6575 6809 145.6
+step 6600 6809 149.2
+step 6625 6809 153.0
+step 6650 6809 156.7
+step 6675 6809 160.6
+step 6700 6809 164.3
+step 6725 6809 168.0
+step 6750 6809 172.0
+step 6775 6809 176.2
+step 6800 6809 179.9
+generate chunk done
+Independent 3D O2(1.8) stage-1 check passed: 6809 steps, 12 crossings, K/r 3.5043164943901e-08 DPhi-I 2.8652910128881377 half K/r 1.925841736395183e-09 peak 3.378511658123213e-28 seconds 195.1
+
+[rc=0]
+[10:52:57] indep: chunk rc=0 complete=True
+[10:52:57] indep: DONE verdict=PASS steps=6809 K/r=3.5043164943901e-08
+
+$ /Users/yido/threebody/venv/bin/python -u -c import record_independent_multi as R; R.record('o2_m18')
+[o2_m18] recorded independent_verifier: steps=6809 K/r=3.5e-08 peak=3.38e-28 verdict=CERTIFIED
+
+[rc=0]
+[10:52:57] record: rc=0 ok=True
+[10:52:57] === run_orbit o2_m18 ALL PHASES DONE in 4954.1s

@@ -1,0 +1,68 @@
+[o5_m12] step 25 t=0.1953 h=0.00781 elapsed 12.2s
+[o5_m12] step 50 t=0.3906 h=0.00781 elapsed 24.6s
+[o5_m12] step 75 t=0.4890 h=0.00071 elapsed 53.1s
+[o5_m12] step 100 t=0.5025 h=0.00118 elapsed 153.4s
+[o5_m12] step 125 t=0.6201 h=0.00781 elapsed 174.0s
+[o5_m12] step 150 t=0.8154 h=0.00781 elapsed 186.0s
+[o5_m12] step 175 t=1.0107 h=0.00781 elapsed 197.7s
+[o5_m12] step 200 t=1.2061 h=0.00781 elapsed 209.6s
+[o5_m12] step 225 t=1.4014 h=0.00781 elapsed 221.7s
+[o5_m12] budget reached at step 242 t=1.4705
+[o5_m12] resumed at step 242 t=1.4705
+[o5_m12] step 250 t=1.4772 h=0.00052 elapsed 23.7s
+[o5_m12] step 275 t=1.4933 h=0.00157 elapsed 119.6s
+[o5_m12] step 300 t=1.6299 h=0.00781 elapsed 135.6s
+[o5_m12] step 325 t=1.8252 h=0.00781 elapsed 148.1s
+[o5_m12] step 350 t=2.0205 h=0.00781 elapsed 160.5s
+[o5_m12] step 375 t=2.2158 h=0.00781 elapsed 173.0s
+[o5_m12] step 400 t=2.4107 h=0.00738 elapsed 186.1s
+[o5_m12] step 425 t=2.4651 h=0.00041 elapsed 237.0s
+[o5_m12] budget reached at step 427 t=2.4658
+[o5_m12] resumed at step 427 t=2.4658
+[o5_m12] step 450 t=2.4855 h=0.00207 elapsed 79.8s
+[o5_m12] step 475 t=2.6395 h=0.00781 elapsed 92.8s
+[o5_m12] step 500 t=2.8348 h=0.00781 elapsed 105.6s
+[o5_m12] step 525 t=3.0301 h=0.00781 elapsed 117.7s
+[o5_m12] step 550 t=3.2254 h=0.00781 elapsed 130.0s
+[o5_m12] step 575 t=3.4142 h=0.00505 elapsed 142.2s
+[o5_m12] step 600 t=3.4527 h=0.00034 elapsed 205.4s
+[o5_m12] budget reached at step 609 t=3.4563
+[o5_m12] resumed at step 609 t=3.4563
+[o5_m12] step 625 t=3.4799 h=0.00281 elapsed 32.4s
+[o5_m12] step 650 t=3.6504 h=0.00781 elapsed 45.1s
+[o5_m12] step 675 t=3.8457 h=0.00781 elapsed 57.9s
+[o5_m12] step 700 t=4.0410 h=0.00781 elapsed 70.3s
+[o5_m12] step 725 t=4.2363 h=0.00781 elapsed 82.6s
+[o5_m12] step 750 t=4.4130 h=0.00343 elapsed 95.6s
+[o5_m12] step 775 t=4.4403 h=0.00035 elapsed 173.1s
+[o5_m12] step 800 t=4.4767 h=0.00385 elapsed 232.0s
+[o5_m12] step 825 t=4.6600 h=0.00781 elapsed 244.2s
+[o5_m12] budget reached at step 827 t=4.6756
+[o5_m12] resumed at step 827 t=4.6756
+[o5_m12] step 850 t=4.8553 h=0.00781 elapsed 11.0s
+[o5_m12] step 875 t=5.0506 h=0.00781 elapsed 22.9s
+[o5_m12] step 900 t=5.2459 h=0.00781 elapsed 35.2s
+[o5_m12] step 925 t=5.4075 h=0.00244 elapsed 48.0s
+[o5_m12] step 950 t=5.4279 h=0.00041 elapsed 137.8s
+[o5_m12] step 975 t=5.4776 h=0.00537 elapsed 186.4s
+[o5_m12] step 1000 t=5.6698 h=0.00781 elapsed 199.4s
+[o5_m12] step 1025 t=5.8651 h=0.00781 elapsed 211.7s
+[o5_m12] step 1050 t=6.0604 h=0.00781 elapsed 223.8s
+[o5_m12] step 1075 t=6.2557 h=0.00781 elapsed 236.3s
+[o5_m12] budget reached at step 1093 t=6.3823
+[o5_m12] resumed at step 1093 t=6.3823
+[o5_m12] step 1100 t=6.4000 h=0.00179 elapsed 6.3s
+[o5_m12] step 1125 t=6.4158 h=0.00051 elapsed 102.9s
+[o5_m12] step 1150 t=6.4840 h=0.00752 elapsed 139.9s
+[o5_m12] step 1175 t=6.6793 h=0.00781 elapsed 152.0s
+[o5_m12] step 1200 t=6.8746 h=0.00781 elapsed 164.1s
+[o5_m12] step 1225 t=7.0699 h=0.00781 elapsed 175.8s
+[o5_m12] step 1250 t=7.2653 h=0.00781 elapsed 187.6s
+[o5_m12] step 1275 t=7.3908 h=0.00132 elapsed 207.2s
+[o5_m12] budget reached at step 1286 t=7.3981
+[o5_m12] resumed at step 1286 t=7.3981
+[o5_m12] step 1300 t=7.4043 h=0.00069 elapsed 63.1s
+[o5_m12] step 1325 t=7.4949 h=0.00781 elapsed 92.1s
+[o5_m12] step 1350 t=7.6903 h=0.00781 elapsed 104.1s
+[o5_m12] step 1375 t=7.8856 h=0.00781 elapsed 115.9s
+[o5_m12] plan written: 1376 steps
