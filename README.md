@@ -84,8 +84,36 @@ three-body track:
   (Krawczyk ‖I−CJ‖ 3.007×10⁻⁹, α 6/6 overlap, 1288 k non-resonant, min gap 1.33704×10⁻⁵;
   `indep5u_idx0_result.json`); `verify_idx0_5body.py` gives **18/18**. Seventh certified
   unequal five-body orbit.
+* `expansion_4body_5body/five_body_all7_indep/` — **unequal-mass planar five-body: independent
+  20D/16D re-verification of stages 1–3 for six of the seven certified orbits** (`idx6`, `idx0`,
+  `idx1`, `idx2`, `idx3`, `idx5`) plus the combined report `RESULTS_5BODY_UNEQUAL.md` (§1–§31).
+  The `indep5u_idx*` verifier is a self-contained 20D Cartesian `acb_series` Picard + 16D chart
+  implementation that imports no producer module; all six report `all_pass=true`. The idx0
+  artifacts sit in `five_body_idx0/`; the other five orbits' artifacts (7 files each) are here.
+  **Honest limitation:** the seventh orbit `C4` `fv=(1,1,1,1.4)` has producer Arb certification
+  for stages 1–3 and a sharp-det stage-4 PASS, but **no independent 20D/16D re-verification**
+  (the closing "7종 완료" line in §31 is corrected by the packaging note appended to the
+  report). Stage 4 (naive/sharp det) remains producer C-engine output for all seven.
 
-Both packs contain only certificate/stage JSON, the results note and the JSON audit scripts;
+**Five-body unequal-mass — independent 20D/16D progress summary (6/7 independent, C4 producer
+only)**
+
+| orbit | fv=(m₁,m₂,m₃,m₄) | indep stage 1 ‖I−CJ‖ (producer) | ratio bound | new_r | indep stage 2 (α 6/6 · S margin · disk ratio) | indep stage 3 min gap (k) | stage 4 (producer) | verdict |
+|---|---|---|---|---|---|---|---|---|
+| idx6 | (2,1,1,1) | 8.07e-6 (0.155) | 1.04e-5 | 5.21e-27 | 6/6 · 0.9999999970 · 1.07e8 | 1.49444e-5 ((−2,−1,1,0,0,0)) | PASS (naive det) | indep 1–3 PASS |
+| C4 | (1,1,1,1.4) | — producer Arb PASS | — (k/r 0.331) | — (r 9.59e-35) | — producer Arb PASS | — producer 2.0418e-6 | PASS (sharp det; naive INCONCLUSIVE) | producer 1–4 PASS · **no independent re-verification** |
+| idx2 | (1,1,0.5,1) | 8.648e-9 (0.05640) | 4.730e-7 | 2.365e-28 | 6/6 · 0.9999999977 · 8.16e7 | 2.45204e-5 ((−2,1,0,0,0,0)) | PASS (naive+sharp det) | indep 1–3 PASS |
+| idx3 | (1,1,0.7,1) | 3.544e-8 (0.1093) | 7.171e-7 | 3.586e-28 | 6/6 · 0.9999999953 · 7.41e7 | 1.14782e-5 ((−1,−2,1,0,0,0)) | PASS (naive+sharp det) | indep 1–3 PASS |
+| idx1 | (1,0.5,1,1) | 2.293e-9 (0.05143) | 1.129e-6 | 5.643e-28 | 6/6 · 0.9999999936 · 5.26e7 | 2.27251e-5 ((−1,0,0,0,0,0)) | PASS (naive+sharp det) | indep 1–3 PASS |
+| idx5 | (1,1,1,2) | 1.353e-8 (0.07849) | 7.322e-7 | 3.661e-28 | 6/6 · 0.9999999978 · 7.87e7 | 8.71426e-6 ((−1,2,−1,0,0,0)) | PASS (naive+sharp det) | indep 1–3 PASS |
+| idx0 | (0.6,1,1,1.6) | 3.007e-9 (0.0330) | 1.144e-6 | 5.718e-28 | 6/6 · 0.9999999991 · 6.18e7 | 1.33704e-5 ((−1,−1,1,0,0,0)) | PASS (naive+sharp det) | indep 1–3 PASS |
+
+Common to the six independent rows: box r=5×10⁻²² (stage 1) and r_box=1×10⁻³⁴ (stage 2),
+K⊂int Z, E-interval overlap 18/18 with the producer, α-interval overlap 6/6 (mid diff
+≤1.6×10⁻¹⁶), 1288 k-vectors non-resonant (0 resonances). See `expansion_4body_5body/README.md`
+§3 for the full notes and limitations.
+
+These packs contain only certificate/stage JSON, the results note and the JSON audit scripts;
 the producer engine source is not included. `SHA256SUMS` and `MD5SUMS` in the folder cover
 every file. Same caveats as above: not peer reviewed, no priority claim, stage 4 is an
 interval certificate of the computed segment rather than a proof of the nonlinear KAM theorem.
@@ -931,7 +959,7 @@ tree) or at the repository root (this layout), and the catalogue at `data/ics_97
 | `verify_twist.py`, `test_verify_twist.py` | independent stage-④ verifier and tests |
 | `rows.json`, `run*.json`, `plan*.json`, `jet*.json`, `events*.json`, `torsion*.json`, `independent*.json`, `twist_independent*.json` | v1.0.0 inputs and certificates with rational endpoints |
 | `SHA256SUMS` | manifest of the v1.0.0 package (verify before running it) |
-| `expansion_4body_5body/` | public verification package: planar unequal-mass 4-body orbits 53–55 (+ backup `m402`) and 5-body `idx0` (25–26 December 2026; certificates/stage JSON, results notes, JSON audit scripts; no engine source) |
+| `expansion_4body_5body/` | public verification package: planar unequal-mass 4-body orbits 53–55 (+ backup `m402`) and 5-body `idx0` plus the five-body 7-orbit independent 20D/16D verification summary (`five_body_all7_indep/`: independent PASS for 6 of 7 — idx6, idx0, idx1, idx2, idx3, idx5; C4 producer-only; 25–26 December 2026; certificates/stage JSON, results notes, JSON audit scripts; no engine source) |
 
 ## Data and references
 
