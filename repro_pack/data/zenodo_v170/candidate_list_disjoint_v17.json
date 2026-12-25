@@ -1,0 +1,960 @@
+{
+ "schema": "spatial_3d_disjoint_v17.candidate_list.v1",
+ "note": "Remaining 19 Li-Liao spatial (3D) three-body periodic-orbit candidates (elliptic half-period hits, m=2 symmetry in the SO(3)-reduced chart) left after the v1.6.0 batch (o6_m17, o3_m13, o2_m05). All are disjoint from OpenPhysics-Bench arXiv:2612.37210v1 liliao_recheck 185 rows (equal mass), our previously certified 10 unequal-mass 3D orbits, and the v1.6.0 3 orbits.",
+ "citation_prior": "Chen, Chen, Liang, Yuille, arXiv:2612.37210v1 (Dec 2026), OpenPhysics-Bench/three-body-stability.",
+ "source_catalogue_sha256": "a52eb43ec9dc2ef52e931f0e3cdc7708401093ad12c1088345be918b01164eda",
+ "opb_rows_sha256": "7a6e967ebdf4db21ce108cc98539997f815461f2cb6ab877d4c300146d7f040d",
+ "n_candidates": 19,
+ "candidates": [
+  {
+   "rank": 1,
+   "tag": "o21_m14",
+   "idx": 21,
+   "orbit_name": "O_21(1.4)",
+   "m3": 1.4,
+   "masses": [
+    1,
+    1,
+    1.4
+   ],
+   "T": 26.3395488807342,
+   "printed": [
+    "2.99458291594564e-01",
+    "5.04862833516960e-01",
+    "1.74643089743958e-01",
+    "1.57666938999250e-01",
+    "2.63395488807342e+01"
+   ],
+   "z0": 0.299458291594564,
+   "vx": 0.50486283351696,
+   "vy": 0.174643089743958,
+   "vz": 0.15766693899925,
+   "f3_raw": [
+    "-0.012834806961707128",
+    "-0.9726146994374653",
+    "0.23206877034281215"
+   ],
+   "cmin": 0.15235448530739443,
+   "alphas": [
+    0.03803390556557997,
+    0.2723696995807199,
+    0.4322501569144711
+   ],
+   "gap": 0.01502346164149082,
+   "rmin": 0.04241140982327409,
+   "bdot": 1.2733101250205627,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.624833,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.2344624597947478,
+   "min_param_dist_existing10": 0.1647222361799502,
+   "v16_rank": 2,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 1.5377730526945308
+  },
+  {
+   "rank": 2,
+   "tag": "o13_m09",
+   "idx": 13,
+   "orbit_name": "O_13(0.9)",
+   "m3": 0.9,
+   "masses": [
+    1,
+    1,
+    0.9
+   ],
+   "T": 19.0031370446459,
+   "printed": [
+    "5.14341300772102e-01",
+    "3.76959431210702e-01",
+    "-1.68935286320447e-01",
+    "2.14919565980760e-01",
+    "1.90031370446459e+01"
+   ],
+   "z0": 0.514341300772102,
+   "vx": 0.376959431210702,
+   "vy": -0.168935286320447,
+   "vz": 0.21491956598076,
+   "f3_raw": [
+    "9.184530454125541e-08",
+    "-1.8410092377081581e-10",
+    "-0.9999999999999958"
+   ],
+   "cmin": 0.26491149638847866,
+   "alphas": [
+    0.10547399479809146,
+    0.16034309144207862,
+    0.42220679409827216
+   ],
+   "gap": 0.003953383583976511,
+   "rmin": 0.12233160252420666,
+   "bdot": 1.325189065251293,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.60572,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.4583791091808961,
+   "min_param_dist_existing10": 0.3561215835822503,
+   "v16_rank": 3,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 0.8567761444312039
+  },
+  {
+   "rank": 3,
+   "tag": "o14_m09",
+   "idx": 14,
+   "orbit_name": "O_14(0.9)",
+   "m3": 0.9,
+   "masses": [
+    1,
+    1,
+    0.9
+   ],
+   "T": 19.6263164852799,
+   "printed": [
+    "-2.65076159280058e-01",
+    "3.85730310945128e-01",
+    "9.94168125259365e-02",
+    "-1.04814838000518e-01",
+    "1.96263164852799e+01"
+   ],
+   "z0": -0.265076159280058,
+   "vx": 0.385730310945128,
+   "vy": 0.0994168125259365,
+   "vz": -0.104814838000518,
+   "f3_raw": [
+    "0.01625641674395072",
+    "0.9669007790902903",
+    "0.2546342716706388"
+   ],
+   "cmin": 0.10114645959260403,
+   "alphas": [
+    0.013634951868678096,
+    0.22866027438213726,
+    0.37312094238876015
+   ],
+   "gap": 0.011462888971664364,
+   "rmin": 0.033040306233920534,
+   "bdot": 1.270692694404818,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.585288,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.3581165647321905,
+   "min_param_dist_existing10": 0.17789273699823782,
+   "v16_rank": 4,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 0.9146223070849216
+  },
+  {
+   "rank": 4,
+   "tag": "o8_m17",
+   "idx": 8,
+   "orbit_name": "O_8(1.7)",
+   "m3": 1.7,
+   "masses": [
+    1,
+    1,
+    1.7
+   ],
+   "T": 10.133626244138,
+   "printed": [
+    "1.85440514314553e-01",
+    "5.78474609807744e-01",
+    "1.35040136014274e-01",
+    "1.09166302645779e-01",
+    "1.01336262441380e+01"
+   ],
+   "z0": 0.185440514314553,
+   "vx": 0.578474609807744,
+   "vy": 0.135040136014274,
+   "vz": 0.109166302645779,
+   "f3_raw": [
+    "-0.012981354920268851",
+    "-0.9906978471544184",
+    "0.13545944067518748"
+   ],
+   "cmin": 0.04537876898464879,
+   "alphas": [
+    0.00675577711718631,
+    0.04412402046783532,
+    0.449121278697408
+   ],
+   "gap": 0.00675577711718631,
+   "rmin": 0.016897227417936877,
+   "bdot": 1.2792768295958945,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.543287,
+   "source": "screen15+candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.3527597852809765,
+   "min_param_dist_existing10": 0.1230519131719759,
+   "v16_rank": 5,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 0.27327164952156474
+  },
+  {
+   "rank": 5,
+   "tag": "o54_m12",
+   "idx": 54,
+   "orbit_name": "O_54(1.2)",
+   "m3": 1.2,
+   "masses": [
+    1,
+    1,
+    1.2
+   ],
+   "T": 42.6615016540157,
+   "printed": [
+    "6.44055577411912e-01",
+    "4.70605208451446e-01",
+    "3.01442186423507e-01",
+    "-2.21037709698482e-02",
+    "4.26615016540157e+01"
+   ],
+   "z0": 0.644055577411912,
+   "vx": 0.470605208451446,
+   "vy": 0.301442186423507,
+   "vz": -0.0221037709698482,
+   "f3_raw": [
+    "-0.9999999999999999",
+    "-1.3425961339282005e-09",
+    "1.4961989350242957e-08"
+   ],
+   "cmin": 0.5126030113327363,
+   "alphas": [
+    0.03371256111129834,
+    0.2789391037700987,
+    0.3398763585746958
+   ],
+   "gap": 0.00648786741799956,
+   "rmin": 0.13511165745499712,
+   "bdot": 1.2407111655622232,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.515172,
+   "source": "screen_t40_60_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.26918137640106093,
+   "min_param_dist_existing10": 0.33394598519843094,
+   "v16_rank": 7,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 3.0528460371129262
+  },
+  {
+   "rank": 6,
+   "tag": "o5_m12",
+   "idx": 5,
+   "orbit_name": "O_5(1.2)",
+   "m3": 1.2,
+   "masses": [
+    1,
+    1,
+    1.2
+   ],
+   "T": 7.89215283015942,
+   "printed": [
+    "3.28981374468564e-01",
+    "4.57714693135658e-01",
+    "-1.62665269261193e-01",
+    "1.57774668727534e-01",
+    "7.89215283015942e+00"
+   ],
+   "z0": 0.328981374468564,
+   "vx": 0.457714693135658,
+   "vy": -0.162665269261193,
+   "vz": 0.157774668727534,
+   "f3_raw": [
+    "0.00862062603901431",
+    "0.9800891536124856",
+    "0.19837070292222336"
+   ],
+   "cmin": 0.1659809820527033,
+   "alphas": [
+    0.010102474562441819,
+    0.011963526162196234,
+    0.06171593684427634
+   ],
+   "gap": 0.0018610515997544153,
+   "rmin": 0.05095661065448448,
+   "bdot": 1.2724774424027279,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.505532,
+   "source": "screen15+candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.200997495812761,
+   "min_param_dist_existing10": 0.32952904014271567,
+   "v16_rank": 8,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 0.39157577834250873
+  },
+  {
+   "rank": 7,
+   "tag": "o17_m16",
+   "idx": 17,
+   "orbit_name": "O_17(1.6)",
+   "m3": 1.6,
+   "masses": [
+    1,
+    1,
+    1.6
+   ],
+   "T": 28.1046382964127,
+   "printed": [
+    "-4.16090663961369e-01",
+    "5.32659068764384e-01",
+    "-2.61101842609907e-01",
+    "-2.42662437774000e-01",
+    "2.81046382964127e+01"
+   ],
+   "z0": -0.416090663961369,
+   "vx": 0.532659068764384,
+   "vy": -0.261101842609907,
+   "vz": -0.242662437774,
+   "f3_raw": [
+    "-3.88001613241129e-06",
+    "-2.277866849264646e-10",
+    "0.9999999999924727"
+   ],
+   "cmin": 0.23936741198504127,
+   "alphas": [
+    0.0037783323947198407,
+    0.08961371272357334,
+    0.4784311950362822
+   ],
+   "gap": 0.0037783323947198407,
+   "rmin": 0.08168352738428016,
+   "bdot": 1.299452479571732,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.485365,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.5169328772276446,
+   "min_param_dist_existing10": 0.30656266910196905,
+   "v16_rank": 9,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 1.7016161495300386
+  },
+  {
+   "rank": 8,
+   "tag": "o20_m17",
+   "idx": 20,
+   "orbit_name": "O_20(1.7)",
+   "m3": 1.7,
+   "masses": [
+    1,
+    1,
+    1.7
+   ],
+   "T": 29.0277438410373,
+   "printed": [
+    "-4.66255992329755e-01",
+    "5.41741720665072e-01",
+    "-3.01826855475720e-01",
+    "-2.84867745366541e-01",
+    "2.90277438410373e+01"
+   ],
+   "z0": -0.466255992329755,
+   "vx": 0.541741720665072,
+   "vy": -0.30182685547572,
+   "vz": -0.284867745366541,
+   "f3_raw": [
+    "2.07494196898837e-06",
+    "2.3497162173099656e-10",
+    "-0.9999999999978473"
+   ],
+   "cmin": 0.277290567102466,
+   "alphas": [
+    0.12969405173197782,
+    0.2495623007500725,
+    0.42887187727566556
+   ],
+   "gap": 0.0017507969997100359,
+   "rmin": 0.10252171519950772,
+   "bdot": 1.3119062147461262,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.482197,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.5435575407123165,
+   "min_param_dist_existing10": 0.3480026358854148,
+   "v16_rank": 10,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 1.7873027271016253
+  },
+  {
+   "rank": 9,
+   "tag": "o15_m08",
+   "idx": 15,
+   "orbit_name": "O_15(0.8)",
+   "m3": 0.8,
+   "masses": [
+    1,
+    1,
+    0.8
+   ],
+   "T": 17.5497129094339,
+   "printed": [
+    "-4.10043322893450e-01",
+    "3.57207794156959e-01",
+    "1.24435273086890e-01",
+    "-1.55106109406803e-01",
+    "1.75497129094339e+01"
+   ],
+   "z0": -0.41004332289345,
+   "vx": 0.357207794156959,
+   "vy": 0.12443527308689,
+   "vz": -0.155106109406803,
+   "f3_raw": [
+    "-3.6198614865461055e-06",
+    "1.486557078371312e-10",
+    "0.9999999999934484"
+   ],
+   "cmin": 0.19200489602410276,
+   "alphas": [
+    0.031906845679997464,
+    0.4102646922452388,
+    0.4839526599046319
+   ],
+   "gap": 0.00018783451073878243,
+   "rmin": 0.07821267060526438,
+   "bdot": 1.313827504051597,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.475698,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.23816485808334384,
+   "min_param_dist_existing10": 0.20073111375493843,
+   "v16_rank": 11,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 0.7218631427365756
+  },
+  {
+   "rank": 10,
+   "tag": "o40_m06",
+   "idx": 40,
+   "orbit_name": "O_40(0.6)",
+   "m3": 0.6,
+   "masses": [
+    1,
+    1,
+    0.6
+   ],
+   "T": 23.9477778124606,
+   "printed": [
+    "-2.54116689560042e-01",
+    "3.00792423690455e-01",
+    "5.84114431990592e-02",
+    "-7.77442132988037e-02",
+    "2.39477778124606e+01"
+   ],
+   "z0": -0.254116689560042,
+   "vx": 0.300792423690455,
+   "vy": 0.0584114431990592,
+   "vz": -0.0777442132988037,
+   "f3_raw": [
+    "0.015774728237103994",
+    "0.9697997120347561",
+    "0.24339202223234377"
+   ],
+   "cmin": 0.07779441687624282,
+   "alphas": [
+    0.005516664821787794,
+    0.2795800295985303,
+    0.3783048222276039
+   ],
+   "gap": 0.005516664821787794,
+   "rmin": 0.030414028411187427,
+   "bdot": 1.3231899381079137,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.458826,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.33230900099279465,
+   "min_param_dist_existing10": 0.140460534826835,
+   "v16_rank": 13,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 1.3157587030153217
+  },
+  {
+   "rank": 11,
+   "tag": "o2_m18",
+   "idx": 2,
+   "orbit_name": "O_2(1.8)",
+   "m3": 1.8,
+   "masses": [
+    1,
+    1,
+    1.8
+   ],
+   "T": 10.3704435122818,
+   "printed": [
+    "2.52354151506563e-01",
+    "5.93831740791216e-01",
+    "1.89399856690757e-01",
+    "1.54997656607622e-01",
+    "1.03704435122818e+01"
+   ],
+   "z0": 0.252354151506563,
+   "vx": 0.593831740791216,
+   "vy": 0.189399856690757,
+   "vz": 0.154997656607622,
+   "f3_raw": [
+    "-0.020685849729313654",
+    "-0.9671079105367001",
+    "0.2535239337780837"
+   ],
+   "cmin": 0.12265937630925391,
+   "alphas": [
+    0.012823999891669121,
+    0.07835297029360414,
+    0.48775227803949195
+   ],
+   "gap": 0.0011525558623222132,
+   "rmin": 0.03051768462543593,
+   "bdot": 1.2927590882335116,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.456275,
+   "source": "screen15+candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.38153359803346654,
+   "min_param_dist_existing10": 0.07355150770273346,
+   "v16_rank": 14,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 0.2322505804810995
+  },
+  {
+   "rank": 12,
+   "tag": "o86_m08",
+   "idx": 86,
+   "orbit_name": "O_86(0.8)",
+   "m3": 0.8,
+   "masses": [
+    1,
+    1,
+    0.8
+   ],
+   "T": 47.0274919578641,
+   "printed": [
+    "-3.76328670355910e-01",
+    "3.57803053824227e-01",
+    "1.16483919736989e-01",
+    "-1.41218619797327e-01",
+    "4.70274919578641e+01"
+   ],
+   "z0": -0.37632867035591,
+   "vx": 0.357803053824227,
+   "vy": 0.116483919736989,
+   "vz": -0.141218619797327,
+   "f3_raw": [
+    "-4.5183379869192924e-06",
+    "-3.785896898336879e-10",
+    "-0.9999999999897923"
+   ],
+   "cmin": 0.17250809844393822,
+   "alphas": [
+    0.029507687075417295,
+    0.06392525371671288,
+    0.35197691828763267
+   ],
+   "gap": 0.0049098795658782945,
+   "rmin": 0.06605590580588286,
+   "bdot": 1.3054553038026193,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.434515,
+   "source": "screen_t40_60_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.4055878590766502,
+   "min_param_dist_existing10": 0.5728906600122109,
+   "v16_rank": 15,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 3.458115801795836
+  },
+  {
+   "rank": 13,
+   "tag": "o4_m15",
+   "idx": 4,
+   "orbit_name": "O_4(1.5)",
+   "m3": 1.5,
+   "masses": [
+    1,
+    1,
+    1.5
+   ],
+   "T": 18.3967083056183,
+   "printed": [
+    "2.86421276854392e-01",
+    "5.27742577337309e-01",
+    "1.79363444365024e-01",
+    "1.57290714669279e-01",
+    "1.83967083056183e+01"
+   ],
+   "z0": 0.286421276854392,
+   "vx": 0.527742577337309,
+   "vy": 0.179363444365024,
+   "vz": 0.157290714669279,
+   "f3_raw": [
+    "-0.01506287109904432",
+    "-0.9696643199122205",
+    "0.24397585250066126"
+   ],
+   "cmin": 0.1453502162790397,
+   "alphas": [
+    0.025717820060305346,
+    0.17727317669888293,
+    0.46599159766740045
+   ],
+   "gap": 0.0021888722359506563,
+   "rmin": 0.03888407352975255,
+   "bdot": 1.2764507544533021,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.433187,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.23407140408348392,
+   "min_param_dist_existing10": 0.15273162650995892,
+   "v16_rank": 16,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 0.8004848530497186
+  },
+  {
+   "rank": 14,
+   "tag": "o42_m17",
+   "idx": 42,
+   "orbit_name": "O_42(1.7)",
+   "m3": 1.7,
+   "masses": [
+    1,
+    1,
+    1.7
+   ],
+   "T": 49.0801099047405,
+   "printed": [
+    "3.57763425951216e-01",
+    "5.60883427413218e-01",
+    "2.44084622168567e-01",
+    "2.14713912778958e-01",
+    "4.90801099047405e+01"
+   ],
+   "z0": 0.357763425951216,
+   "vx": 0.560883427413218,
+   "vy": 0.244084622168567,
+   "vz": 0.214713912778958,
+   "f3_raw": [
+    "3.235604347229173e-06",
+    "-9.553615834820363e-10",
+    "0.9999999999947654"
+   ],
+   "cmin": 0.20663713796600566,
+   "alphas": [
+    0.04506794384759741,
+    0.11594388527937935,
+    0.331491534760543
+   ],
+   "gap": 0.005525395718370962,
+   "rmin": 0.06063360177987165,
+   "bdot": 1.2975630682286652,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.42358,
+   "source": "screen_t40_60_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.21237216873882006,
+   "min_param_dist_existing10": 0.5300472731125261,
+   "v16_rank": 17,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 3.648648518183519
+  },
+  {
+   "rank": 15,
+   "tag": "o13_m14",
+   "idx": 13,
+   "orbit_name": "O_13(1.4)",
+   "m3": 1.4,
+   "masses": [
+    1,
+    1,
+    1.4
+   ],
+   "T": 20.0838658133379,
+   "printed": [
+    "3.32773831902470e-01",
+    "2.41570714831110e-01",
+    "1.48716972978064e-01",
+    "8.48249261287057e-02",
+    "2.00838658133379e+01"
+   ],
+   "z0": 0.33277383190247,
+   "vx": 0.24157071483111,
+   "vy": 0.148716972978064,
+   "vz": 0.0848249261287057,
+   "f3_raw": [
+    "-0.02927693007841805",
+    "-0.9949569100315049",
+    "0.09593543946708835"
+   ],
+   "cmin": 0.26893586036854156,
+   "alphas": [
+    0.19992412276112792,
+    0.22466348505981568,
+    0.4448015560354496
+   ],
+   "gap": 0.004525414084181778,
+   "rmin": 0.025669169279151027,
+   "bdot": 0.6148992517271034,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.4125,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.2516904525775489,
+   "min_param_dist_existing10": 0.1697678014238701,
+   "v16_rank": 18,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 0.9570939791702768
+  },
+  {
+   "rank": 16,
+   "tag": "o31_m19",
+   "idx": 31,
+   "orbit_name": "O_31(1.9)",
+   "m3": 1.9,
+   "masses": [
+    1,
+    1,
+    1.9
+   ],
+   "T": 41.7649143683036,
+   "printed": [
+    "-3.95695729815765e-01",
+    "5.91969866357276e-01",
+    "2.93185973485590e-01",
+    "-2.55969229861999e-01",
+    "4.17649143683036e+01"
+   ],
+   "z0": -0.395695729815765,
+   "vx": 0.591969866357276,
+   "vy": 0.29318597348559,
+   "vz": -0.255969229861999,
+   "f3_raw": [
+    "1.121245043795315e-05",
+    "-2.1100682112942946e-10",
+    "-0.9999999999371405"
+   ],
+   "cmin": 0.23875442978512088,
+   "alphas": [
+    0.1307080843246878,
+    0.23923853829582345,
+    0.35039957444067565
+   ],
+   "gap": 0.0026305821737165336,
+   "rmin": 0.07423240669856616,
+   "bdot": 1.3163819726908208,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.409068,
+   "source": "screen_t40_60_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.4264851017149178,
+   "min_param_dist_existing10": 0.5861538189714715,
+   "v16_rank": 19,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 2.9696209969707277
+  },
+  {
+   "rank": 17,
+   "tag": "o21_m17",
+   "idx": 21,
+   "orbit_name": "O_21(1.7)",
+   "m3": 1.7,
+   "masses": [
+    1,
+    1,
+    1.7
+   ],
+   "T": 29.5888735854552,
+   "printed": [
+    "3.31258182410510e-01",
+    "5.64501073810603e-01",
+    "-2.28695447444765e-01",
+    "1.98072408158334e-01",
+    "2.95888735854552e+01"
+   ],
+   "z0": 0.33125818241051,
+   "vx": 0.564501073810603,
+   "vy": -0.228695447444765,
+   "vz": 0.198072408158334,
+   "f3_raw": [
+    "1.0628691576422796e-05",
+    "1.0606998338429146e-09",
+    "0.9999999999435154"
+   ],
+   "cmin": 0.19020385268679998,
+   "alphas": [
+    0.05975269719637711,
+    0.23882007937473562,
+    0.3573330169051038
+   ],
+   "gap": 0.0009924568623860819,
+   "rmin": 0.052050993183159464,
+   "bdot": 1.2942330900882208,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.379123,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.48799474034791346,
+   "min_param_dist_existing10": 0.33274461051779697,
+   "v16_rank": 20,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 1.8393891733945489
+  },
+  {
+   "rank": 18,
+   "tag": "o18_m16",
+   "idx": 18,
+   "orbit_name": "O_18(1.6)",
+   "m3": 1.6,
+   "masses": [
+    1,
+    1,
+    1.6
+   ],
+   "T": 28.8063016248967,
+   "printed": [
+    "2.74306764834671e-01",
+    "5.50185453979442e-01",
+    "-1.83353459426943e-01",
+    "1.56713860863971e-01",
+    "2.88063016248967e+01"
+   ],
+   "z0": 0.274306764834671,
+   "vx": 0.550185453979442,
+   "vy": -0.183353459426943,
+   "vz": 0.156713860863971,
+   "f3_raw": [
+    "0.01720786188447327",
+    "0.9676538100614444",
+    "0.25169424578828775"
+   ],
+   "cmin": 0.1381048755950302,
+   "alphas": [
+    0.038805986509165266,
+    0.039757217908418054,
+    0.25651734351354794
+   ],
+   "gap": 0.0009512313992527874,
+   "rmin": 0.035742219590534884,
+   "bdot": 1.280904943632091,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.357749,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.46610356145690723,
+   "min_param_dist_existing10": 0.29351926720237215,
+   "v16_rank": 21,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 1.76674752001675
+  },
+  {
+   "rank": 19,
+   "tag": "o18_m07",
+   "idx": 18,
+   "orbit_name": "O_18(0.7)",
+   "m3": 0.7,
+   "masses": [
+    1,
+    1,
+    0.7
+   ],
+   "T": 19.7747482566938,
+   "printed": [
+    "-2.85812335702343e-01",
+    "3.10673094337484e-01",
+    "1.04703033001837e-01",
+    "-1.43013742209401e-01",
+    "1.97747482566938e+01"
+   ],
+   "z0": -0.285812335702343,
+   "vx": 0.310673094337484,
+   "vy": 0.104703033001837,
+   "vz": -0.143013742209401,
+   "f3_raw": [
+    "0.9999986910329886",
+    "-1.399124108977826e-12",
+    "0.0016180025678520981"
+   ],
+   "cmin": 0.7189551972266774,
+   "alphas": [
+    0.024400672480046896,
+    0.11808690388286142,
+    0.38406061953495274
+   ],
+   "gap": 0.004295046835628202,
+   "rmin": 0.023094980904325896,
+   "bdot": 1.2391855984286972,
+   "numerically_elliptic": true,
+   "symmetry_m": 2,
+   "symmetry_note": "T/2 SO(3)-reduced chart return (S-fixed half-period symmetry); existing verified pipeline applies.",
+   "priority_score": 0.314764,
+   "source": "screen_ext_candidates.json",
+   "disjoint_from_opb": true,
+   "disjoint_from_existing10": true,
+   "min_param_dist_opb": 0.36515007090808643,
+   "min_param_dist_existing10": 0.18271832147228909,
+   "v16_rank": 22,
+   "disjoint_from_v16": true,
+   "min_param_dist_v16": 0.9284003745761287
+  }
+ ]
+}

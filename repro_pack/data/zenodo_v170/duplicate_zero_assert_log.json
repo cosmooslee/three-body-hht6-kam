@@ -1,0 +1,111 @@
+{
+ "created": "2026-12-25",
+ "source_catalogue": "/workspace/three-body-kam/expansion_3d_unequal/data/initial-condition-of-3D-periodic-orbits.txt",
+ "catalogue_sha256": "a52eb43ec9dc2ef52e931f0e3cdc7708401093ad12c1088345be918b01164eda",
+ "opb_rows_sha256": "7a6e967ebdf4db21ce108cc98539997f815461f2cb6ab877d4c300146d7f040d",
+ "opb_rows": 185,
+ "opb_verdict_counts": {
+  "duplicate:666": 1,
+  "duplicate:913": 1,
+  "stable": 109,
+  "unstable": 74
+ },
+ "opb_all_equal_mass": true,
+ "existing_10_pairs": [
+  [
+   1,
+   1.5
+  ],
+  [
+   2,
+   0.4
+  ],
+  [
+   2,
+   0.6
+  ],
+  [
+   2,
+   1.4
+  ],
+  [
+   2,
+   1.6
+  ],
+  [
+   4,
+   2.0
+  ],
+  [
+   7,
+   1.9
+  ],
+  [
+   9,
+   1.0
+  ],
+  [
+   21,
+   0.7
+  ],
+  [
+   36,
+   0.9
+  ]
+ ],
+ "v16_certified_pairs": [
+  [
+   2,
+   0.5
+  ],
+  [
+   3,
+   1.3
+  ],
+  [
+   6,
+   1.7
+  ]
+ ],
+ "v16_certified_tags": [
+  "o6_m17",
+  "o3_m13",
+  "o2_m05"
+ ],
+ "checks": [
+  {
+   "name": "all_candidates_m3_ne_1_so_zero_overlap_with_equal_mass_opb185",
+   "ok": true,
+   "detail": 19
+  },
+  {
+   "name": "no_pair_in_opb185",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "no_pair_in_existing10",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "no_pair_in_v16_certified3",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "no_duplicate_candidate_pairs",
+   "ok": true,
+   "detail": 19
+  },
+  {
+   "name": "all_candidates_catalogue_S",
+   "ok": true,
+   "detail": 19
+  }
+ ],
+ "total_candidates": 19,
+ "min_param_dist_opb": 0.200997495812761,
+ "min_param_dist_existing10": 0.07355150770273346,
+ "min_param_dist_v16": 0.2322505804810995
+}

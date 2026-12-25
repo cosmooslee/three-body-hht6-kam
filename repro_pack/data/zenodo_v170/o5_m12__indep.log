@@ -1,0 +1,250 @@
+step 25 1376 11.1
+step 50 1376 22.0
+step 75 1376 37.2
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 1422, in step
+    P, Y, gain = path(p, h, eps, fr_tm2, mu_tm2, fr_arb, mu_arb, stats)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 1038, in path
+    f2, J2 = dual_pair(P, tube, fr_tm2, mu_tm2)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 1022, in dual_pair
+    H = H8_generic(jets, c_tm2, fr_tm2, mu_tm2)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 847, in H8_generic
+    return H9_generic([a, b, c], [pa, pb, pc], [M0, M1, M2], C)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 828, in H9_generic
+    d13 = ((c13 * a - b) * (c13 * a - b) + c2).sqrt()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 744, in sqrt
+    val = self.h[i][j] / two_s - (self.g[i] * self.g[j]) / four_v3
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 497, in __truediv__
+    return self * o.inv()
+                  ^^^^^^^
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 491, in inv
+    check(2 * err0 < ONE and 2 * err1 < ONE, "reciprocal residual")
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 145, in check
+    raise ArithmeticError(why)
+ArithmeticError: reciprocal residual
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 2037, in <module>
+    main()
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 2012, in main
+    generate(workers, eps, budget, folder)
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 1548, in generate
+    for j, res in enumerate(it, done + 1):
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/multiprocessing/pool.py", line 873, in next
+    raise value
+ArithmeticError: reciprocal residual
+step 25 3096 10.7
+step 50 3096 21.4
+step 75 3096 33.3
+step 100 3096 44.1
+step 125 3096 55.2
+step 150 3096 66.2
+step 175 3096 77.8
+step 200 3096 88.1
+step 225 3096 99.4
+step 250 3096 110.3
+step 275 3096 121.5
+step 300 3096 133.3
+step 325 3096 145.2
+step 350 3096 157.3
+step 375 3096 168.7
+step 400 3096 180.5
+step 425 3096 192.0
+step 450 3096 204.4
+step 475 3096 216.4
+step 500 3096 228.0
+step 525 3096 239.7
+budget reached at step 526
+generate chunk done
+incomplete: 526 / 3096
+resume after 526 cached steps (shard 0, 526 lines)
+step 550 3096 10.3
+step 575 3096 21.8
+step 600 3096 32.3
+step 625 3096 44.0
+step 650 3096 54.9
+step 675 3096 66.3
+step 700 3096 77.1
+step 725 3096 89.1
+step 750 3096 99.6
+step 775 3096 109.9
+step 800 3096 119.6
+step 825 3096 130.0
+step 850 3096 141.1
+step 875 3096 152.1
+step 900 3096 163.1
+step 925 3096 174.3
+step 950 3096 185.2
+step 975 3096 196.3
+step 1000 3096 206.6
+step 1025 3096 217.0
+step 1050 3096 227.3
+step 1075 3096 238.5
+budget reached at step 1079
+generate chunk done
+incomplete: 1079 / 3096
+resume after 1079 cached steps (shard 1, 79 lines)
+step 1100 3096 10.3
+step 1125 3096 21.3
+step 1150 3096 32.9
+step 1175 3096 43.6
+step 1200 3096 54.8
+step 1225 3096 66.2
+step 1250 3096 78.5
+step 1275 3096 89.3
+step 1300 3096 100.7
+step 1325 3096 111.2
+step 1350 3096 122.2
+step 1375 3096 132.8
+step 1400 3096 143.9
+step 1425 3096 154.9
+step 1450 3096 165.9
+step 1475 3096 177.9
+step 1500 3096 188.8
+step 1525 3096 200.2
+step 1550 3096 210.7
+step 1575 3096 221.1
+step 1600 3096 232.5
+budget reached at step 1616
+generate chunk done
+incomplete: 1616 / 3096
+resume after 1616 cached steps (shard 1, 616 lines)
+step 1625 3096 4.5
+step 1650 3096 15.0
+step 1675 3096 26.1
+step 1700 3096 36.1
+step 1725 3096 46.5
+step 1750 3096 56.5
+step 1775 3096 67.3
+step 1800 3096 77.0
+step 1825 3096 87.8
+step 1850 3096 98.1
+step 1875 3096 110.1
+step 1900 3096 120.9
+step 1925 3096 131.4
+step 1950 3096 140.8
+step 1975 3096 151.1
+step 2000 3096 161.8
+step 2025 3096 173.0
+step 2050 3096 184.1
+step 2075 3096 194.6
+step 2100 3096 205.0
+step 2125 3096 215.1
+step 2150 3096 225.2
+step 2175 3096 236.1
+budget reached at step 2184
+generate chunk done
+incomplete: 2184 / 3096
+resume after 2184 cached steps (shard 2, 184 lines)
+step 2200 3096 6.5
+step 2225 3096 16.8
+step 2250 3096 26.9
+step 2275 3096 38.0
+step 2300 3096 47.9
+step 2325 3096 58.4
+step 2350 3096 68.1
+step 2375 3096 79.6
+step 2400 3096 90.7
+step 2425 3096 102.2
+step 2450 3096 113.2
+step 2475 3096 124.7
+step 2500 3096 135.4
+step 2525 3096 146.6
+step 2550 3096 157.9
+step 2575 3096 169.0
+step 2600 3096 180.3
+step 2625 3096 191.8
+step 2650 3096 204.0
+step 2675 3096 215.5
+step 2700 3096 226.3
+step 2725 3096 237.1
+budget reached at step 2732
+generate chunk done
+incomplete: 2732 / 3096
+resume after 2732 cached steps (shard 2, 732 lines)
+step 2750 3096 8.4
+step 2775 3096 20.6
+step 2800 3096 31.1
+step 2825 3096 42.2
+step 2850 3096 52.8
+step 2875 3096 63.2
+step 2900 3096 73.7
+step 2925 3096 84.4
+step 2950 3096 95.3
+step 2975 3096 107.0
+step 3000 3096 117.5
+step 3025 3096 129.1
+step 3050 3096 140.3
+step 3075 3096 151.2
+generate chunk done
+Traceback (most recent call last):
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 2037, in <module>
+    main()
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 2019, in main
+    res = prove(results, width, fr, jet, None, folder, eps=eps)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 1769, in prove
+    check(s6_ok, "reversor S6(K) not in X")
+  File "/workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/indep_3d_multi.py", line 145, in check
+    raise ArithmeticError(why)
+ArithmeticError: reversor S6(K) not in X
+resume after 3096 cached steps (shard 3, 96 lines)
+generate complete 3096
+[dbg loop] 0 t=0.0
+[dbg chain] 0 moff 2.987539603664543e-32 mc 0.0 W 1.0 uc 0.0 Wuc 1.448908652612274e-70
+[dbg chain] 80 moff 3.803127190469402e-30 mc 1.7827630897661554e-44 W 402.5349049315897 uc 1.1285622248625432e-40 Wuc 2.1172197766238885e-38
+[dbg loop] 100 t=0.2
+[dbg loop] 200 t=0.4
+[dbg loop] 300 t=0.7
+[dbg chain] 300 moff 3.7419095135754e-30 mc 5.08244032231272e-43 W 400.5181963552265 uc 1.128562224877462e-40 Wuc 2.0340171229797644e-38
+[dbg loop] 400 t=0.9
+[dbg loop] 500 t=1.1
+[dbg loop] 600 t=1.4
+[dbg chain] 617 moff 8.374355546208066e-29 mc 9.139069733137438e-40 W 8024.480881397503 uc 8.266282219680708e-40 Wuc 4.455975034025917e-36
+[dbg loop] 700 t=1.6
+[dbg loop] 800 t=1.8
+[dbg loop] 900 t=2.0
+[dbg loop] 1000 t=2.3
+[dbg loop] 1100 t=2.5
+[dbg chain] 1139 moff 2.159006578261509e-31 mc 1.3494583565522085e-41 W 12.722125047375235 uc 2.851262816330858e-39 Wuc 2.489442145822614e-38
+[dbg loop] 1200 t=2.7
+[dbg loop] 1300 t=2.9
+[dbg loop] 1400 t=3.2
+[dbg loop] 1500 t=3.4
+[dbg loop] 1600 t=3.6
+[dbg loop] 1700 t=3.9
+[dbg loop] 1800 t=4.1
+[dbg loop] 1900 t=4.3
+[dbg loop] 2000 t=4.6
+[dbg loop] 2100 t=4.8
+[dbg loop] 2200 t=5.0
+[dbg loop] 2300 t=5.3
+[dbg loop] 2400 t=5.5
+[dbg loop] 2500 t=5.7
+[dbg loop] 2600 t=6.0
+[dbg loop] 2700 t=6.2
+[dbg loop] 2800 t=6.4
+[dbg loop] 2900 t=6.7
+[dbg loop] 3000 t=6.9
+[dbg chain] 3095 moff 3.9177600370346897e-31 mc 1.2001789945458424e-40 W 21.475871962193544 uc 1.849090424146672e-38 Wuc 1.142256661721617e-37
+[dbg] peak 5.761508584632925e-28 F [6.986126756965602e-48, 5.532876117683911e-49, -7.421670400648972e-51, -2.504460621012209e-49, 1.875499277409495e-49, 4.961569591279653e-50] Frad [3.081185915853655e-38, 2.3452080117588378e-38, 1.1385093357176747e-39, 2.241272494023851e-37, 7.252639432016107e-38, 1.7918174400577077e-38] c_norm 173.4386149385914 dphi_norm 2.168848340716852 defect_norm 7.343908092574235e-28 K_ratio 0.001108379530791802
+[dbg] G radii [[5.34641343526797e-31, 7.754777210877864e-31, 1.8170202165008098e-32, 6.6672276592107565e-31, 7.4856503231991e-32, 2.1818358380962715e-32], [5.136708674581542e-31, 8.15059355517717e-31, 1.2543325489618347e-32, 8.689954142024269e-32, 3.5394080705916355e-31, 2.664829524053383e-32], [3.045291114175698e-32, 6.542661004556621e-32, 6.090899690804741e-32, 4.3104587861943064e-32, 4.0973094743463327e-32, 4.003110729906974e-32], [3.7893858404284816e-30, 4.2612882716893036e-30, 2.3366416326799933e-30, 1.18515338140611e-30, 9.317122942072857e-31, 1.2116201646566289e-31], [1.7542917835855263e-30, 3.030612654404276e-30, 1.4125280081643755e-30, 1.3206643258916531e-30, 1.209155477089454e-30, 9.601746814270106e-32], [2.6542217012494386e-31, 4.302930667426677e-31, 3.50526430323944e-30, 1.172582076537126e-31, 1.0877949319079687e-31, 4.11942595227961e-32]]
+[dbg] lc radius at centre 2.0
+[dbg] S6K ratios [0.06104491264820631, 0.007888798157949205, 0.09015405746704477, 0.01897448806626164, 0.20497463933523447, 0.8840519510646294]
+[dbg] K ratios [0.001108379530791802, 0.0005818826920083993, 1.8822401766993467e-05, 0.00013425599313107088, 0.00013905451272499384, 0.0006258324276627732]
+Independent 3D O5(1.2) stage-1 check passed: 3096 steps, 8 crossings, K/r 0.001108379530791802 DPhi-I 2.168848340716852 half K/r 0.0005216360220051217 peak 5.761508584632925e-28 seconds 10.5

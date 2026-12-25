@@ -1,0 +1,8 @@
+[o2_m18] iter 0: |F|=3.352e-14 steps=1259 t=81s
+[o2_m18] iter 1: |F|=2.459e-29 steps=1259 t=165s
+[o2_m18] iter 2: |F|=7.897e-56 steps=1259 t=249s
+[o2_m18] refine resume, hist=[3.351530864870724e-14, 2.45932651048891e-29, 7.897023513993337e-56]
+[o2_m18] iter 0: |F|=4.934e-77 steps=1259 t=83s
+[o2_m18] refined z0=0.252354151506562334991014429029 T=10.3704435122817863129593175775
+[o2_m18] wrote /workspace/three-body-kam/spatial_3d_disjoint_v17/engine/three_d_c_engine/orbits/o2_m18/refined.json
+elapsed 82.8050491809845

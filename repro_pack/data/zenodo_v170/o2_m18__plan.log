@@ -1,0 +1,43 @@
+[o2_m18] step 25 t=0.1953 h=0.00781 elapsed 12.0s
+[o2_m18] step 50 t=0.3878 h=0.00597 elapsed 24.2s
+[o2_m18] step 75 t=0.4301 h=0.00029 elapsed 83.8s
+[o2_m18] step 100 t=0.4343 h=0.00027 elapsed 236.8s
+[o2_m18] budget reached at step 102 t=0.4349
+[o2_m18] resumed at step 102 t=0.4349
+[o2_m18] step 125 t=0.4665 h=0.00355 elapsed 58.2s
+[o2_m18] step 150 t=0.6477 h=0.00781 elapsed 70.4s
+[o2_m18] step 175 t=0.8430 h=0.00781 elapsed 82.3s
+[o2_m18] step 200 t=1.0383 h=0.00781 elapsed 94.1s
+[o2_m18] step 225 t=1.2336 h=0.00781 elapsed 106.0s
+[o2_m18] step 250 t=1.2935 h=0.00034 elapsed 152.8s
+[o2_m18] budget reached at step 266 t=1.2965
+[o2_m18] resumed at step 266 t=1.2965
+[o2_m18] step 275 t=1.2979 h=0.00021 elapsed 56.5s
+[o2_m18] step 300 t=1.3227 h=0.00269 elapsed 137.3s
+[o2_m18] step 325 t=1.4930 h=0.00781 elapsed 150.6s
+[o2_m18] step 350 t=1.6883 h=0.00781 elapsed 163.1s
+[o2_m18] step 375 t=1.8836 h=0.00781 elapsed 175.0s
+[o2_m18] step 400 t=2.0789 h=0.00781 elapsed 187.2s
+[o2_m18] step 425 t=2.1566 h=0.00057 elapsed 226.1s
+[o2_m18] budget reached at step 430 t=2.1584
+[o2_m18] resumed at step 430 t=2.1584
+[o2_m18] step 450 t=2.1616 h=0.00016 elapsed 122.7s
+[o2_m18] step 475 t=2.1803 h=0.00199 elapsed 215.6s
+[o2_m18] step 500 t=2.3360 h=0.00781 elapsed 228.1s
+[o2_m18] step 525 t=2.5313 h=0.00781 elapsed 240.2s
+[o2_m18] budget reached at step 535 t=2.6094
+[o2_m18] resumed at step 535 t=2.6094
+[o2_m18] step 550 t=2.7266 h=0.00781 elapsed 7.2s
+[o2_m18] step 575 t=2.9219 h=0.00781 elapsed 19.2s
+[o2_m18] step 600 t=3.0191 h=0.00075 elapsed 49.6s
+[o2_m18] step 625 t=3.0254 h=0.00013 elapsed 187.4s
+[o2_m18] budget reached at step 636 t=3.0279
+[o2_m18] resumed at step 636 t=3.0279
+[o2_m18] step 650 t=3.0396 h=0.00149 elapsed 44.3s
+[o2_m18] step 675 t=3.1792 h=0.00781 elapsed 59.9s
+[o2_m18] step 700 t=3.3745 h=0.00781 elapsed 72.0s
+[o2_m18] step 725 t=3.5698 h=0.00781 elapsed 83.7s
+[o2_m18] step 750 t=3.7651 h=0.00781 elapsed 95.7s
+[o2_m18] step 775 t=3.8811 h=0.00099 elapsed 117.7s
+[o2_m18] step 800 t=3.8892 h=0.00012 elapsed 247.8s
+[o2_m18] budget reached at step 800 t=3.8892

@@ -1,0 +1,86 @@
+[o5_m12] step 25 / 1376  40.2s
+[o5_m12] step 50 / 1376  79.3s
+[o5_m12] step 75 / 1376  129.8s
+[o5_m12] step 100 / 1376  212.1s
+[o5_m12] budget reached at step 118
+[o5_m12] built +118; cache now 118/1376 in 245.5s
+[o5_m12] resume after 118 cached steps (shard 0, 118 lines)
+[o5_m12] step 125 / 1376  13.4s
+[o5_m12] step 150 / 1376  50.6s
+[o5_m12] step 175 / 1376  92.0s
+[o5_m12] step 200 / 1376  130.3s
+[o5_m12] step 225 / 1376  170.4s
+[o5_m12] step 250 / 1376  220.0s
+[o5_m12] budget reached at step 257
+[o5_m12] built +139; cache now 257/1376 in 247.8s
+[o5_m12] resume after 257 cached steps (shard 0, 257 lines)
+[o5_m12] step 275 / 1376  58.3s
+[o5_m12] step 300 / 1376  101.6s
+[o5_m12] step 325 / 1376  139.0s
+[o5_m12] step 350 / 1376  179.3s
+[o5_m12] step 375 / 1376  218.1s
+[o5_m12] budget reached at step 388
+[o5_m12] built +131; cache now 388/1376 in 241.1s
+[o5_m12] resume after 388 cached steps (shard 0, 388 lines)
+[o5_m12] step 400 / 1376  20.1s
+[o5_m12] step 425 / 1376  83.5s
+[o5_m12] step 450 / 1376  164.6s
+[o5_m12] step 475 / 1376  205.6s
+[o5_m12] budget reached at step 497
+[o5_m12] built +109; cache now 497/1376 in 242.5s
+[o5_m12] resume after 497 cached steps (shard 0, 497 lines)
+[o5_m12] step 500 / 1376  8.0s
+[o5_m12] step 525 / 1376  47.3s
+[o5_m12] step 550 / 1376  89.0s
+[o5_m12] step 575 / 1376  127.9s
+[o5_m12] step 600 / 1376  195.7s
+[o5_m12] budget reached at step 612
+[o5_m12] built +115; cache now 612/1376 in 242.5s
+[o5_m12] resume after 612 cached steps (shard 0, 612 lines)
+[o5_m12] step 625 / 1376  33.4s
+[o5_m12] step 650 / 1376  72.2s
+[o5_m12] step 675 / 1376  114.2s
+[o5_m12] step 700 / 1376  152.6s
+[o5_m12] step 725 / 1376  193.5s
+[o5_m12] step 750 / 1376  231.9s
+[o5_m12] budget reached at step 755
+[o5_m12] built +143; cache now 755/1376 in 245.3s
+[o5_m12] resume after 755 cached steps (shard 0, 755 lines)
+[o5_m12] step 775 / 1376  68.8s
+[o5_m12] step 800 / 1376  132.2s
+[o5_m12] step 825 / 1376  168.9s
+[o5_m12] step 850 / 1376  208.1s
+[o5_m12] budget reached at step 872
+[o5_m12] built +117; cache now 872/1376 in 244.2s
+[o5_m12] resume after 872 cached steps (shard 0, 872 lines)
+[o5_m12] step 875 / 1376  10.7s
+[o5_m12] step 900 / 1376  47.1s
+[o5_m12] step 925 / 1376  86.1s
+[o5_m12] step 950 / 1376  162.2s
+[o5_m12] step 975 / 1376  216.8s
+[o5_m12] budget reached at step 991
+[o5_m12] built +119; cache now 991/1376 in 244.1s
+[o5_m12] resume after 991 cached steps (shard 0, 991 lines)
+[o5_m12] step 1000 / 1376  18.5s
+[o5_m12] step 1025 / 1376  54.8s
+[o5_m12] step 1050 / 1376  93.2s
+[o5_m12] step 1075 / 1376  130.2s
+[o5_m12] step 1100 / 1376  170.1s
+[o5_m12] budget reached at step 1123
+[o5_m12] built +132; cache now 1123/1376 in 245.5s
+[o5_m12] resume after 1123 cached steps (shard 1, 123 lines)
+[o5_m12] step 1125 / 1376  8.9s
+[o5_m12] step 1150 / 1376  63.5s
+[o5_m12] step 1175 / 1376  101.4s
+[o5_m12] step 1200 / 1376  141.8s
+[o5_m12] step 1225 / 1376  179.8s
+[o5_m12] step 1250 / 1376  220.1s
+[o5_m12] budget reached at step 1264
+[o5_m12] built +141; cache now 1264/1376 in 246.6s
+[o5_m12] resume after 1264 cached steps (shard 1, 264 lines)
+[o5_m12] step 1275 / 1376  28.6s
+[o5_m12] step 1300 / 1376  110.8s
+[o5_m12] step 1325 / 1376  158.0s
+[o5_m12] step 1350 / 1376  197.2s
+[o5_m12] step 1375 / 1376  237.8s
+[o5_m12] built +112; cache now 1376/1376 in 241.7s
