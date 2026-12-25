@@ -1,0 +1,461 @@
+[11:32:26] === run_orbit o17_m16 start engine=/Users/yido/threebody/three_d_c_engine workers=2 indep_workers=2 tol=1e-34
+[11:32:26] refine: start
+[11:45:49] refine: rc=0 ok=True
+[11:45:49] frame: start
+[11:45:49] frame: rc=0 ok=True
+[11:45:49] plan: chunk 1
+[11:50:02] plan: chunk 2
+[12:26:33] plan: chunk rc=124
+[12:26:33] plan: chunk 3
+[12:30:45] plan: chunk 4
+[12:34:57] plan: chunk 5
+[12:39:08] plan: chunk 6
+[12:43:19] plan: chunk 7
+[12:47:29] plan: chunk 8
+[12:51:39] plan: chunk 9
+[12:55:51] plan: chunk 10
+[13:00:02] plan: chunk 11
+[13:04:13] plan: chunk 12
+[13:04:57] plan: DONE steps=4424
+[13:04:57] build: chunk 1 (0/4424)
+[13:09:08] build: chunk 2 (158/4424)
+[13:13:19] build: chunk 3 (316/4424)
+[13:17:31] build: chunk 4 (474/4424)
+[13:21:43] build: chunk 5 (633/4424)
+[13:25:55] build: chunk 6 (802/4424)
+[13:30:07] build: chunk 7 (975/4424)
+[13:34:20] build: chunk 8 (1148/4424)
+[13:38:31] build: chunk 9 (1321/4424)
+[13:42:45] build: chunk 10 (1488/4424)
+[13:46:58] build: chunk 11 (1644/4424)
+[13:51:12] build: chunk 12 (1801/4424)
+[13:55:26] build: chunk 13 (1958/4424)
+[13:59:39] build: chunk 14 (2114/4424)
+[14:03:53] build: chunk 15 (2270/4424)
+[14:08:07] build: chunk 16 (2426/4424)
+[14:12:20] build: chunk 17 (2582/4424)
+[14:16:34] build: chunk 18 (2738/4424)
+[14:20:49] build: chunk 19 (2899/4424)
+[14:25:04] build: chunk 20 (3054/4424)
+[14:29:19] build: chunk 21 (3209/4424)
+[14:33:35] build: chunk 22 (3368/4424)
+[14:37:50] build: chunk 23 (3539/4424)
+[14:42:04] build: chunk 24 (3710/4424)
+[14:46:19] build: chunk 25 (3886/4424)
+[14:50:34] build: chunk 26 (4066/4424)
+[14:54:49] build: chunk 27 (4247/4424)
+[14:58:57] build: DONE 4424/4424
+[14:58:57] verify: start
+[15:00:16] verify: rc=0 ok=True K/r=0.0037489633308535643 half_ok=True
+[15:00:16] finish: start
+[15:00:16] finish: rc=0 ok=True verdict=CERTIFIED
+[15:00:16] indep_plan: chunk 1
+[15:04:56] indep_plan: chunk rc=124
+[15:04:56] indep_plan: chunk 2
+[15:09:37] indep_plan: chunk rc=124
+[15:09:37] indep_plan: chunk 3
+[15:14:17] indep_plan: chunk rc=124
+[15:14:17] indep_plan: chunk 4
+[15:18:57] indep_plan: chunk rc=124
+[15:18:57] indep_plan: chunk 5
+[15:20:09] indep_plan: chunk rc=0
+[15:20:09] indep_plan: DONE steps=6861
+[15:20:09] indep: chunk 1
+[15:24:20] indep: chunk rc=3 complete=False
+[15:24:20] indep: chunk 2
+[15:28:32] indep: chunk rc=3 complete=False
+[15:28:32] indep: chunk 3
+[15:32:43] indep: chunk rc=3 complete=False
+[15:32:43] indep: chunk 4
+[15:36:54] indep: chunk rc=3 complete=False
+[15:36:54] indep: chunk 5
+[15:41:06] indep: chunk rc=3 complete=False
+[15:41:06] indep: chunk 6
+[15:45:17] indep: chunk rc=3 complete=False
+[15:45:17] indep: chunk 7
+[15:49:29] indep: chunk rc=3 complete=False
+[15:49:29] indep: chunk 8
+[15:53:40] indep: chunk rc=3 complete=False
+[15:53:40] indep: chunk 9
+[15:57:47] indep: chunk rc=1 complete=False
+[15:57:47] indep: chunk 10
+[15:58:01] indep: chunk rc=1 complete=False
+[15:58:01] indep: chunk 11
+[15:58:15] indep: chunk rc=1 complete=False
+[15:58:15] indep: chunk 12
+[15:58:29] indep: chunk rc=1 complete=False
+[15:58:29] indep: chunk 13
+[15:58:43] indep: chunk rc=1 complete=False
+[15:58:43] indep: chunk 14
+[15:58:57] indep: chunk rc=1 complete=False
+[15:58:57] indep: chunk 15
+[15:59:11] indep: chunk rc=1 complete=False
+[15:59:11] indep: chunk 16
+[15:59:24] indep: chunk rc=1 complete=False
+[15:59:24] indep: chunk 17
+[15:59:38] indep: chunk rc=1 complete=False
+[15:59:38] indep: chunk 18
+[15:59:52] indep: chunk rc=1 complete=False
+[15:59:52] indep: chunk 19
+[16:00:06] indep: chunk rc=1 complete=False
+[16:00:06] indep: chunk 20
+[16:00:20] indep: chunk rc=1 complete=False
+[16:00:20] indep: chunk 21
+[16:00:34] indep: chunk rc=1 complete=False
+[16:00:34] indep: chunk 22
+[16:00:48] indep: chunk rc=1 complete=False
+[16:00:48] indep: chunk 23
+[16:01:02] indep: chunk rc=1 complete=False
+[16:01:02] indep: chunk 24
+[16:01:16] indep: chunk rc=1 complete=False
+[16:01:16] indep: chunk 25
+[16:01:30] indep: chunk rc=1 complete=False
+[16:01:30] indep: chunk 26
+[16:01:43] indep: chunk rc=1 complete=False
+[16:01:43] indep: chunk 27
+[16:01:57] indep: chunk rc=1 complete=False
+[16:01:57] indep: chunk 28
+[16:02:11] indep: chunk rc=1 complete=False
+[16:02:11] indep: chunk 29
+[16:02:25] indep: chunk rc=1 complete=False
+[16:02:25] indep: chunk 30
+[16:02:39] indep: chunk rc=1 complete=False
+[16:02:39] indep: chunk 31
+[16:02:52] indep: chunk rc=1 complete=False
+[16:02:52] indep: chunk 32
+[16:03:06] indep: chunk rc=1 complete=False
+[16:03:06] indep: chunk 33
+[16:03:19] indep: chunk rc=1 complete=False
+[16:03:19] indep: chunk 34
+[16:03:32] indep: chunk rc=1 complete=False
+[16:03:32] indep: chunk 35
+[16:03:44] indep: chunk rc=1 complete=False
+[16:03:44] indep: chunk 36
+[16:03:57] indep: chunk rc=1 complete=False
+[16:03:57] indep: chunk 37
+[16:04:10] indep: chunk rc=1 complete=False
+[16:04:10] indep: chunk 38
+[16:04:22] indep: chunk rc=1 complete=False
+[16:04:22] indep: chunk 39
+[16:04:35] indep: chunk rc=1 complete=False
+[16:04:35] indep: chunk 40
+[16:04:46] indep: chunk rc=1 complete=False
+[16:04:46] indep: chunk 41
+[16:04:57] indep: chunk rc=1 complete=False
+[16:04:57] indep: chunk 42
+[16:05:07] indep: chunk rc=1 complete=False
+[16:05:07] indep: chunk 43
+[16:05:17] indep: chunk rc=1 complete=False
+[16:05:17] indep: chunk 44
+[16:05:28] indep: chunk rc=1 complete=False
+[16:05:28] indep: chunk 45
+[16:05:38] indep: chunk rc=1 complete=False
+[16:05:38] indep: chunk 46
+[16:05:49] indep: chunk rc=1 complete=False
+[16:05:49] indep: chunk 47
+[16:05:59] indep: chunk rc=1 complete=False
+[16:05:59] indep: chunk 48
+[16:06:10] indep: chunk rc=1 complete=False
+[16:06:10] indep: chunk 49
+[16:06:20] indep: chunk rc=1 complete=False
+[16:06:20] indep: chunk 50
+[16:06:31] indep: chunk rc=1 complete=False
+[16:06:31] indep: chunk 51
+[16:06:41] indep: chunk rc=1 complete=False
+[16:06:41] indep: chunk 52
+[16:06:52] indep: chunk rc=1 complete=False
+[16:06:52] indep: chunk 53
+[16:07:02] indep: chunk rc=1 complete=False
+[16:07:02] indep: chunk 54
+[16:07:13] indep: chunk rc=1 complete=False
+[16:07:13] indep: chunk 55
+[16:07:23] indep: chunk rc=1 complete=False
+[16:07:23] indep: chunk 56
+[16:07:34] indep: chunk rc=1 complete=False
+[16:07:34] indep: chunk 57
+[16:07:44] indep: chunk rc=1 complete=False
+[16:07:44] indep: chunk 58
+[16:07:55] indep: chunk rc=1 complete=False
+[16:07:55] indep: chunk 59
+[16:08:05] indep: chunk rc=1 complete=False
+[16:08:05] indep: chunk 60
+[16:08:16] indep: chunk rc=1 complete=False
+[16:08:16] indep: chunk 61
+[16:08:26] indep: chunk rc=1 complete=False
+[16:08:26] indep: chunk 62
+[16:08:37] indep: chunk rc=1 complete=False
+[16:08:37] indep: chunk 63
+[16:08:47] indep: chunk rc=1 complete=False
+[16:08:47] indep: chunk 64
+[16:08:57] indep: chunk rc=1 complete=False
+[16:08:57] indep: chunk 65
+[16:09:08] indep: chunk rc=1 complete=False
+[16:09:08] indep: chunk 66
+[16:09:18] indep: chunk rc=1 complete=False
+[16:09:18] indep: chunk 67
+[16:09:29] indep: chunk rc=1 complete=False
+[16:09:29] indep: chunk 68
+[16:09:39] indep: chunk rc=1 complete=False
+[16:09:39] indep: chunk 69
+[16:09:50] indep: chunk rc=1 complete=False
+[16:09:50] indep: chunk 70
+[16:10:00] indep: chunk rc=1 complete=False
+[16:10:00] indep: chunk 71
+[16:10:11] indep: chunk rc=1 complete=False
+[16:10:11] indep: chunk 72
+[16:10:21] indep: chunk rc=1 complete=False
+[16:10:21] indep: chunk 73
+[16:10:32] indep: chunk rc=1 complete=False
+[16:10:32] indep: chunk 74
+[16:10:42] indep: chunk rc=1 complete=False
+[16:10:42] indep: chunk 75
+[16:10:53] indep: chunk rc=1 complete=False
+[16:10:53] indep: chunk 76
+[16:11:03] indep: chunk rc=1 complete=False
+[16:11:03] indep: chunk 77
+[16:11:14] indep: chunk rc=1 complete=False
+[16:11:14] indep: chunk 78
+[16:11:24] indep: chunk rc=1 complete=False
+[16:11:24] indep: chunk 79
+[16:11:35] indep: chunk rc=1 complete=False
+[16:11:35] indep: chunk 80
+[16:11:45] indep: chunk rc=1 complete=False
+[16:11:45] indep: chunk 81
+[16:11:56] indep: chunk rc=1 complete=False
+[16:11:56] indep: chunk 82
+[16:12:06] indep: chunk rc=1 complete=False
+[16:12:06] indep: chunk 83
+[16:12:17] indep: chunk rc=1 complete=False
+[16:12:17] indep: chunk 84
+[16:12:27] indep: chunk rc=1 complete=False
+[16:12:27] indep: chunk 85
+[16:12:37] indep: chunk rc=1 complete=False
+[16:12:37] indep: chunk 86
+[16:12:48] indep: chunk rc=1 complete=False
+[16:12:48] indep: chunk 87
+[16:12:58] indep: chunk rc=1 complete=False
+[16:12:58] indep: chunk 88
+[16:13:09] indep: chunk rc=1 complete=False
+[16:13:09] indep: chunk 89
+[16:13:20] indep: chunk rc=1 complete=False
+[16:13:20] indep: chunk 90
+[16:13:30] indep: chunk rc=1 complete=False
+[16:13:30] indep: chunk 91
+[16:13:40] indep: chunk rc=1 complete=False
+[16:13:40] indep: chunk 92
+[16:13:51] indep: chunk rc=1 complete=False
+[16:13:51] indep: chunk 93
+[16:14:02] indep: chunk rc=1 complete=False
+[16:14:02] indep: chunk 94
+[16:14:12] indep: chunk rc=1 complete=False
+[16:14:12] indep: chunk 95
+[16:14:23] indep: chunk rc=1 complete=False
+[16:14:23] indep: chunk 96
+[16:14:33] indep: chunk rc=1 complete=False
+[16:14:33] indep: chunk 97
+[16:14:44] indep: chunk rc=1 complete=False
+[16:14:44] indep: chunk 98
+[16:14:54] indep: chunk rc=1 complete=False
+[16:14:54] indep: chunk 99
+[16:15:05] indep: chunk rc=1 complete=False
+[16:15:05] indep: chunk 100
+[16:15:15] indep: chunk rc=1 complete=False
+[16:15:15] indep: chunk 101
+[16:15:26] indep: chunk rc=1 complete=False
+[16:15:26] indep: chunk 102
+[16:15:36] indep: chunk rc=1 complete=False
+[16:15:36] indep: chunk 103
+[16:15:47] indep: chunk rc=1 complete=False
+[16:15:47] indep: chunk 104
+[16:15:57] indep: chunk rc=1 complete=False
+[16:15:57] indep: chunk 105
+[16:16:08] indep: chunk rc=1 complete=False
+[16:16:08] indep: chunk 106
+[16:16:18] indep: chunk rc=1 complete=False
+[16:16:18] indep: chunk 107
+[16:16:29] indep: chunk rc=1 complete=False
+[16:16:29] indep: chunk 108
+[16:16:39] indep: chunk rc=1 complete=False
+[16:16:39] indep: chunk 109
+[16:16:50] indep: chunk rc=1 complete=False
+[16:16:50] indep: chunk 110
+[16:17:00] indep: chunk rc=1 complete=False
+[16:17:00] indep: chunk 111
+[16:17:11] indep: chunk rc=1 complete=False
+[16:17:11] indep: chunk 112
+[16:17:21] indep: chunk rc=1 complete=False
+[16:17:21] indep: chunk 113
+[16:17:32] indep: chunk rc=1 complete=False
+[16:17:32] indep: chunk 114
+[16:17:42] indep: chunk rc=1 complete=False
+[16:17:42] indep: chunk 115
+[16:17:53] indep: chunk rc=1 complete=False
+[16:17:53] indep: chunk 116
+[16:18:03] indep: chunk rc=1 complete=False
+[16:18:03] indep: chunk 117
+[16:18:14] indep: chunk rc=1 complete=False
+[16:18:14] indep: chunk 118
+[16:18:24] indep: chunk rc=1 complete=False
+[16:18:24] indep: chunk 119
+[16:18:35] indep: chunk rc=1 complete=False
+[16:18:35] indep: chunk 120
+[16:18:46] indep: chunk rc=1 complete=False
+[16:18:46] indep: chunk 121
+[16:18:56] indep: chunk rc=1 complete=False
+[16:18:56] indep: chunk 122
+[16:19:07] indep: chunk rc=1 complete=False
+[16:19:07] indep: chunk 123
+[16:19:17] indep: chunk rc=1 complete=False
+[16:19:17] indep: chunk 124
+[16:19:27] indep: chunk rc=1 complete=False
+[16:19:27] indep: chunk 125
+[16:19:38] indep: chunk rc=1 complete=False
+[16:19:38] indep: chunk 126
+[16:19:49] indep: chunk rc=1 complete=False
+[16:19:49] indep: chunk 127
+[16:19:59] indep: chunk rc=1 complete=False
+[16:19:59] indep: chunk 128
+[16:20:10] indep: chunk rc=1 complete=False
+[16:20:10] indep: chunk 129
+[16:20:20] indep: chunk rc=1 complete=False
+[16:20:20] indep: chunk 130
+[16:20:30] indep: chunk rc=1 complete=False
+[16:20:30] indep: chunk 131
+[16:20:41] indep: chunk rc=1 complete=False
+[16:20:41] indep: chunk 132
+[16:20:52] indep: chunk rc=1 complete=False
+[16:20:52] indep: chunk 133
+[16:21:02] indep: chunk rc=1 complete=False
+[16:21:02] indep: chunk 134
+[16:21:13] indep: chunk rc=1 complete=False
+[16:21:13] indep: chunk 135
+[16:21:23] indep: chunk rc=1 complete=False
+[16:21:23] indep: chunk 136
+[16:21:34] indep: chunk rc=1 complete=False
+[16:21:34] indep: chunk 137
+[16:21:44] indep: chunk rc=1 complete=False
+[16:21:44] indep: chunk 138
+[16:21:55] indep: chunk rc=1 complete=False
+[16:21:55] indep: chunk 139
+[16:22:06] indep: chunk rc=1 complete=False
+[16:22:06] indep: chunk 140
+[16:22:16] indep: chunk rc=1 complete=False
+[16:22:16] indep: chunk 141
+[16:22:27] indep: chunk rc=1 complete=False
+[16:22:27] indep: chunk 142
+[16:22:37] indep: chunk rc=1 complete=False
+[16:22:37] indep: chunk 143
+[16:22:48] indep: chunk rc=1 complete=False
+[16:22:48] indep: chunk 144
+[16:22:58] indep: chunk rc=1 complete=False
+[16:22:58] indep: chunk 145
+[16:23:09] indep: chunk rc=1 complete=False
+[16:23:09] indep: chunk 146
+[16:23:19] indep: chunk rc=1 complete=False
+[16:23:19] indep: chunk 147
+[16:23:30] indep: chunk rc=1 complete=False
+[16:23:30] indep: chunk 148
+[16:23:40] indep: chunk rc=1 complete=False
+[16:23:40] indep: chunk 149
+[16:23:51] indep: chunk rc=1 complete=False
+[16:23:51] indep: chunk 150
+[16:24:01] indep: chunk rc=1 complete=False
+[16:24:01] indep: chunk 151
+[16:24:11] indep: chunk rc=1 complete=False
+[16:24:11] indep: chunk 152
+[16:24:22] indep: chunk rc=1 complete=False
+[16:24:22] indep: chunk 153
+[16:24:33] indep: chunk rc=1 complete=False
+[16:24:33] indep: chunk 154
+[16:24:43] indep: chunk rc=1 complete=False
+[16:24:43] indep: chunk 155
+[16:24:53] indep: chunk rc=1 complete=False
+[16:24:53] indep: chunk 156
+[16:25:04] indep: chunk rc=1 complete=False
+[16:25:04] indep: chunk 157
+[16:25:14] indep: chunk rc=1 complete=False
+[16:25:14] indep: chunk 158
+[16:25:25] indep: chunk rc=1 complete=False
+[16:25:25] indep: chunk 159
+[16:25:35] indep: chunk rc=1 complete=False
+[16:25:35] indep: chunk 160
+[16:25:46] indep: chunk rc=1 complete=False
+[16:25:46] indep: chunk 161
+[16:25:56] indep: chunk rc=1 complete=False
+[16:25:56] indep: chunk 162
+[16:26:06] indep: chunk rc=1 complete=False
+[16:26:06] indep: chunk 163
+[16:26:16] indep: chunk rc=1 complete=False
+[16:26:16] indep: chunk 164
+[16:26:27] indep: chunk rc=1 complete=False
+[16:26:27] indep: chunk 165
+[16:26:37] indep: chunk rc=1 complete=False
+[16:26:37] indep: chunk 166
+[16:26:48] indep: chunk rc=1 complete=False
+[16:26:48] indep: chunk 167
+[16:26:58] indep: chunk rc=1 complete=False
+[16:26:58] indep: chunk 168
+[16:27:08] indep: chunk rc=1 complete=False
+[16:27:08] indep: chunk 169
+[16:27:19] indep: chunk rc=1 complete=False
+[16:27:19] indep: chunk 170
+[16:27:29] indep: chunk rc=1 complete=False
+[16:27:29] indep: chunk 171
+[16:27:39] indep: chunk rc=1 complete=False
+[16:27:39] indep: chunk 172
+[16:27:50] indep: chunk rc=1 complete=False
+[16:27:50] indep: chunk 173
+[16:28:00] indep: chunk rc=1 complete=False
+[16:28:00] indep: chunk 174
+[16:28:10] indep: chunk rc=1 complete=False
+[16:28:10] indep: chunk 175
+[16:28:20] indep: chunk rc=1 complete=False
+[16:28:20] indep: chunk 176
+[16:28:31] indep: chunk rc=1 complete=False
+[16:28:31] indep: chunk 177
+[16:28:41] indep: chunk rc=1 complete=False
+[16:28:41] indep: chunk 178
+[16:28:52] indep: chunk rc=1 complete=False
+[16:28:52] indep: chunk 179
+[16:29:02] indep: chunk rc=1 complete=False
+[16:29:02] indep: chunk 180
+[16:29:13] indep: chunk rc=1 complete=False
+[16:29:13] indep: chunk 181
+[16:29:23] indep: chunk rc=1 complete=False
+[16:29:23] indep: chunk 182
+[16:29:33] indep: chunk rc=1 complete=False
+[16:29:33] indep: chunk 183
+[16:29:43] indep: chunk rc=1 complete=False
+[16:29:43] indep: chunk 184
+[16:29:54] indep: chunk rc=1 complete=False
+[16:29:54] indep: chunk 185
+[16:30:04] indep: chunk rc=1 complete=False
+[16:30:04] indep: chunk 186
+[16:30:15] indep: chunk rc=1 complete=False
+[16:30:15] indep: chunk 187
+[16:30:25] indep: chunk rc=1 complete=False
+[16:30:25] indep: chunk 188
+[16:30:35] indep: chunk rc=1 complete=False
+[16:30:35] indep: chunk 189
+[16:30:46] indep: chunk rc=1 complete=False
+[16:30:46] indep: chunk 190
+[16:30:56] indep: chunk rc=1 complete=False
+[16:30:56] indep: chunk 191
+[16:31:06] indep: chunk rc=1 complete=False
+[16:31:06] indep: chunk 192
+[16:31:16] indep: chunk rc=1 complete=False
+[16:31:16] indep: chunk 193
+[16:31:27] indep: chunk rc=1 complete=False
+[16:31:27] indep: chunk 194
+[16:31:37] indep: chunk rc=1 complete=False
+[16:31:37] indep: chunk 195
+[16:31:47] indep: chunk rc=1 complete=False
+[16:31:47] indep: chunk 196
+[16:31:58] indep: chunk rc=1 complete=False
+[16:31:58] indep: chunk 197
+[16:32:08] indep: chunk rc=1 complete=False
+[16:32:08] indep: chunk 198
+[16:32:18] indep: chunk rc=1 complete=False
+[16:32:18] indep: chunk 199
+[16:32:29] indep: chunk rc=1 complete=False
+[16:32:29] === run_orbit o17_m16 STOPPED at indep

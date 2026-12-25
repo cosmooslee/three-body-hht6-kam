@@ -8,6 +8,7 @@ figure-eight orbit (row 1) carried along as a regression against published value
 Author: **Dongkeun Lee** · 19 December 2026 · MIT licence (code) / CC BY 4.0 (text)
 Repository: <https://github.com/cosmooslee/three-body-hht6-kam>
 This release (v1.4.0, 19 December 2026): version DOI on the Zenodo record
+· v1.8.0 spatial (3D) package, batch 3 (25 December 2026): [10.5281/zenodo.25626519](https://doi.org/10.5281/zenodo.25626519)
 · v1.3.0 package: [10.5281/zenodo.25329603](https://doi.org/10.5281/zenodo.25329603)
 · v1.1.0 package: [10.5281/zenodo.25242800](https://doi.org/10.5281/zenodo.25242800)
 · v1.0.0 package: [10.5281/zenodo.25178100](https://doi.org/10.5281/zenodo.25178100)
@@ -40,6 +41,24 @@ threshold-pass rows (`O1(1.5)`, `O9(1.0)`, `O21(0.7)`, `O36(0.9)`), all certifie
 * `expansion_3d_unequal/three_d_pilot/` — the `O9(1.0)` pilot (8D chart, verifier,
   `RESULTS_3D.md`); `expansion_3d_unequal/data/initial-condition-of-3D-periodic-orbits.txt`
   — the catalogue used for the counts.
+
+**Zenodo spatial (3D) batches (2026-12-25).** Three zero-overlap batches of disjoint
+unequal-mass spatial orbits (m1 = m2 = 1, m3 ≠ 1, Li–Liao catalogue) are published as
+Zenodo records and mirrored byte-identically in `repro_pack/data/`:
+
+| version | DOI | orbits (all 4 stages PASS + independent 235-bit stage-1 PASS) | mirror |
+|---|---|---|---|
+| **v1.8.0** (batch 3) | [10.5281/zenodo.25626519](https://doi.org/10.5281/zenodo.25626519) | `O_4(1.5)` `o4_m15`, `O_17(1.6)` `o17_m16`, `O_20(1.7)` `o20_m17` | `repro_pack/data/zenodo_v180/` (45 files) |
+| v1.7.0 (batch 2) | [10.5281/zenodo.25618481](https://doi.org/10.5281/zenodo.25618481) | `O_5(1.2)` `o5_m12`, `O_13(0.9)` `o13_m09`, `O_2(1.8)` `o2_m18` | `repro_pack/data/zenodo_v170/` (56 files) |
+| v1.6.0 (batch 1) | [10.5281/zenodo.25607159](https://doi.org/10.5281/zenodo.25607159) | `O_6(1.7)` `o6_m17`, `O_3(1.3)` `o3_m13`, `O_2(0.5)` `o2_m05` | `repro_pack/data/zenodo_v160/` (64 files) |
+
+v1.7.0 + v1.8.0 certify **6 orbits** of the 19-orbit disjoint candidate list (v1.6.0's
+three are listed separately); all nine are disjoint from the 185 equal-mass rows of
+OpenPhysics-Bench (arXiv:2612.37210v1) and from the 10 earlier certified spatial orbits.
+Each record passes its own package check (v1.8.0: `verify_package_v180.py` 32/32 checks,
+43/43 `SHA256SUMS.txt`) and its mirrors are re-checked against the record file map by
+`repro_pack/verify/verify_mirror_v180.py` (90/90 checks; v1.7.0: 112/112, v1.6.0: 127/127).
+No engine source is included.
 
 The same caveats apply as for the planar results: not peer reviewed, no priority claim,
 and closure in the full inertial frame is verified numerically, not enclosed.
