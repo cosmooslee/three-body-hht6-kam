@@ -80,8 +80,10 @@ three-body track:
 * `expansion_4body_5body/five_body_idx0/` — **unequal-mass planar five-body (star + 4
   planets) candidate `idx0`, `fv=(0.6,1,1,1.6)`, τ=16π**: v2 tail propagation to k=1048 and
   stage 4 PASS with naive det D = −8.983709294×10²⁶ ± 6.1502×10²¹ and a sharp determinant
-  enclosure excluding 0; `verify_idx0_5body.py` gives **18/18**. Seventh certified unequal
-  five-body orbit.
+  enclosure excluding 0; independent 20D/16D re-verification of stages 1–3 also **PASS**
+  (Krawczyk ‖I−CJ‖ 3.007×10⁻⁹, α 6/6 overlap, 1288 k non-resonant, min gap 1.33704×10⁻⁵;
+  `indep5u_idx0_result.json`); `verify_idx0_5body.py` gives **18/18**. Seventh certified
+  unequal five-body orbit.
 
 Both packs contain only certificate/stage JSON, the results note and the JSON audit scripts;
 the producer engine source is not included. `SHA256SUMS` and `MD5SUMS` in the folder cover
