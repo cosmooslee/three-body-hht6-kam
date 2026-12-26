@@ -8,6 +8,7 @@ figure-eight orbit (row 1) carried along as a regression against published value
 Author: **Dongkeun Lee** · 19 December 2026 · MIT licence (code) / CC BY 4.0 (text)
 Repository: <https://github.com/cosmooslee/three-body-hht6-kam>
 This release (v1.4.0, 19 December 2026): version DOI on the Zenodo record
+· v2.0.0 planar unequal-mass four-body and five-body package (26 December 2026): [10.5281/zenodo.25643822](https://doi.org/10.5281/zenodo.25643822) — five-body 7/7 independent 20D/16D re-verification
 · v1.8.0 spatial (3D) package, batch 3 (25 December 2026): [10.5281/zenodo.25626519](https://doi.org/10.5281/zenodo.25626519)
 · v1.3.0 package: [10.5281/zenodo.25329603](https://doi.org/10.5281/zenodo.25329603)
 · v1.1.0 package: [10.5281/zenodo.25242800](https://doi.org/10.5281/zenodo.25242800)
@@ -120,6 +121,15 @@ These packs contain only certificate/stage JSON, the results note and the JSON a
 the producer engine source is not included. `SHA256SUMS` and `MD5SUMS` in the folder cover
 every file. Same caveats as above: not peer reviewed, no priority claim, stage 4 is an
 interval certificate of the computed segment rather than a proof of the nonlinear KAM theorem.
+
+**Zenodo v2.0.0 (2026-12-26).** The package is published as Zenodo record 25643822 —
+DOI [10.5281/zenodo.25643822](https://doi.org/10.5281/zenodo.25643822) (CC-BY-4.0, 6 files):
+`expansion_4body_5body_v2.0.0.zip` (the 138-file `expansion_4body_5body/` tree packed as one
+ZIP, 2,094,711 B; 6,212,568 B unpacked, SHA-256 `b4cee9a97452a5d5ec4e36a0d2646b89a1a354a91d8d28b8a677febe54764dcf`)
+plus `RELEASE_NOTES_v2.0.0.md`, `ZENODO_v2.0.0_FILE_LIST.tsv` (138 rows),
+`ZENODO_v2.0.0_METADATA.json`, `ZENODO_v2.0.0_DRAFT.md` and `ZENODO_v2.0.0_PREP.md`; each
+file's MD5 matches the local staging. It follows v1.8.0 in the same concept DOI family
+(10.5281/zenodo.25593996) and supersedes the locally staged, unpublished v1.9.0 snapshot.
 
 ---
 
@@ -962,7 +972,7 @@ tree) or at the repository root (this layout), and the catalogue at `data/ics_97
 | `verify_twist.py`, `test_verify_twist.py` | independent stage-④ verifier and tests |
 | `rows.json`, `run*.json`, `plan*.json`, `jet*.json`, `events*.json`, `torsion*.json`, `independent*.json`, `twist_independent*.json` | v1.0.0 inputs and certificates with rational endpoints |
 | `SHA256SUMS` | manifest of the v1.0.0 package (verify before running it) |
-| `expansion_4body_5body/` | public verification package: planar unequal-mass 4-body orbits 53–55 (+ backup `m402`) and 5-body `idx0` plus the five-body 7-orbit independent 20D/16D verification summary (`five_body_all7_indep/`: independent PASS for all 7 — idx6, C4, idx0, idx1, idx2, idx3, idx5; `verify_all7_indep.py` 7/7 orbits; 25–26 December 2026; certificates/stage JSON, results notes, JSON audit scripts; no engine source) |
+| `expansion_4body_5body/` | public verification package: planar unequal-mass 4-body orbits 53–55 (+ backup `m402`) and 5-body `idx0` plus the five-body 7-orbit independent 20D/16D verification summary (`five_body_all7_indep/`: independent PASS for all 7 — idx6, C4, idx0, idx1, idx2, idx3, idx5; `verify_all7_indep.py` 7/7 orbits; 25–26 December 2026; certificates/stage JSON, results notes, JSON audit scripts; no engine source); Zenodo v2.0.0: [10.5281/zenodo.25643822](https://doi.org/10.5281/zenodo.25643822) |
 
 ## Data and references
 
@@ -988,6 +998,22 @@ See `CITATION.cff`. BibTeX for the v1.0.2 package:
   version = {1.0.2},
   license = {MIT},
   note    = {Arb/FLINT interval-arithmetic certificate; not peer reviewed}
+}
+```
+
+BibTeX for the v2.0.0 package (Zenodo record 25643822):
+
+```bibtex
+@misc{lee_planar_4body_5body_kam_2026,
+  author  = {Lee, Dongkeun},
+  title   = {Planar unequal-mass four-body and five-body KAM certificates:
+             five-body 7-orbit independent 20D/16D verification},
+  year    = {2026},
+  version = {2.0.0},
+  doi     = {10.5281/zenodo.25643822},
+  url     = {https://doi.org/10.5281/zenodo.25643822},
+  license = {CC-BY-4.0},
+  note    = {Interval-arithmetic four-stage certificates; not peer reviewed}
 }
 ```
 
